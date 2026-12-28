@@ -1,19 +1,39 @@
-import { Composition } from "remotion";
-import { MyComposition } from "./Composition";
-import { CanalRoadScene1 } from "./scenes/CanalRoadScene1";
+import React from "react";
+import { AbsoluteFill, Composition } from "remotion";
+import { Shot01KarthikTest } from "./shots/Shot01KarthikTest";
+import { KarthikWalkTest } from "./shots/KarthikWalkTest";
+
+const MainVideo: React.FC = () => {
+  return <AbsoluteFill style={{ backgroundColor: "#0b0f1b" }} />;
+};
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id="CanalRoadScene1"
-        component={CanalRoadScene1}
-        durationInFrames={360}
+        id="MainVideo"
+        component={MainVideo}
+        durationInFrames={90}
         fps={30}
         width={1920}
         height={1080}
       />
-      <MyComposition />
+      <Composition
+        id="Shot01KarthikTest"
+        component={Shot01KarthikTest}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="KarthikWalkTest"
+        component={KarthikWalkTest}
+        durationInFrames={120}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
     </>
   );
 };
