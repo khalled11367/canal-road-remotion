@@ -50,29 +50,29 @@ const sampleFoot = (pRaw: number, H: number) => {
     let y = flatAnkleY;
     let rot = 0;
     if (u < 0.14) {
-      // Heel strike rolling cleanly flat onto sole (lifted to -0.40*H so rotated heel kisses y=0 exact!)
+      // Heel strike rolling cleanly flat onto sole (lifted to -0.39*H so rotated heel kisses y=0!)
       const k = u / 0.14;
-      y = lerp(-0.4 * H, flatAnkleY, k);
-      rot = lerp(-18, 0, k);
-    } else if (u > 0.74) {
-      // Heel lifts, rolling forward onto ball of foot for push-off
-      const k = (u - 0.74) / 0.26;
-      y = lerp(flatAnkleY, -0.44 * H, k);
-      rot = lerp(0, 26, k);
+      y = lerp(-0.39 * H, flatAnkleY, k);
+      rot = lerp(-15, 0, k);
+    } else if (u > 0.76) {
+      // Heel lifts, rolling smoothly onto ball of foot for push-off
+      const k = (u - 0.76) / 0.24;
+      y = lerp(flatAnkleY, -0.43 * H, k);
+      rot = lerp(0, 22, k);
     }
     return { x, y, rot };
   }
 
-  // SWING PHASE (40%): smooth parabolic arc forward clearing floor cleanly!
+  // SWING PHASE (40%): subtle natural toe clearance (~0.18*H, NOT flamingo high-knee march!)
   const u = (p - 0.6) / 0.4;
   const x = lerp(-stepX, stepX, smoothstep(u));
   const lift = Math.sin(u * Math.PI);
-  const y = lerp(-0.44 * H, -0.4 * H, u) - lift * 0.46 * H;
+  const y = lerp(-0.43 * H, -0.39 * H, u) - lift * 0.18 * H;
   let rot = 0;
-  if (u < 0.5) {
-    rot = lerp(26, 8, u / 0.5);
+  if (u < 0.45) {
+    rot = lerp(22, 6, u / 0.45);
   } else {
-    rot = lerp(8, -18, (u - 0.5) / 0.5);
+    rot = lerp(6, -15, (u - 0.45) / 0.55);
   }
   return { x, y, rot };
 };
@@ -436,9 +436,10 @@ export const KarthikWalkTest: React.FC = () => {
   const scrollSpeed = (2 * stepX) / (0.6 * cycleFrames);
   const worldScroll = frame * scrollSpeed;
 
-  // Dynamic hip bob (double frequency: DOWN at contact+0.14, HIGH at passing+0.39)
+  // Dynamic hip bob at TRUE standing height (l1+l2 = 3.54*H -> 3.66-0.34 = 3.32*H, max 3.44*H < 3.54*H!)
+  // Cures the crouching knee-walk completely while keeping knees naturally soft at passing!
   const bobWave = Math.cos((phase - 0.38) * Math.PI * 4); // +1 highest, -1 lowest
-  const hipY = -3.26 * H - bobWave * 0.14 * H; // negative Y = above floor!
+  const hipY = -3.66 * H - bobWave * 0.1 * H;
 
   // Feet strictly in ground-floor world relative to charX
   const nearFoot = sampleFoot(phase, H);
@@ -448,21 +449,21 @@ export const KarthikWalkTest: React.FC = () => {
   const nearHip: Vec2 = { x: 0.02 * H, y: hipY };
   const farHip: Vec2 = { x: -0.02 * H, y: hipY };
 
-  // Opposite arm swing (natural relaxed bend, strictly forward elbow bend <= 0!)
+  // Opposite arm swing — natural relaxed street stroll (no reaching-for-doorknob -60° forearm!)
   const nearArmWave = Math.cos(phase * Math.PI * 2); // +1 at t=0 (near leg forward -> near arm BACK!)
-  const nearShDeg = nearArmWave * 24;
-  const nearElDeg = -18 - Math.max(0, -nearArmWave) * 18;
-  const nearWrDeg = nearArmWave * 6;
+  const nearShDeg = nearArmWave * 18;
+  const nearElDeg = -6 - Math.max(0, -nearArmWave) * 12;
+  const nearWrDeg = nearArmWave * 4;
 
   const farArmWave = -nearArmWave;
-  const farShDeg = farArmWave * 24;
-  const farElDeg = -18 - Math.max(0, -farArmWave) * 18;
-  const farWrDeg = farArmWave * 6;
+  const farShDeg = farArmWave * 18;
+  const farElDeg = -6 - Math.max(0, -farArmWave) * 12;
+  const farWrDeg = farArmWave * 4;
 
-  // Subtle torso forward walk lean & head lag bob
-  const torsoLeanDeg = 4.5 + Math.sin(phase * Math.PI * 4) * 1.4;
-  const headLagNod = Math.cos((phase - 0.44) * Math.PI * 4) * 1.8;
-  const bagSwayDeg = 3.5 + Math.sin((phase - 0.15) * Math.PI * 4) * 4.5;
+  // Subtle confident torso pitch & soft head lag
+  const torsoLeanDeg = 2.8 + Math.sin(phase * Math.PI * 4) * 1.1;
+  const headLagNod = Math.cos((phase - 0.44) * Math.PI * 4) * 1.4;
+  const bagSwayDeg = 2.5 + Math.sin((phase - 0.15) * Math.PI * 4) * 3.5;
 
   // Natural eye blinks around f34 and f94
   const getBlink = (f: number, center: number) => {
@@ -471,11 +472,12 @@ export const KarthikWalkTest: React.FC = () => {
   };
   const blink = Math.max(getBlink(frame, 34), getBlink(frame, 94));
 
-  // Periodic roadside streetlamps scrolling past (980 px apart) -> dynamic warm rim pulse!
+  // Offset roadside streetlamps (+460 px) so frame 0 isn't pierced behind Karthik's head!
   const lampSpacing = 980;
-  const lampScroll = ((worldScroll % lampSpacing) + lampSpacing) % lampSpacing;
+  const lampOffsetWorld = worldScroll + 460;
+  const lampScroll = ((lampOffsetWorld % lampSpacing) + lampSpacing) % lampSpacing;
   const nearestLampDist = Math.abs((((charX + lampScroll) + lampSpacing * 0.5) % lampSpacing) - lampSpacing * 0.5);
-  const rimOpacity = Math.max(0.28, 1 - Math.min(1, nearestLampDist / 480));
+  const rimOpacity = Math.max(0.32, 1 - Math.min(1, nearestLampDist / 480));
 
   const torsoPts: Vec2[] = [
     { x: -0.16 * H, y: -2.38 * H },
@@ -584,9 +586,9 @@ export const KarthikWalkTest: React.FC = () => {
           );
         })}
 
-        {/* Scrolling roadside streetlamps */}
+        {/* Scrolling roadside streetlamps (offset +460 so pole frames Karthik cleanly at f=0!) */}
         {[-1, 0, 1, 2, 3].map((idx) => {
-          const lx = -(worldScroll % lampSpacing) + idx * lampSpacing;
+          const lx = -(lampOffsetWorld % lampSpacing) + idx * lampSpacing;
           return (
             <g key={idx} transform={`translate(${lx} 0)`}>
               <polygon points="0,330 -180,960 180,960" fill="url(#wk-lamp-cone)" />
@@ -599,7 +601,7 @@ export const KarthikWalkTest: React.FC = () => {
         })}
 
         {/* Soft ground contact shadow directly under Karthik */}
-        <ellipse cx={charX} cy={floorY + 2} rx={118 + bobWave * 16} ry={14} fill="#080D1B" opacity={0.55} />
+        <ellipse cx={charX} cy={floorY + 2} rx={104 + bobWave * 10} ry={9} fill="#080D1B" opacity={0.34} />
 
         {/* ============ LAYER 3: WALKING KARTHIK ============ */}
         <g transform={`translate(${charX} ${floorY})`}>
