@@ -234,71 +234,70 @@ export const Karthik: React.FC<KarthikProps> = ({
 
       {/* === UPPER BODY GROUP (breathing) === */}
       <g transform={`translate(0, ${breathe})`}>
-        {/* --- RIGHT ARM (viewer's left) — Shoulder y=254, Elbow y=398, Wrist y=516, Fingertips y=566 --- */}
+        {/* --- RIGHT ARM (viewer's left) — natural forearm taper + blunt stepped palm-in hand --- */}
         <g transform={`rotate(${rightArmDeg} 140 258)`}>
-          {/* Seamless continuous slender-athletic arm (extends down seamlessly into palm, zero wrist cut) */}
+          {/* Seamless athletic arm: fuller upper forearm below elbow -> slimmer crisp wrist */}
           <path
-            d="M126 278 C114 308 106 356 102 400 C98 442 95 486 94 522 L116 522 C122 480 128 438 134 398 C140 358 145 312 148 278 Z"
+            d="M126 278 C113 308 104 352 100 398 C96 426 98 468 98 512 L114 512 C119 468 128 424 134 398 C140 358 145 312 148 278 Z"
             fill={C.skinBase}
           />
           <path
-            d="M132 308 L120 398 L108 522 L116 522 C122 480 128 438 134 398 C140 358 145 312 148 278 Z"
+            d="M132 308 L120 398 L108 512 L114 512 C119 468 128 424 134 398 C140 358 145 312 148 278 Z"
             fill={C.skinShadow}
-            opacity="0.48"
+            opacity="0.46"
           />
           {/* Subtle elbow crease */}
           <path
-            d="M111 398 Q120 403 128 397"
+            d="M110 398 Q120 403 128 397"
             fill="none"
             stroke={C.skinShadow}
             strokeWidth="2.4"
             strokeLinecap="round"
           />
-          {/* Natural hanging hand — palm facing INWARD toward right thigh (seamless wrist, thumb forward) */}
+          {/* Hand — palm facing RIGHT THIGH (shorter, blunt rounded fingertips, distinct thumb web) */}
           <g id="hand-right">
-            {/* Back of hand & gently inward-curling fingers */}
+            {/* Back fingers peeking slightly behind (middle & ring, darker shade for 3D curl) */}
             <path
-              d="M94 510 C91 522 90 534 92 544 C94 553 98 562 104 567 C108 570 113 567 114 562 C116 553 116 544 117 535 L116 510 Z"
+              d="M111 522 C117 525 121 533 120 544 C119 551 114 555 109 554 L106 534 Z"
+              fill={C.skinShadow}
+            />
+            {/* Main palm & blunt relaxed index/front finger mass (flows seamlessly out of wrist y=506) */}
+            <path
+              d="M98 506 C95 516 93 526 95 537 C96 544 97 550 100 554 C103 557 109 557 111 553 C113 548 113 539 113 532 L114 506 Z"
               fill={C.skinBase}
             />
-            {/* Continuous forearm-to-hand inner shadow (zero horizontal step at wrist) */}
+            {/* Continuous forearm-to-hand inner shading (zero horizontal wrist seam) */}
             <path
-              d="M108 510 L108 532 C108 544 108 556 105 566 C109 569 113 566 114 562 C116 553 116 543 117 534 L116 510 Z"
+              d="M108 506 L108 532 C108 541 108 549 106 555 C109 556 111 555 112 552 C114 547 114 538 114 531 L114 506 Z"
               fill={C.skinShadow}
               opacity="0.48"
             />
-            {/* Deeper palm curl shadow strictly below thumb */}
+            {/* Subtle blunt finger separation lines (curled tips) */}
             <path
-              d="M109 536 C110 546 109 556 107 565 C110 567 113 565 114 561 C116 553 116 544 117 535 Z"
-              fill={C.skinShadow}
-              opacity="0.45"
-            />
-            {/* Subtle stepped crease separating index finger from middle/ring behind it */}
-            <path
-              d="M101 545 C103 552 104 560 107 565"
+              d="M113 536 C115 541 115 548 112 553"
               fill="none"
               stroke={C.skinLine}
-              strokeWidth="1.5"
+              strokeWidth="1.3"
               strokeLinecap="round"
-              opacity="0.52"
+              opacity="0.55"
             />
-            {/* Front-inner thumb hanging naturally down/forward (smooth subtle base) */}
             <path
-              d="M107 517 C114 519 118 525 118 534 C118 540 115 544 111 545 C108 545 106 542 106 537 C106 530 104 524 102 520 Z"
+              d="M101 540 C102 546 103 551 105 554"
+              fill="none"
+              stroke={C.skinLine}
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              opacity="0.4"
+            />
+            {/* Distinct relaxed thumb curving slightly FORWARD & INWARD with clean web notch */}
+            <path
+              d="M111 510 C116 513 121 519 122 527 C122 532 119 535 116 535 C114 535 113 532 112 528 C111 522 109 518 106 516 Z"
               fill={C.skinBase}
             />
             <path
-              d="M106 538 C106 542 108 545 111 545 C115 544 118 540 118 534 L116 534 C116 539 114 542 111 542 C109 542 108 540 108 538 Z"
+              d="M112 528 C113 532 114 535 116 535 C119 535 122 532 122 527 L120 527 C120 530 118 533 116 533 C114 533 113 531 113 528 Z"
               fill={C.skinLine}
-              opacity="0.38"
-            />
-            <path
-              d="M103 521 C106 525 107 531 107 538"
-              fill="none"
-              stroke={C.skinShadow}
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              opacity="0.6"
+              opacity="0.42"
             />
           </g>
           {/* Crisp structured short sleeve tucked behind armhole seam */}
@@ -319,70 +318,69 @@ export const Karthik: React.FC<KarthikProps> = ({
           <path d="M104 316 L145 326" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.55" />
         </g>
 
-        {/* --- LEFT ARM (viewer's right) --- */}
+        {/* --- LEFT ARM (viewer's right) — natural forearm taper + blunt stepped palm-in hand --- */}
         <g transform={`rotate(${leftArmDeg} 280 258)`}>
-          {/* Seamless continuous slender-athletic arm (extends smoothly into palm, zero wrist cut) */}
+          {/* Seamless athletic arm: fuller upper forearm below elbow -> slimmer crisp wrist */}
           <path
-            d="M294 278 C306 308 314 356 318 400 C322 442 325 486 326 522 L304 522 C298 480 292 438 286 398 C280 358 275 312 272 278 Z"
+            d="M294 278 C307 308 316 352 320 398 C324 426 322 468 322 512 L306 512 C301 468 292 424 286 398 C280 358 275 312 272 278 Z"
             fill={C.skinBase}
           />
           <path
-            d="M294 278 C306 308 314 356 318 400 C322 442 325 486 326 522 L317 522 C314 472 308 424 300 382 C294 344 289 312 285 278 Z"
+            d="M294 278 C307 308 316 352 320 398 C324 426 322 468 322 512 L314 512 C313 468 308 424 300 382 C294 344 289 312 285 278 Z"
             fill={C.skinShadow}
-            opacity="0.48"
+            opacity="0.46"
           />
           <path
-            d="M292 397 Q300 403 309 398"
+            d="M292 397 Q300 403 310 398"
             fill="none"
             stroke={C.skinShadow}
             strokeWidth="2.4"
             strokeLinecap="round"
           />
-          {/* Natural hanging hand — palm facing INWARD toward left thigh (seamless wrist, thumb forward) */}
+          {/* Hand — palm facing LEFT THIGH (shorter, blunt rounded fingertips, distinct thumb web) */}
           <g id="hand-left">
-            {/* Back of hand & gently inward-curling fingers */}
+            {/* Back fingers peeking slightly behind (middle & ring, darker shade for 3D curl) */}
             <path
-              d="M326 510 C329 522 330 534 328 544 C326 553 322 562 316 567 C312 570 307 567 306 562 C304 553 304 544 303 535 L304 510 Z"
+              d="M309 522 C303 525 299 533 300 544 C301 551 306 555 311 554 L314 534 Z"
+              fill={C.skinShadow}
+            />
+            {/* Main palm & blunt relaxed index/front finger mass (seamless out of wrist y=506) */}
+            <path
+              d="M322 506 C325 516 327 526 325 537 C324 544 323 550 320 554 C317 557 311 557 309 553 C307 548 307 539 307 532 L306 506 Z"
               fill={C.skinBase}
             />
-            {/* Continuous forearm-to-hand outer dorsal shadow (zero horizontal step at wrist) */}
+            {/* Continuous forearm-to-hand outer dorsal shadow (zero horizontal wrist seam) */}
             <path
-              d="M317 510 L317 532 C317 545 315 556 312 566 C316 567 320 562 324 554 C328 544 330 530 326 510 Z"
+              d="M315 506 L315 531 C315 541 314 549 312 555 C315 556 318 555 320 553 C323 549 324 543 325 536 C327 526 325 516 322 506 Z"
               fill={C.skinShadow}
-              opacity="0.48"
+              opacity="0.46"
             />
-            {/* Deeper palm curl shadow strictly below thumb */}
+            {/* Subtle blunt finger separation lines */}
             <path
-              d="M311 536 C310 546 311 556 313 565 C310 567 307 565 306 561 C304 553 304 544 303 535 Z"
-              fill={C.skinShadow}
-              opacity="0.45"
-            />
-            {/* Subtle stepped crease separating index finger from middle/ring behind it */}
-            <path
-              d="M319 545 C317 552 316 560 313 565"
+              d="M307 536 C305 541 305 548 308 553"
               fill="none"
               stroke={C.skinLine}
-              strokeWidth="1.5"
+              strokeWidth="1.3"
               strokeLinecap="round"
-              opacity="0.52"
+              opacity="0.55"
             />
-            {/* Front-inner thumb hanging naturally down/forward */}
             <path
-              d="M313 517 C306 519 302 525 302 534 C302 540 305 544 309 545 C312 545 314 542 314 537 C314 530 316 524 318 520 Z"
+              d="M319 540 C318 546 317 551 315 554"
+              fill="none"
+              stroke={C.skinLine}
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              opacity="0.4"
+            />
+            {/* Distinct relaxed thumb curving slightly FORWARD & INWARD with clean web notch */}
+            <path
+              d="M309 510 C304 513 299 519 298 527 C298 532 301 535 304 535 C306 535 307 532 308 528 C309 522 311 518 314 516 Z"
               fill={C.skinBase}
             />
             <path
-              d="M314 538 C314 542 312 545 309 545 C305 544 302 540 302 534 L304 534 C304 539 306 542 309 542 C311 542 312 540 312 538 Z"
+              d="M308 528 C307 532 306 535 304 535 C301 535 298 532 298 527 L300 527 C300 530 302 533 304 533 C306 533 307 531 307 528 Z"
               fill={C.skinLine}
-              opacity="0.38"
-            />
-            <path
-              d="M317 521 C314 525 313 531 313 538"
-              fill="none"
-              stroke={C.skinShadow}
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              opacity="0.6"
+              opacity="0.42"
             />
           </g>
           {/* Crisp structured short sleeve tucked behind armhole seam */}
