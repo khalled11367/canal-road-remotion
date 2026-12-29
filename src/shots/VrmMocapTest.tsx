@@ -34,30 +34,21 @@ type ShotSpec = {
 };
 
 const getShot = (t: number): ShotSpec => {
-  if (t < 2.5) {
+  if (t < 2.2) {
     return {
-      cam: [0.45, 1.32, 2.35],
+      cam: [-0.35, 1.3, -2.55], // hello.vrma faces -Z, so camera looks straight at her front!
       look: [0, 1.15, 0],
       clip: "hello",
       clipStart: 0.0,
-      label: "1. HELLO.VRMA (REAL MOCAP · FRONT 3/4 + OPEN EYES + LIP-SYNC)",
-    };
-  }
-  if (t < 4.0) {
-    return {
-      cam: [-0.22, 1.44, 1.48],
-      look: [0, 1.34, 0],
-      clip: "greet",
-      clipStart: 2.5,
-      label: "2. GREETING2.VRMA (CLOSE-UP · REAL HANDS & WRIST)",
+      label: "1. HELLO.VRMA (REAL MOCAP · FRONT + OPEN EYES + LIP-SYNC)",
     };
   }
   return {
-    cam: [1.3, 1.42, -2.15],
-    look: [0, 1.18, 0],
+    cam: [-0.18, 1.36, 2.15], // pulled slightly back so full waving arm + 5-finger hand + face are centered!
+    look: [0, 1.22, 0],
     clip: "greet",
-    clipStart: 2.5,
-    label: "3. GREETING2.VRMA (BACK 3/4 VIEW)",
+    clipStart: 0.9, // jump straight into the wave beat of greeting2.vrma!
+    label: "2. GREETING2.VRMA (FRONT · REAL MOCAP WAVE + HANDS + EYES)",
   };
 };
 
@@ -142,7 +133,7 @@ const MocapSceneContent: React.FC<{
     const activeAction = isHello ? hello : greet;
     const inactiveAction = isHello ? greet : hello;
     const dur = Math.max(0.1, isHello ? helloClip.duration : greetClip.duration);
-    const localT = (t - shot.clipStart) % dur;
+    const localT = ((t - shot.clipStart) % dur + dur) % dur;
 
     inactiveAction.stop();
     activeAction.reset();
