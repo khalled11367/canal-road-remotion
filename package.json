@@ -10,6 +10,7 @@
   "private": true,
   "dependencies": {
     "@pixiv/three-vrm": "^3.7.0",
+    "@pixiv/three-vrm-animation": "^3.7.0",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.552",
     "@remotion/media": "4.0.552",
