@@ -1,10 +1,13 @@
 import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
+import { KarthikBack, KarthikSide, KarthikThreeQuarter } from "./views";
 
+export type KarthikView = "front" | "three-quarter" | "side" | "back";
 export type KarthikExpression = "neutral" | "happy" | "focused" | "surprised";
 export type KarthikMouth = "smile" | "closed" | "talk" | "wide";
 
 export interface KarthikProps {
+  view?: KarthikView;
   expression?: KarthikExpression;
   mouth?: KarthikMouth;
   blink?: number; // 0 = open, 1 = fully closed
@@ -34,6 +37,7 @@ export interface KarthikProps {
  * Strictly NO bag, NO strap, NO harsh black outer borders.
  */
 export const Karthik: React.FC<KarthikProps> = ({
+  view = "front",
   expression = "neutral",
   mouth = "smile",
   blink = 0,
@@ -45,6 +49,23 @@ export const Karthik: React.FC<KarthikProps> = ({
   className,
   style,
 }) => {
+  if (view !== "front") {
+    const viewProps = { expression, mouth, blink, headTilt, breathe, leftArmDeg, rightArmDeg, showShadow };
+    return (
+      <svg
+        viewBox="0 0 420 900"
+        width="420"
+        height="900"
+        className={className}
+        style={style}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {view === "three-quarter" && <KarthikThreeQuarter {...viewProps} />}
+        {view === "side" && <KarthikSide {...viewProps} />}
+        {view === "back" && <KarthikBack {...viewProps} />}
+      </svg>
+    );
+  }
   const eyeRy = expression === "surprised" ? 10.6 : expression === "happy" ? 8.2 : 7.8;
   const irisR = expression === "surprised" ? 5.2 : 6.2;
   const eyeScaleY = Math.max(0.06, 1 - blink);
