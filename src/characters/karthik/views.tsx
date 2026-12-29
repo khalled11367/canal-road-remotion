@@ -377,7 +377,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
           <path d="M164 134 C159 102 169 72 192 62 C212 53 236 59 246 78 C252 88 250 99 242 104 C234 94 221 92 206 100 C194 107 187 121 186 138 C185 154 185 168 182 176 C173 166 167 152 164 134 Z" fill={C.hairBase} />
           <path d="M174 74 C174 60 192 54 214 58 C226 52 242 60 246 74 C230 66 212 68 196 76 Z" fill={C.hairBase} />
           {/* Tapered sideburn blending organically into ear */}
-          <path d="M185 124 L196 124 L195 142 Q190 144 185 138 Z" fill={C.hairBase} />
+          <path d="M186 124 L193 125 L191 140 Q188 142 185 137 Z" fill={C.hairBase} />
           <path d="M186 73 C202 65 220 64 233 71 C221 72 205 75 191 81 Z" fill={C.hairHighlight} opacity="0.86" />
 
           {/* ONE open-front profile ear blended cleanly into jaw */}
@@ -496,6 +496,293 @@ export const KarthikBack: React.FC<ViewProps> = ({
         {/* Subtle textured back-hair highlight arcs */}
         <path d="M186 78 C202 68 220 68 236 78 C222 76 202 76 186 82 Z" fill={C.hairHighlight} opacity="0.6" />
         <path d="M184 122 C200 116 218 116 234 122 C218 121 200 121 184 125 Z" fill={C.hairHighlight} opacity="0.22" />
+      </g>
+    </g>
+  </>
+);
+
+/** Deep 3/4 / Half-Profile (~60° facing RIGHT) — nose juts past far cheek, far eye barely peeking, far shoulder tucked */
+export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
+  expression,
+  mouth,
+  blink,
+  headTilt,
+  breathe,
+  leftArmDeg,
+  rightArmDeg,
+  showShadow,
+}) => {
+  const { eyeRy, irisR, eyeScaleY } = getEyeDims(expression, blink);
+  return (
+    <>
+      <defs>
+        <clipPath id="kdqFaceClip">
+          <path d="M178 124 C178 97 194 82 216 82 C236 82 246 96 246 122 C246 135 247 146 249 154 C248 166 245 182 234 192 C226 198 214 199 202 191 C186 180 178 154 178 124 Z" />
+        </clipPath>
+        <clipPath id="kdqTorsoClip">
+          <path d="M182 222 L152 238 C146 242 145 250 147 262 L158 326 L162 472 C162 478 166 482 173 483 Q214 491 250 483 C257 482 260 477 260 471 L260 326 L264 256 C264 246 260 238 254 235 L230 222 Z" />
+        </clipPath>
+        <clipPath id="kdqNearEyeClip">
+          <ellipse cx="215" cy="141" rx="9.8" ry={eyeRy} />
+        </clipPath>
+        <clipPath id="kdqFarEyeClip">
+          <ellipse cx="240" cy="141" rx="5.0" ry={eyeRy * 0.94} />
+        </clipPath>
+      </defs>
+
+      {showShadow && <ellipse cx="212" cy="857" rx="84" ry="12" fill="#1E293B" opacity="0.16" />}
+
+      {/* FAR LEG (viewer's right, tucked behind near leg slightly) */}
+      <g id="dq-leg-far">
+        <rect x="218" y="806" width="20" height="32" rx="7" fill={C.skinShadow} />
+        <path d="M204 468 L254 468 L255 538 L249 662 L244 811 C243 816 240 820 234 820 L222 820 C216 820 213 817 213 812 L209 664 L204 544 Z" fill={C.pantsShadow} />
+        <rect x="210" y="804" width="38" height="19" rx="5" fill="#172133" />
+        <path d="M214 823 C210 827 209 835 209 845 L209 848 C209 852 212 854 216 854 L286 854 C292 854 295 850 293 844 C290 835 280 830 264 828 L242 821 C234 825 222 825 214 823 Z" fill={C.shoeShade} />
+        <path d="M214 823 C210 827 209 835 209 844 L223 844 L224 824 Z" fill="#1B2638" />
+        <path d="M254 829 L247 827 L240 845 L248 845 Z" fill="#1B2638" />
+        <path d="M243 826 L236 824 L229 845 L237 845 Z" fill="#C99224" />
+        <path d="M209 845 L293 845 L293 849 C293 853 290 855 286 855 L215 855 C211 855 208 852 209 847 Z" fill="#273345" />
+      </g>
+
+      {/* NEAR LEG (dominant front-side) */}
+      <g id="dq-leg-near">
+        <rect x="180" y="806" width="21" height="32" rx="7" fill={C.skinBase} />
+        <path d="M162 468 L224 468 C227 526 223 590 216 660 L206 812 C205 817 201 820 195 820 L180 820 C174 820 171 816 171 811 L167 660 C162 594 159 528 162 468 Z" fill={C.pantsBase} />
+        <path d="M206 468 L224 468 C227 526 223 590 216 660 L206 812 L197 812 L203 660 L208 544 Z" fill={C.pantsShadow} opacity="0.52" />
+        <path d="M182 655 Q196 662 208 654" fill="none" stroke={C.pantsShadow} strokeWidth="2.8" strokeLinecap="round" />
+        <rect x="169" y="804" width="42" height="19" rx="5" fill={C.pantsCuff} />
+        <line x1="173" y1="810" x2="207" y2="810" stroke="#334766" strokeWidth="1.8" opacity="0.55" />
+        <path d="M172 823 C168 827 167 835 167 845 L167 848 C167 852 170 854 174 854 L250 854 C256 854 259 850 257 844 C254 835 244 830 226 828 L202 821 C193 825 180 825 172 823 Z" fill={C.shoeUpper} />
+        <path d="M172 823 C168 827 167 835 167 844 L182 844 L183 824 Z" fill={C.shoeAccent} />
+        <path d="M216 829 L208 827 L201 845 L210 845 Z" fill={C.shoeAccent} />
+        <path d="M204 826 L197 824 L190 845 L198 845 Z" fill={C.shoeStripe} />
+        <path d="M226 832 L219 834 M220 829 L214 831 M215 826 L208 828" stroke={C.shoeAccent} strokeWidth="2" strokeLinecap="round" />
+        <path d="M167 845 L257 845 L257 849 C257 853 254 855 250 855 L173 855 C169 855 166 852 167 847 Z" fill={C.shoeSole} />
+        <line x1="169" y1="845" x2="256" y2="845" stroke={C.shoeShade} strokeWidth="1.8" />
+      </g>
+
+      {/* Pelvis bridge + hem shadow */}
+      <path d="M162 468 L254 468 L254 514 L214 514 L210 498 L206 514 L162 514 Z" fill={C.pantsBase} />
+      <path d="M216 468 L254 468 L254 514 L216 514 Z" fill={C.pantsShadow} opacity="0.5" />
+      <path d="M161 478 Q214 495 260 478 L260 491 Q214 504 161 491 Z" fill="#111827" opacity="0.32" />
+
+      {/* UPPER BODY */}
+      <g transform={`translate(0, ${breathe})`}>
+        {/* FAR ARM (barely peeking right behind far chest edge) */}
+        <g transform={`rotate(${leftArmDeg} 254 258)`}>
+          <path d="M262 278 C268 308 272 352 274 398 C275 426 272 468 271 512 L259 512 C258 468 256 424 254 398 C252 358 251 312 250 278 Z" fill={C.skinShadow} />
+          <path d="M271 506 C272 516 272 527 270 536 C269 542 265 545 261 545 C258 545 256 541 255 535 L257 506 Z" fill={C.skinShadow} />
+          <path d="M250 242 C258 240 266 247 270 270 L276 318 C276 323 273 327 268 329 L252 334 Z" fill={C.shirtShadow} />
+        </g>
+
+        {/* TORSO (~60° angled right) */}
+        <g clipPath="url(#kdqTorsoClip)">
+          <rect x="140" y="214" width="132" height="284" fill={C.shirtBase} />
+          <path d="M236 222 L272 222 L264 494 L232 494 Z" fill={C.shirtShadow} opacity="0.72" />
+          <path d="M148 238 L188 222 L196 238 L158 260 Z" fill={C.shirtHighlight} opacity="0.54" />
+          <path d="M152 240 Q160 278 158 324" fill="none" stroke={C.shirtDetail} strokeWidth="2.1" opacity="0.55" />
+          {/* Foreshortened placket near far right edge */}
+          <rect x="234" y="276" width="11" height="214" fill={C.shirtHighlight} opacity="0.25" />
+          <line x1="234" y1="276" x2="234" y2="490" stroke={C.shirtDetail} strokeWidth="1.4" opacity="0.48" />
+          <line x1="245" y1="276" x2="245" y2="490" stroke={C.shirtDetail} strokeWidth="1.4" opacity="0.52" />
+          {[302, 344, 386, 428, 466].map((by) => (
+            <circle key={by} cx="239.5" cy={by} r="3.1" fill={C.shirtDetail} />
+          ))}
+          <path d="M160 475 Q214 484 260 475" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.42" />
+        </g>
+
+        {/* NECK & OPEN COLLAR (~60° right) */}
+        <g>
+          <path d="M184 218 Q210 208 234 218 L238 234 Q210 224 180 234 Z" fill={C.shirtDetail} />
+          <path d="M191 182 L228 184 L234 222 L238 238 L232 278 L190 236 Z" fill={C.skinBase} />
+          <path d="M214 186 L228 184 L234 222 L238 238 L232 278 L216 234 Z" fill={C.skinShadow} opacity="0.45" />
+          <path d="M192 184 C202 198 214 204 229 200 L228 184 Z" fill={C.skinShadow} opacity="0.9" />
+          <path d="M190 226 L232 278 L238 228" fill="none" stroke={C.shirtCollarIn} strokeWidth="2.2" strokeLinejoin="round" opacity="0.55" />
+          <path d="M184 216 L172 234 L192 260 L231 278 L200 229 Z" fill={C.shirtHighlight} />
+          <path d="M192 260 L231 278 L200 229" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinejoin="round" opacity="0.6" />
+          <path d="M232 216 L244 234 L237 262 L232 278 L233 229 Z" fill={C.shirtBase} />
+        </g>
+
+        {/* NEAR ARM (dominant center-left over torso, smooth palm-in short hand) */}
+        <g transform={`rotate(${rightArmDeg} 174 258)`}>
+          <path d="M161 278 C156 312 153 356 154 398 C155 426 160 468 162 512 L178 512 C182 468 187 424 190 398 C192 358 193 314 192 278 Z" fill={C.skinBase} />
+          <path d="M174 294 L169 398 L168 512 L178 512 C182 468 187 424 190 398 C192 358 193 314 192 278 Z" fill={C.skinShadow} opacity="0.46" />
+          <path d="M160 398 Q170 403 180 397" fill="none" stroke={C.skinShadow} strokeWidth="2.3" strokeLinecap="round" />
+          <path d="M162 506 C160 516 160 527 162 536 C164 542 168 545 173 545 C177 545 180 541 181 535 C182 526 180 516 178 506 Z" fill={C.skinBase} />
+          <path d="M174 506 L173 545 C177 545 180 541 181 535 C182 526 180 516 178 506 Z" fill={C.skinShadow} opacity="0.42" />
+          <path d="M176 512 C181 514 184 520 184 527 C184 531 181 533 178 533 L176 518 Z" fill={C.skinBase} />
+          {/* Near sleeve */}
+          <path d="M186 244 C172 238 158 246 151 270 L146 320 C145 325 149 329 154 331 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtBase} />
+          <path d="M182 262 L179 332 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtShadow} opacity="0.6" />
+          <path d="M146 318 L191 325 L189 337 C188 339 185 339 182 338 L145 330 C142 329 141 326 142 323 Z" fill={C.shirtShadow} />
+          <path d="M146 318 L191 325" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.55" />
+        </g>
+
+        {/* HEAD (~60° right — nose breaks silhouette slightly, far eye tucked narrowly inside cheek) */}
+        <g transform={`rotate(${headTilt} 206 192)`}>
+          <path d="M164 130 C160 95 178 65 212 64 C242 64 254 89 249 124 C246 142 242 152 238 156 L176 164 C170 154 166 142 164 130 Z" fill={C.hairBack} />
+          {/* Nose tip protruding past far cheek! */}
+          <path d="M241 146 C249 154 252 159 248 163 C245 166 239 166 235 163 Z" fill={C.skinBase} />
+          <path d="M238 162 L248 162 C244 166 239 167 235 164 Z" fill={C.skinShadow} opacity="0.55" />
+
+          <g clipPath="url(#kdqFaceClip)">
+            <rect x="170" y="76" width="84" height="128" fill={C.skinBase} />
+            <path d="M234 82 C248 92 251 120 247 154 C244 176 232 194 220 200 L254 200 L254 82 Z" fill={C.skinShadow} opacity="0.34" />
+            <path d="M172 106 C192 98 212 102 228 97 C240 92 248 98 251 108 L251 78 L172 78 Z" fill={C.skinShadow} opacity="0.52" />
+            <ellipse cx="204" cy="162" rx="9" ry="4.2" fill="#B86B46" opacity="0.19" />
+          </g>
+
+          {/* Near Eye (full) */}
+          <g transform={`translate(215 141) scale(1 ${eyeScaleY}) translate(-215 -141)`}>
+            <g clipPath="url(#kdqNearEyeClip)">
+              <ellipse cx="215" cy="141" rx="9.8" ry={eyeRy} fill={C.sclera} />
+              <circle cx="219" cy="141" r={irisR * 0.96} fill={C.iris} />
+              <circle cx="221.2" cy="138.4" r="1.8" fill={C.catchlight} />
+            </g>
+            <path d="M205 139.5 Q215 130 225 139" fill="none" stroke={C.hairBase} strokeWidth="3" strokeLinecap="round" />
+          </g>
+
+          {/* Far Eye (narrowly peeking right inside far brow edge) */}
+          <g transform={`translate(240 141) scale(1 ${eyeScaleY}) translate(-240 -141)`}>
+            <g clipPath="url(#kdqFarEyeClip)">
+              <ellipse cx="240" cy="141" rx="5.0" ry={eyeRy * 0.94} fill={C.sclera} />
+              <circle cx="242" cy="141" r={irisR * 0.72} fill={C.iris} />
+            </g>
+            <path d="M235 139 Q240 131 245 140" fill="none" stroke={C.hairBase} strokeWidth="2.6" strokeLinecap="round" />
+          </g>
+
+          {blink > 0.72 && (
+            <>
+              <path d="M206 142 Q215 146.5 224 142" fill="none" stroke={C.hairBase} strokeWidth="2.7" strokeLinecap="round" />
+              <path d="M235 142 Q240 145.5 245 142" fill="none" stroke={C.hairBase} strokeWidth="2.4" strokeLinecap="round" />
+            </>
+          )}
+
+          {/* Brows */}
+          <path d={expression === "surprised" ? "M203 114 Q215 107 225 113" : expression === "focused" ? "M203 122 Q215 124 225 128" : "M203 122 Q214 117 225 122"} fill="none" stroke={C.brow} strokeWidth="3.9" strokeLinecap="round" />
+          <path d={expression === "surprised" ? "M234 113 Q240 109 246 115" : "M234 122 Q240 119 246 124"} fill="none" stroke={C.brow} strokeWidth="3.3" strokeLinecap="round" />
+
+          {/* Clean mouth shifted toward right */}
+          {mouth === "talk" || mouth === "wide" ? (
+            <path d="M226 173 Q234 175 241 173 Q240 183 233 184 Q227 183 226 173 Z" fill="#5B2A22" />
+          ) : (
+            <path d="M224 174 Q234 180 241 173" fill="none" stroke={C.skinLine} strokeWidth="2.4" strokeLinecap="round" />
+          )}
+
+          {/* Crown Hair sweeping right */}
+          <path d="M166 128 C161 100 169 75 186 64 C206 54 232 58 245 78 C252 89 250 102 243 108 C236 96 223 93 209 100 C196 106 188 120 185 138 C184 150 182 158 178 164 C172 154 168 140 166 128 Z" fill={C.hairBase} />
+          <path d="M174 74 C173 61 189 54 212 58 C225 52 240 60 246 72 C232 66 212 68 194 76 Z" fill={C.hairBase} />
+          <path d="M182 121 L191 122 L189 138 Q186 140 182 135 Z" fill={C.hairBase} />
+          <path d="M188 73 C202 65 219 64 232 71 C220 72 204 75 192 81 Z" fill={C.hairHighlight} opacity="0.86" />
+
+          {/* ONE open-front ear */}
+          <ellipse cx="182" cy="146" rx="8.8" ry="13.5" fill={C.skinBase} />
+          <path d="M180 140 C177 144 178 151 182 153" fill="none" stroke={C.skinShadow} strokeWidth="2.1" strokeLinecap="round" />
+        </g>
+      </g>
+    </>
+  );
+};
+
+/** Rear 3/4 View (~135° walking away facing back-right) — slight cheek/ear peek, rear yoke, rear pockets, sneaker heels */
+export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
+  headTilt,
+  breathe,
+  leftArmDeg,
+  rightArmDeg,
+  showShadow,
+}) => (
+  <>
+    <defs>
+      <clipPath id="krqTorsoClip">
+        <path d="M180 222 L140 238 C134 241 132 248 134 258 L146 326 L151 472 C151 478 155 482 162 483 Q214 491 260 483 C267 482 271 478 271 472 L273 324 L283 256 C284 247 281 240 275 237 L236 222 Z" />
+      </clipPath>
+    </defs>
+
+    {showShadow && <ellipse cx="212" cy="857" rx="88" ry="12" fill="#1E293B" opacity="0.16" />}
+
+    {/* FAR LEG (viewer's right) */}
+    <g id="rq-leg-far">
+      <rect x="228" y="806" width="20" height="32" rx="7" fill={C.skinShadow} />
+      <path d="M210 468 L266 468 L268 534 L263 660 L256 811 C256 816 252 820 246 820 L234 820 C228 820 224 817 224 812 L219 664 L212 544 Z" fill={C.pantsShadow} />
+      <rect x="221" y="804" width="38" height="19" rx="5" fill="#172133" />
+      {/* Rear-3/4 far sneaker heel */}
+      <path d="M222 824 C222 821 226 820 242 820 L262 824 C272 827 278 835 276 846 L220 846 Z" fill={C.shoeShade} />
+      <path d="M222 823 L249 823 L247 839 C239 841 228 841 222 838 Z" fill="#1B2638" />
+      <rect x="219" y="845" width="58" height="10" rx="4" fill="#273345" />
+    </g>
+
+    {/* NEAR LEG (viewer's left) */}
+    <g id="rq-leg-near">
+      <rect x="168" y="806" width="21" height="32" rx="7" fill={C.skinShadow} />
+      <path d="M153 468 L214 468 L212 544 L203 664 L194 812 C193 817 189 820 183 820 L170 820 C164 820 160 816 160 811 L156 660 L150 532 Z" fill={C.pantsBase} />
+      <path d="M196 468 L214 468 L212 544 L203 664 L194 812 L185 812 L191 664 L197 544 Z" fill={C.pantsShadow} opacity="0.55" />
+      <rect x="157" y="804" width="40" height="19" rx="5" fill={C.pantsCuff} />
+      <path d="M158 824 C158 821 162 820 179 820 L199 824 C209 827 215 835 213 846 L156 846 Z" fill={C.shoeUpper} />
+      <path d="M158 823 L187 823 L185 839 C177 841 165 841 158 838 Z" fill={C.shoeAccent} />
+      <rect x="155" y="845" width="59" height="10" rx="4" fill={C.shoeSole} />
+    </g>
+
+    {/* Rear 3/4 pelvis + shifted rear pockets */}
+    <path d="M152 468 L266 468 L264 520 L220 520 L218 502 L212 520 L154 520 Z" fill={C.pantsBase} />
+    <path d="M222 468 L266 468 L264 520 L222 520 Z" fill={C.pantsShadow} opacity="0.5" />
+    <line x1="220" y1="478" x2="220" y2="508" stroke="#111A29" strokeWidth="2.2" opacity="0.6" />
+    <path d="M164 486 L204 486 L204 510 L184 517 L164 510 Z" fill={C.pantsShadow} opacity="0.56" />
+    <path d="M234 486 L260 486 L259 509 L247 516 L234 509 Z" fill="#172133" opacity="0.7" />
+    <path d="M151 478 Q214 495 271 478 L271 491 Q214 504 151 491 Z" fill="#111827" opacity="0.32" />
+
+    {/* UPPER BODY */}
+    <g transform={`translate(0, ${breathe})`}>
+      {/* Far arm */}
+      <g transform={`rotate(${leftArmDeg} 266 258)`}>
+        <path d="M280 278 C290 308 296 352 299 398 C302 426 300 468 299 512 L284 512 C280 468 273 424 268 398 C264 358 261 312 260 278 Z" fill={C.skinShadow} />
+        <path d="M299 506 C301 516 301 527 299 536 C298 542 294 545 289 545 C285 545 282 541 281 535 L284 506 Z" fill={C.skinShadow} />
+        <path d="M262 241 C273 237 284 244 291 268 L300 318 C301 323 298 327 293 329 L268 336 C264 337 260 334 259 329 L256 264 Z" fill={C.shirtShadow} />
+      </g>
+
+      {/* REAR 3/4 TORSO (shifted shoulder yoke + box pleat, NO buttons/V-neck) */}
+      <g clipPath="url(#krqTorsoClip)">
+        <rect x="124" y="212" width="170" height="288" fill={C.shirtBase} />
+        <path d="M248 222 L292 222 L280 496 L242 496 L246 324 Z" fill={C.shirtShadow} opacity="0.72" />
+        <line x1="138" y1="274" x2="278" y2="274" stroke={C.shirtDetail} strokeWidth="2" opacity="0.55" />
+        <path d="M140 238 Q214 250 276 238 L278 274 L138 274 Z" fill={C.shirtHighlight} opacity="0.24" />
+        <line x1="220" y1="274" x2="220" y2="334" stroke={C.shirtDetail} strokeWidth="1.5" opacity="0.4" />
+        <path d="M140 239 Q149 278 147 324" fill="none" stroke={C.shirtDetail} strokeWidth="2.1" opacity="0.62" />
+        <path d="M148 475 Q214 484 272 475" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.42" />
+      </g>
+
+      {/* Near arm */}
+      <g transform={`rotate(${rightArmDeg} 146 258)`}>
+        <path d="M132 278 C120 308 112 352 108 398 C104 426 105 468 105 512 L121 512 C126 468 135 424 141 398 C147 358 152 312 155 278 Z" fill={C.skinBase} />
+        <path d="M139 308 L127 398 L115 512 L121 512 C126 468 135 424 141 398 C147 358 152 312 155 278 Z" fill={C.skinShadow} opacity="0.48" />
+        <path d="M105 506 C103 516 103 527 105 536 C106 542 110 545 115 545 C119 545 122 541 123 535 C124 526 123 516 121 506 Z" fill={C.skinBase} />
+        <path d="M158 242 C145 237 132 245 123 268 L111 318 C110 323 113 327 119 329 L149 337 C153 338 157 335 158 330 L164 264 Z" fill={C.shirtBase} />
+        <path d="M149 262 L142 332 L149 337 C153 338 157 335 158 330 L164 264 Z" fill={C.shirtShadow} opacity="0.7" />
+        <path d="M111 316 L152 326 L149 338 C148 340 145 340 142 339 L110 330 C107 329 106 326 107 323 Z" fill={C.shirtShadow} />
+      </g>
+
+      {/* REAR 3/4 NECK & COLLAR */}
+      <g>
+        <path d="M188 178 L228 178 L234 224 L184 224 Z" fill={C.skinShadow} />
+        <path d="M178 214 Q212 208 242 214 L244 234 Q212 242 176 234 Z" fill={C.shirtBase} />
+        <path d="M176 230 Q212 238 244 230 L244 236 Q212 244 176 236 Z" fill={C.shirtShadow} opacity="0.8" />
+        <path d="M178 214 Q212 208 242 214" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.5" />
+      </g>
+
+      {/* REAR 3/4 HEAD (mostly back hair + slight warm cheek/jaw sliver on viewer's right, zero eyes) */}
+      <g transform={`rotate(${headTilt} 208 192)`}>
+        {/* Far cheek/jaw sliver peeking past hair on viewer's right */}
+        <path d="M232 104 C246 112 251 132 248 156 C246 174 238 188 228 194 L216 172 Z" fill={C.skinBase} />
+        <path d="M238 122 L249 128 C250 140 248 156 244 172 L236 172 Z" fill={C.skinShadow} opacity="0.32" />
+        {/* Lush back hair mass */}
+        <path d="M166 128 C161 94 177 62 210 58 C238 60 250 84 246 114 C244 128 240 138 237 148 C233 166 226 180 218 186 Q198 192 182 184 C172 174 168 152 166 128 Z" fill={C.hairBase} />
+        <path d="M174 74 C170 64 180 60 191 64 C189 55 204 52 220 58 C229 53 242 60 246 70 C252 69 256 76 252 84 C240 74 228 69 212 72 C194 74 182 75 174 74 Z" fill={C.hairBase} />
+        <path d="M180 168 Q200 176 220 168 L218 186 Q198 192 182 184 Z" fill={C.hairBack} />
+        <path d="M182 78 C198 68 216 68 232 78 C218 76 198 76 182 82 Z" fill={C.hairHighlight} opacity="0.62" />
+        <path d="M176 120 C192 114 210 114 226 120 C210 119 192 119 176 123 Z" fill={C.hairHighlight} opacity="0.22" />
+        {/* ONE open-front ear on viewer's left-side-back */}
+        <ellipse cx="182" cy="146" rx="8.6" ry="13.4" fill={C.skinShadow} />
+        <path d="M180 140 C177 144 178 151 182 153" fill="none" stroke={C.skinLine} strokeWidth="1.9" strokeLinecap="round" opacity="0.55" />
       </g>
     </g>
   </>

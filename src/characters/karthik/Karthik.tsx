@@ -1,13 +1,26 @@
 import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
-import { KarthikBack, KarthikSide, KarthikThreeQuarter } from "./views";
+import {
+  KarthikBack,
+  KarthikDeepThreeQuarter,
+  KarthikRearThreeQuarter,
+  KarthikSide,
+  KarthikThreeQuarter,
+} from "./views";
 
-export type KarthikView = "front" | "three-quarter" | "side" | "back";
+export type KarthikView =
+  | "front"
+  | "three-quarter"
+  | "deep-three-quarter"
+  | "side"
+  | "rear-three-quarter"
+  | "back";
 export type KarthikExpression = "neutral" | "happy" | "focused" | "surprised";
 export type KarthikMouth = "smile" | "closed" | "talk" | "wide";
 
 export interface KarthikProps {
   view?: KarthikView;
+  flip?: boolean; // true mirrors horizontally for all left-facing angles
   expression?: KarthikExpression;
   mouth?: KarthikMouth;
   blink?: number; // 0 = open, 1 = fully closed
@@ -38,6 +51,7 @@ export interface KarthikProps {
  */
 export const Karthik: React.FC<KarthikProps> = ({
   view = "front",
+  flip = false,
   expression = "neutral",
   mouth = "smile",
   blink = 0,
@@ -60,9 +74,13 @@ export const Karthik: React.FC<KarthikProps> = ({
         style={style}
         xmlns="http://www.w3.org/2000/svg"
       >
-        {view === "three-quarter" && <KarthikThreeQuarter {...viewProps} />}
-        {view === "side" && <KarthikSide {...viewProps} />}
-        {view === "back" && <KarthikBack {...viewProps} />}
+        <g transform={flip ? "translate(420 0) scale(-1 1)" : undefined}>
+          {view === "three-quarter" && <KarthikThreeQuarter {...viewProps} />}
+          {view === "deep-three-quarter" && <KarthikDeepThreeQuarter {...viewProps} />}
+          {view === "side" && <KarthikSide {...viewProps} />}
+          {view === "rear-three-quarter" && <KarthikRearThreeQuarter {...viewProps} />}
+          {view === "back" && <KarthikBack {...viewProps} />}
+        </g>
       </svg>
     );
   }
