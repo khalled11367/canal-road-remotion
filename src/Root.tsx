@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Composition } from "remotion";
-import { RiveSkinsTest } from "./shots/RiveSkinsTest";
+import { KarthikTracedTest } from "./shots/KarthikTracedTest";
 
 const MainVideo: React.FC = () => {
   return <AbsoluteFill style={{ backgroundColor: "#0b0f1b" }} />;
@@ -18,8 +18,8 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition
-        id="RiveSkinsTest"
-        component={RiveSkinsTest}
+        id="KarthikTracedTest"
+        component={KarthikTracedTest}
         durationInFrames={120}
         fps={30}
         width={1280}
