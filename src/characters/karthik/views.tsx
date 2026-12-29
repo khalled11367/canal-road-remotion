@@ -2,6 +2,7 @@ import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
 
 export interface ViewProps {
+  flat: boolean;
   expression: "neutral" | "happy" | "focused" | "surprised";
   mouth: "smile" | "closed" | "talk" | "wide";
   blink: number;
@@ -20,6 +21,7 @@ const getEyeDims = (expression: ViewProps["expression"], blink: number) => ({
 
 /** 3/4 View facing viewer's RIGHT (~35°) — exact same heights & baseline y = 855 as front view */
 export const KarthikThreeQuarter: React.FC<ViewProps> = ({
+  flat,
   expression,
   mouth,
   blink,
@@ -93,7 +95,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
           d="M153 468 L214 468 L212 544 L203 664 L194 812 C193 817 189 820 183 820 L170 820 C164 820 160 816 160 811 L156 660 L150 532 Z"
           fill={C.pantsBase}
         />
-        <path d="M196 468 L214 468 L212 544 L203 664 L194 812 L185 812 L191 664 L197 544 Z" fill={C.pantsShadow} opacity="0.55" />
+        <path d="M196 468 L214 468 L212 544 L203 664 L194 812 L185 812 L191 664 L197 544 Z" fill={C.pantsShadow} opacity={flat ? 0 : 0.55} />
         <path d="M165 656 Q179 663 193 655" fill="none" stroke={C.pantsShadow} strokeWidth="2.8" strokeLinecap="round" />
         <rect x="157" y="804" width="40" height="19" rx="5" fill={C.pantsCuff} />
         <line x1="161" y1="810" x2="193" y2="810" stroke="#334766" strokeWidth="1.8" opacity="0.55" />
@@ -127,8 +129,12 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
         {/* TORSO (angled 3/4 right) */}
         <g clipPath="url(#ktqTorsoClip)">
           <rect x="124" y="212" width="170" height="288" fill={C.shirtBase} />
-          <path d="M248 222 L292 222 L280 496 L242 496 L246 324 Z" fill={C.shirtShadow} opacity="0.72" />
-          <path d="M136 238 L184 222 L192 238 L146 260 Z" fill={C.shirtHighlight} opacity="0.58" />
+          {!flat && (
+            <>
+              <path d="M248 222 L292 222 L280 496 L242 496 L246 324 Z" fill={C.shirtShadow} opacity="0.72" />
+              <path d="M136 238 L184 222 L192 238 L146 260 Z" fill={C.shirtHighlight} opacity="0.58" />
+            </>
+          )}
           <path d="M140 239 Q149 278 147 324" fill="none" stroke={C.shirtDetail} strokeWidth="2.1" strokeLinecap="round" opacity="0.62" />
           {/* Foreshortened chest pocket */}
           <path d="M234 304 L257 304 L257 334 L245.5 340 L234 334 Z" fill={C.shirtShadow} opacity="0.36" />
@@ -149,7 +155,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
         {/* NEAR ARM (viewer's left — overlaps smoothly over torso edge) */}
         <g transform={`rotate(${rightArmDeg} 146 258)`}>
           <path d="M132 278 C120 308 112 352 108 398 C104 426 105 468 105 512 L121 512 C126 468 135 424 141 398 C147 358 152 312 155 278 Z" fill={C.skinBase} />
-          <path d="M139 308 L127 398 L115 512 L121 512 C126 468 135 424 141 398 C147 358 152 312 155 278 Z" fill={C.skinShadow} opacity="0.46" />
+          <path d="M139 308 L127 398 L115 512 L121 512 C126 468 135 424 141 398 C147 358 152 312 155 278 Z" fill={C.skinShadow} opacity={flat ? 0 : 0.46} />
           <path d="M118 398 Q128 403 136 397" fill="none" stroke={C.skinShadow} strokeWidth="2.4" strokeLinecap="round" />
           <g>
             <path d="M105 506 C103 516 103 527 105 536 C106 542 110 545 115 545 C119 545 122 541 123 535 C124 526 123 516 121 506 Z" fill={C.skinBase} />
@@ -157,7 +163,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
             <path d="M118 512 C123 514 126 520 126 527 C126 531 124 533 121 533 L119 518 Z" fill={C.skinBase} />
           </g>
           <path d="M158 242 C145 237 132 245 123 268 L111 318 C110 323 113 327 119 329 L149 337 C153 338 157 335 158 330 L164 264 Z" fill={C.shirtBase} />
-          <path d="M149 262 L142 332 L149 337 C153 338 157 335 158 330 L164 264 Z" fill={C.shirtShadow} opacity="0.7" />
+          <path d="M149 262 L142 332 L149 337 C153 338 157 335 158 330 L164 264 Z" fill={C.shirtShadow} opacity={flat ? 0 : 0.7} />
           <path d="M111 316 L152 326 L149 338 C148 340 145 340 142 339 L110 330 C107 329 106 326 107 323 Z" fill={C.shirtShadow} />
           <path d="M111 316 L152 326" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.55" />
         </g>
@@ -171,7 +177,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
           <path d="M187 226 L218 282 L236 226" fill="none" stroke={C.shirtCollarIn} strokeWidth="2.4" strokeLinejoin="round" opacity="0.58" />
           <path d="M184 218 L168 240 L187 268 L217 282 L195 238 Z" fill="#8C5D0E" opacity="0.55" />
           <path d="M236 218 L250 238 L236 266 L219 282 L230 238 Z" fill="#8C5D0E" opacity="0.6" />
-          <path d="M186 216 L169 234 L186 261 L217 278 L193 229 Z" fill={C.shirtHighlight} />
+          <path d="M186 216 L169 234 L186 261 L217 278 L193 229 Z" fill={flat ? C.shirtBase : C.shirtHighlight} />
           <path d="M186 261 L217 278 L193 229" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinejoin="round" opacity="0.6" />
           <path d="M234 216 L248 234 L236 261 L219 278 L232 229 Z" fill={C.shirtBase} />
           <path d="M236 261 L219 278 L232 229" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinejoin="round" opacity="0.65" />
@@ -186,9 +192,13 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
 
           <g clipPath="url(#ktqFaceClip)">
             <rect x="166" y="76" width="88" height="128" fill={C.skinBase} />
-            <path d="M229 82 C246 90 251 118 247 153 C244 177 232 195 218 200 L254 200 L254 82 Z" fill={C.skinShadow} opacity="0.4" />
-            <path d="M168 106 C188 98 208 102 224 97 C238 92 248 99 252 108 L252 78 L168 78 Z" fill={C.skinShadow} opacity="0.52" />
-            <ellipse cx="192" cy="162" rx="9" ry="4.2" fill="#B86B46" opacity="0.2" />
+            {!flat && (
+              <>
+                <path d="M229 82 C246 90 251 118 247 153 C244 177 232 195 218 200 L254 200 L254 82 Z" fill={C.skinShadow} opacity="0.4" />
+                <path d="M168 106 C188 98 208 102 224 97 C238 92 248 99 252 108 L252 78 L168 78 Z" fill={C.skinShadow} opacity="0.52" />
+                <ellipse cx="192" cy="162" rx="9" ry="4.2" fill="#B86B46" opacity="0.2" />
+              </>
+            )}
           </g>
 
           {/* Near Eye (viewer's left — full) */}
@@ -238,8 +248,12 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
           <path d="M168 126 C163 102 168 82 178 71 C188 60 206 56 222 58 C237 60 248 68 253 81 C258 93 255 110 249 124 C246 116 244 109 240 103 C232 92 222 89 210 94 C200 97 192 104 184 105 C178 106 174 116 172 126 Z" fill={C.hairBase} />
           <path d="M174 74 C170 64 180 60 191 64 C189 55 204 52 220 58 C229 53 242 60 247 70 C254 69 258 76 254 85 C242 74 228 69 212 72 C194 74 182 75 174 74 Z" fill={C.hairBase} />
           <path d="M173 118 L179 119 L177 136 Q175 138 173 132 Z" fill={C.hairBase} />
-          <path d="M189 74 C201 66 216 64 228 69 C218 71 206 73 194 78 Z" fill={C.hairHighlight} opacity="0.88" />
-          <path d="M218 80 C227 77 236 79 242 86 C234 84 226 84 218 85 Z" fill={C.hairHighlight} opacity="0.7" />
+          {!flat && (
+            <>
+              <path d="M189 74 C201 66 216 64 228 69 C218 71 206 73 194 78 Z" fill={C.hairHighlight} opacity="0.88" />
+              <path d="M218 80 C227 77 236 79 242 86 C234 84 226 84 218 85 Z" fill={C.hairHighlight} opacity="0.7" />
+            </>
+          )}
         </g>
       </g>
     </>
@@ -248,6 +262,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
 
 /** True Side Profile View facing viewer's RIGHT — strictly ONE eye, real profile nose/jaw, natural S-curve */
 export const KarthikSide: React.FC<ViewProps> = ({
+  flat,
   expression,
   mouth,
   blink,
@@ -278,7 +293,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
           d="M174 468 L250 468 C254 514 251 584 243 656 C239 714 233 768 230 812 C229 817 225 820 219 820 L199 820 C193 820 190 816 190 811 C188 776 179 730 177 694 C176 676 180 662 180 650 C172 590 168 528 174 468 Z"
           fill={C.pantsBase}
         />
-        <path d="M174 468 L192 468 C188 534 192 598 195 654 C193 676 196 720 199 812 L190 812 C188 776 179 730 177 694 C176 676 180 662 180 650 C172 590 168 528 174 468 Z" fill={C.pantsShadow} opacity="0.5" />
+        <path d="M174 468 L192 468 C188 534 192 598 195 654 C193 676 196 720 199 812 L190 812 C188 776 179 730 177 694 C176 676 180 662 180 650 C172 590 168 528 174 468 Z" fill={C.pantsShadow} opacity={flat ? 0 : 0.5} />
         <path d="M214 654 Q227 660 237 654" fill="none" stroke={C.pantsShadow} strokeWidth="2.6" strokeLinecap="round" />
         <rect x="188" y="804" width="44" height="19" rx="5" fill={C.pantsCuff} />
         {/* Profile Sneaker pointing RIGHT */}
@@ -300,8 +315,12 @@ export const KarthikSide: React.FC<ViewProps> = ({
         {/* TORSO (side profile) */}
         <g clipPath="url(#ksideTorsoClip)">
           <rect x="158" y="214" width="104" height="282" fill={C.shirtBase} />
-          <path d="M160 220 L192 220 L194 492 L160 492 Z" fill={C.shirtShadow} opacity="0.62" />
-          <path d="M240 226 L262 260 L258 486 L244 486 Z" fill={C.shirtHighlight} opacity="0.45" />
+          {!flat && (
+            <>
+              <path d="M160 220 L192 220 L194 492 L160 492 Z" fill={C.shirtShadow} opacity="0.62" />
+              <path d="M240 226 L262 260 L258 486 L244 486 Z" fill={C.shirtHighlight} opacity="0.45" />
+            </>
+          )}
           <path d="M174 475 Q214 483 254 475" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.45" />
         </g>
 
@@ -310,7 +329,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
           <path d="M192 182 L228 184 L232 224 L186 226 Z" fill={C.skinBase} />
           <path d="M192 184 C202 198 214 205 230 202 L228 184 Z" fill={C.skinShadow} opacity="0.88" />
           {/* Profile shirt collar wrapping smoothly around neck */}
-          <path d="M182 218 L230 220 L238 238 L225 256 L186 232 Z" fill={C.shirtHighlight} />
+          <path d="M182 218 L230 220 L238 238 L225 256 L186 232 Z" fill={flat ? C.shirtBase : C.shirtHighlight} />
           <path d="M186 232 L225 256 L221 264 L180 236 Z" fill={C.shirtShadow} opacity="0.62" />
           <path d="M182 218 L230 220 L225 256" fill="none" stroke={C.shirtDetail} strokeWidth="1.8" strokeLinejoin="round" opacity="0.6" />
         </g>
@@ -318,7 +337,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
         {/* NEAR ARM (subtle natural relaxed curve at elbow) */}
         <g transform={`rotate(${rightArmDeg} 206 258)`}>
           <path d="M193 278 C189 318 188 360 192 398 C196 432 204 474 208 512 L224 512 C226 474 225 432 221 398 C220 358 221 314 218 278 Z" fill={C.skinBase} />
-          <path d="M193 278 L202 278 C199 328 199 368 202 398 C205 434 211 474 214 512 L208 512 C204 474 196 432 192 398 C188 360 189 318 193 278 Z" fill={C.skinShadow} opacity="0.45" />
+          <path d="M193 278 L202 278 C199 328 199 368 202 398 C205 434 211 474 214 512 L208 512 C204 474 196 432 192 398 C188 360 189 318 193 278 Z" fill={C.skinShadow} opacity={flat ? 0 : 0.45} />
           <path d="M197 398 Q208 403 218 397" fill="none" stroke={C.skinShadow} strokeWidth="2.2" strokeLinecap="round" />
           {/* Clean short side hand */}
           <path d="M208 506 C206 516 206 527 208 536 C210 542 214 545 219 545 C223 545 226 541 227 535 C228 526 226 516 224 506 Z" fill={C.skinBase} />
@@ -326,7 +345,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
           <path d="M222 512 C227 514 230 520 230 527 C230 531 227 533 224 533 L222 518 Z" fill={C.skinBase} />
           {/* Profile short sleeve */}
           <path d="M188 246 C183 264 183 292 185 326 L227 326 C228 292 226 264 220 246 Z" fill={C.shirtBase} />
-          <path d="M185 264 L198 264 L199 326 L185 326 Z" fill={C.shirtShadow} opacity="0.58" />
+          <path d="M185 264 L198 264 L199 326 L185 326 Z" fill={C.shirtShadow} opacity={flat ? 0 : 0.58} />
           <rect x="184" y="318" width="44" height="14" rx="4" fill={C.shirtShadow} />
           <line x1="185" y1="318" x2="227" y2="318" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.55" />
         </g>
@@ -378,7 +397,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
           <path d="M174 74 C174 60 192 54 214 58 C226 52 242 60 246 74 C230 66 212 68 196 76 Z" fill={C.hairBase} />
           {/* Tapered sideburn blending organically into ear */}
           <path d="M186 124 L193 125 L191 140 Q188 142 185 137 Z" fill={C.hairBase} />
-          <path d="M186 73 C202 65 220 64 233 71 C221 72 205 75 191 81 Z" fill={C.hairHighlight} opacity="0.86" />
+          {!flat && <path d="M186 73 C202 65 220 64 233 71 C221 72 205 75 191 81 Z" fill={C.hairHighlight} opacity="0.86" />}
 
           {/* ONE open-front profile ear blended cleanly into jaw */}
           <ellipse cx="189" cy="147" rx="9" ry="13.5" fill={C.skinBase} />
@@ -391,6 +410,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
 
 /** Exact Back View — full rear hair, back collar, shoulder yoke seam, rear pockets, sneaker heels */
 export const KarthikBack: React.FC<ViewProps> = ({
+  flat,
   headTilt,
   breathe,
   leftArmDeg,
@@ -408,9 +428,9 @@ export const KarthikBack: React.FC<ViewProps> = ({
 
     {/* REAR LEGS & HEELS */}
     <g id="back-leg-left">
-      <rect x="159" y="806" width="21" height="32" rx="7" fill={C.skinShadow} />
+      <rect x="159" y="806" width="21" height="32" rx="7" fill={flat ? C.skinBase : C.skinShadow} />
       <path d="M148 468 L207 468 L204 544 L192 664 L184 812 C183 817 179 820 173 820 L161 820 C155 820 151 816 151 811 L147 660 L144 532 Z" fill={C.pantsBase} />
-      <path d="M190 468 L207 468 L204 544 L192 664 L184 812 L175 812 L182 664 L190 544 Z" fill={C.pantsShadow} opacity="0.58" />
+      <path d="M190 468 L207 468 L204 544 L192 664 L184 812 L175 812 L182 664 L190 544 Z" fill={C.pantsShadow} opacity={flat ? 0 : 0.58} />
       <rect x="148" y="804" width="40" height="19" rx="5" fill={C.pantsCuff} />
       {/* Rear heel view of sneaker */}
       <path d="M149 825 C149 822 153 820 169 820 C185 820 189 822 189 825 L191 846 L147 846 Z" fill={C.shoeUpper} />
@@ -419,9 +439,9 @@ export const KarthikBack: React.FC<ViewProps> = ({
     </g>
 
     <g id="back-leg-right">
-      <rect x="240" y="806" width="21" height="32" rx="7" fill={C.skinShadow} />
+      <rect x="240" y="806" width="21" height="32" rx="7" fill={flat ? C.skinBase : C.skinShadow} />
       <path d="M213 468 L272 468 L276 532 L273 660 L269 811 C269 816 265 820 259 820 L247 820 C241 820 237 817 236 812 L228 664 L216 544 Z" fill={C.pantsBase} />
-      <path d="M256 468 L272 468 L276 532 L273 660 L269 811 L259 811 L262 660 L261 532 Z" fill={C.pantsShadow} opacity="0.68" />
+      <path d="M256 468 L272 468 L276 532 L273 660 L269 811 L259 811 L262 660 L261 532 Z" fill={C.pantsShadow} opacity={flat ? 0 : 0.68} />
       <rect x="232" y="804" width="40" height="19" rx="5" fill={C.pantsCuff} />
       <path d="M231 825 C231 822 235 820 251 820 C267 820 271 822 271 825 L273 846 L229 846 Z" fill={C.shoeUpper} />
       <path d="M235 821 L267 821 L266 838 C258 841 244 841 236 838 Z" fill={C.shoeAccent} />
@@ -461,11 +481,13 @@ export const KarthikBack: React.FC<ViewProps> = ({
       {/* REAR TORSO (tailored horizontal shoulder yoke, zero buttons, zero V-neck) */}
       <g clipPath="url(#kbackTorsoClip)">
         <rect x="120" y="212" width="180" height="288" fill={C.shirtBase} />
-        <path d="M258 222 L298 222 L286 496 L252 496 L254 322 Z" fill={C.shirtShadow} opacity="0.7" />
-        <path d="M126 244 L144 244 L154 322 L152 492 L134 492 Z" fill={C.shirtShadow} opacity="0.28" />
-        {/* Clean rear shoulder yoke seam */}
-        <line x1="136" y1="274" x2="284" y2="274" stroke={C.shirtDetail} strokeWidth="2" opacity="0.55" />
-        <path d="M138 238 Q210 250 282 238 L284 274 L136 274 Z" fill={C.shirtHighlight} opacity="0.26" />
+        {!flat && (
+          <>
+            <path d="M258 222 L298 222 L286 496 L252 496 L254 322 Z" fill={C.shirtShadow} opacity="0.7" />
+            <path d="M126 244 L144 244 L154 322 L152 492 L134 492 Z" fill={C.shirtShadow} opacity="0.28" />
+            <path d="M138 238 Q210 250 282 238 L284 274 L136 274 Z" fill={C.shirtHighlight} opacity="0.26" />
+          </>
+        )}
         {/* Center back box pleat */}
         <line x1="210" y1="274" x2="210" y2="334" stroke={C.shirtDetail} strokeWidth="1.5" opacity="0.38" />
         {/* Armhole seams */}
@@ -484,18 +506,20 @@ export const KarthikBack: React.FC<ViewProps> = ({
 
       {/* REAR HEAD (full lush hair down to clean tapered nape + both ears) */}
       <g transform={`rotate(${headTilt} 210 192)`}>
-        <ellipse cx="171" cy="145" rx="8.4" ry="13.2" fill={C.skinShadow} />
-        <ellipse cx="249" cy="145" rx="8.4" ry="13.2" fill={C.skinShadow} />
+        <ellipse cx="171" cy="145" rx="8.4" ry="13.2" fill={flat ? C.skinBase : C.skinShadow} />
+        <ellipse cx="249" cy="145" rx="8.4" ry="13.2" fill={flat ? C.skinBase : C.skinShadow} />
         <path
           d="M168 128 C162 96 177 62 210 58 C243 62 258 96 252 128 C250 154 242 178 232 186 Q210 192 188 186 C178 178 170 154 168 128 Z"
           fill={C.hairBase}
         />
         <path d="M176 74 C172 65 180 61 190 65 C187 56 201 52 216 58 C224 52 238 58 243 67 C248 66 253 74 250 84 C240 74 228 69 212 72 C195 74 184 75 176 74 Z" fill={C.hairBase} />
-        {/* Clean darker nape contour */}
-        <path d="M188 168 Q210 176 232 168 L230 186 Q210 192 190 186 Z" fill={C.hairBack} />
-        {/* Subtle textured back-hair highlight arcs */}
-        <path d="M186 78 C202 68 220 68 236 78 C222 76 202 76 186 82 Z" fill={C.hairHighlight} opacity="0.6" />
-        <path d="M184 122 C200 116 218 116 234 122 C218 121 200 121 184 125 Z" fill={C.hairHighlight} opacity="0.22" />
+        {!flat && (
+          <>
+            <path d="M188 168 Q210 176 232 168 L230 186 Q210 192 190 186 Z" fill={C.hairBack} />
+            <path d="M186 78 C202 68 220 68 236 78 C222 76 202 76 186 82 Z" fill={C.hairHighlight} opacity="0.6" />
+            <path d="M184 122 C200 116 218 116 234 122 C218 121 200 121 184 125 Z" fill={C.hairHighlight} opacity="0.22" />
+          </>
+        )}
       </g>
     </g>
   </>
@@ -503,6 +527,7 @@ export const KarthikBack: React.FC<ViewProps> = ({
 
 /** Deep 3/4 / Half-Profile (~60° facing RIGHT) — nose juts past far cheek, far eye barely peeking, far shoulder tucked */
 export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
+  flat,
   expression,
   mouth,
   blink,
@@ -520,7 +545,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
           <path d="M178 124 C178 97 194 82 216 82 C236 82 246 96 246 122 C246 135 247 146 249 154 C248 166 245 182 234 192 C226 198 214 199 202 191 C186 180 178 154 178 124 Z" />
         </clipPath>
         <clipPath id="kdqTorsoClip">
-          <path d="M182 222 L152 238 C146 242 145 250 147 262 L158 326 L162 472 C162 478 166 482 173 483 Q214 491 250 483 C257 482 260 477 260 471 L260 326 L264 256 C264 246 260 238 254 235 L230 222 Z" />
+          <path d="M182 222 L152 238 C146 242 145 250 147 262 L158 326 L162 472 C162 478 166 482 173 483 Q214 491 250 483 C257 482 260 477 260 471 L260 326 L262 256 C262 246 257 236 248 232 L230 222 Z" />
         </clipPath>
         <clipPath id="kdqNearEyeClip">
           <ellipse cx="215" cy="141" rx="9.8" ry={eyeRy} />
@@ -578,8 +603,12 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
         {/* TORSO (~60° angled right) */}
         <g clipPath="url(#kdqTorsoClip)">
           <rect x="140" y="214" width="132" height="284" fill={C.shirtBase} />
-          <path d="M236 222 L272 222 L264 494 L232 494 Z" fill={C.shirtShadow} opacity="0.72" />
-          <path d="M148 238 L188 222 L196 238 L158 260 Z" fill={C.shirtHighlight} opacity="0.54" />
+          {!flat && (
+            <>
+              <path d="M236 222 L272 222 L264 494 L232 494 Z" fill={C.shirtShadow} opacity="0.72" />
+              <path d="M148 238 L188 222 L196 238 L158 260 Z" fill={C.shirtHighlight} opacity="0.54" />
+            </>
+          )}
           <path d="M152 240 Q160 278 158 324" fill="none" stroke={C.shirtDetail} strokeWidth="2.1" opacity="0.55" />
           {/* Foreshortened placket near far right edge */}
           <rect x="234" y="276" width="11" height="214" fill={C.shirtHighlight} opacity="0.25" />
@@ -627,9 +656,13 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
 
           <g clipPath="url(#kdqFaceClip)">
             <rect x="170" y="76" width="84" height="128" fill={C.skinBase} />
-            <path d="M234 82 C248 92 251 120 247 154 C244 176 232 194 220 200 L254 200 L254 82 Z" fill={C.skinShadow} opacity="0.34" />
-            <path d="M172 106 C192 98 212 102 228 97 C240 92 248 98 251 108 L251 78 L172 78 Z" fill={C.skinShadow} opacity="0.52" />
-            <ellipse cx="204" cy="162" rx="9" ry="4.2" fill="#B86B46" opacity="0.19" />
+            {!flat && (
+              <>
+                <path d="M234 82 C248 92 251 120 247 154 C244 176 232 194 220 200 L254 200 L254 82 Z" fill={C.skinShadow} opacity="0.34" />
+                <path d="M172 106 C192 98 212 102 228 97 C240 92 248 98 251 108 L251 78 L172 78 Z" fill={C.skinShadow} opacity="0.52" />
+                <ellipse cx="204" cy="162" rx="9" ry="4.2" fill="#B86B46" opacity="0.19" />
+              </>
+            )}
           </g>
 
           {/* Near Eye (full) */}
@@ -673,7 +706,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
           <path d="M166 128 C161 100 169 75 186 64 C206 54 232 58 245 78 C252 89 250 102 243 108 C236 96 223 93 209 100 C196 106 188 120 185 138 C184 150 182 158 178 164 C172 154 168 140 166 128 Z" fill={C.hairBase} />
           <path d="M174 74 C173 61 189 54 212 58 C225 52 240 60 246 72 C232 66 212 68 194 76 Z" fill={C.hairBase} />
           <path d="M182 121 L191 122 L189 138 Q186 140 182 135 Z" fill={C.hairBase} />
-          <path d="M188 73 C202 65 219 64 232 71 C220 72 204 75 192 81 Z" fill={C.hairHighlight} opacity="0.86" />
+          {!flat && <path d="M188 73 C202 65 219 64 232 71 C220 72 204 75 192 81 Z" fill={C.hairHighlight} opacity="0.86" />}
 
           {/* ONE open-front ear */}
           <ellipse cx="182" cy="146" rx="8.8" ry="13.5" fill={C.skinBase} />
@@ -686,6 +719,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
 
 /** Rear 3/4 View (~135° walking away facing back-right) — slight cheek/ear peek, rear yoke, rear pockets, sneaker heels */
 export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
+  flat,
   headTilt,
   breathe,
   leftArmDeg,
@@ -743,9 +777,13 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
       {/* REAR 3/4 TORSO (shifted shoulder yoke + box pleat, NO buttons/V-neck) */}
       <g clipPath="url(#krqTorsoClip)">
         <rect x="124" y="212" width="170" height="288" fill={C.shirtBase} />
-        <path d="M248 222 L292 222 L280 496 L242 496 L246 324 Z" fill={C.shirtShadow} opacity="0.72" />
+        {!flat && (
+          <>
+            <path d="M248 222 L292 222 L280 496 L242 496 L246 324 Z" fill={C.shirtShadow} opacity="0.72" />
+            <path d="M140 238 Q214 250 276 238 L278 274 L138 274 Z" fill={C.shirtHighlight} opacity="0.24" />
+          </>
+        )}
         <line x1="138" y1="274" x2="278" y2="274" stroke={C.shirtDetail} strokeWidth="2" opacity="0.55" />
-        <path d="M140 238 Q214 250 276 238 L278 274 L138 274 Z" fill={C.shirtHighlight} opacity="0.24" />
         <line x1="220" y1="274" x2="220" y2="334" stroke={C.shirtDetail} strokeWidth="1.5" opacity="0.4" />
         <path d="M140 239 Q149 278 147 324" fill="none" stroke={C.shirtDetail} strokeWidth="2.1" opacity="0.62" />
         <path d="M148 475 Q214 484 272 475" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.42" />
@@ -773,16 +811,20 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
       <g transform={`rotate(${headTilt} 208 192)`}>
         {/* Far cheek/jaw sliver peeking past hair on viewer's right */}
         <path d="M232 104 C246 112 251 132 248 156 C246 174 238 188 228 194 L216 172 Z" fill={C.skinBase} />
-        <path d="M238 122 L249 128 C250 140 248 156 244 172 L236 172 Z" fill={C.skinShadow} opacity="0.32" />
+        {!flat && <path d="M238 122 L249 128 C250 140 248 156 244 172 L236 172 Z" fill={C.skinShadow} opacity="0.32" />}
+        {/* ONE open-front ear on viewer's left side edge (breaks hair silhouette naturally!) */}
+        <ellipse cx="166" cy="146" rx="8.8" ry="13.4" fill={flat ? C.skinBase : C.skinShadow} />
+        <path d="M164 140 C161 144 162 151 166 153" fill="none" stroke={C.skinShadow} strokeWidth="2" strokeLinecap="round" opacity="0.75" />
         {/* Lush back hair mass */}
         <path d="M166 128 C161 94 177 62 210 58 C238 60 250 84 246 114 C244 128 240 138 237 148 C233 166 226 180 218 186 Q198 192 182 184 C172 174 168 152 166 128 Z" fill={C.hairBase} />
         <path d="M174 74 C170 64 180 60 191 64 C189 55 204 52 220 58 C229 53 242 60 246 70 C252 69 256 76 252 84 C240 74 228 69 212 72 C194 74 182 75 174 74 Z" fill={C.hairBase} />
-        <path d="M180 168 Q200 176 220 168 L218 186 Q198 192 182 184 Z" fill={C.hairBack} />
-        <path d="M182 78 C198 68 216 68 232 78 C218 76 198 76 182 82 Z" fill={C.hairHighlight} opacity="0.62" />
-        <path d="M176 120 C192 114 210 114 226 120 C210 119 192 119 176 123 Z" fill={C.hairHighlight} opacity="0.22" />
-        {/* ONE open-front ear on viewer's left-side-back */}
-        <ellipse cx="182" cy="146" rx="8.6" ry="13.4" fill={C.skinShadow} />
-        <path d="M180 140 C177 144 178 151 182 153" fill="none" stroke={C.skinLine} strokeWidth="1.9" strokeLinecap="round" opacity="0.55" />
+        {!flat && (
+          <>
+            <path d="M180 168 Q200 176 220 168 L218 186 Q198 192 182 184 Z" fill={C.hairBack} />
+            <path d="M182 78 C198 68 216 68 232 78 C218 76 198 76 182 82 Z" fill={C.hairHighlight} opacity="0.62" />
+            <path d="M176 120 C192 114 210 114 226 120 C210 119 192 119 176 123 Z" fill={C.hairHighlight} opacity="0.22" />
+          </>
+        )}
       </g>
     </g>
   </>
