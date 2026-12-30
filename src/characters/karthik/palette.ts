@@ -1,31 +1,38 @@
 export const KARTHIK_COLORS = {
-  // Skin (v12 upgraded value separation; v21 adds deep shadow, highlight & lip tint tokens)
+  // Skin (v24 cohesive warm South Indian skin + 3D subsurface & specular depth)
   skinBase: "#BC754A",
-  skinShadow: "#945632",
-  skinShadowDeep: "#743E20",
-  skinHighlight: "#DF9F75",
+  skinShadow: "#8E4F2C",
+  skinShadowDeep: "#633217",
+  skinHighlight: "#EAA97E",
+  skinHighlightPeak: "#F6C29D",
   skinLine: "#6E3D22",
-  skinInk: "#63361C",
+  skinInk: "#542B15",
   lipTint: "#A35643",
+  lipTop: "#7B3B31",
+  lipBot: "#B46050",
+  lipHi: "#E6A190",
+  lipLine: "#4B2118",
+  sss: "#C94D33",
   rimCool: "#D6E4F7",
 
   // Nails (subtle close-value dorsal flat tone — never bright floating stickers)
-  nailBase: "#CE936E",
-  nailEdge: "#8C5230",
-  nailTip: "#E8C3A8",
+  nailBase: "#DFA582",
+  nailEdge: "#7A4224",
+  nailTip: "#F7DFCE",
 
-  // Hair (v17 layered dark charcoal-slate — blended mid-tone avoids stripey bands)
-  hairBase: "#1C1923",
-  hairBack: "#121018",
-  hairMid: "#292536",
-  hairHighlight: "#48415B",
-  hairInk: "#0E0C12",
+  // Hair (v24 deep espresso-slate with sheen highlight)
+  hairBase: "#191620",
+  hairBack: "#0F0D15",
+  hairMid: "#2B263B",
+  hairHighlight: "#514A6B",
+  hairSheen: "#7A719C",
+  hairInk: "#0B090F",
 
   // Eyes & Brows
-  sclera: "#FAF8F4",
+  sclera: "#F8F5EE",
   iris: "#281710",
   catchlight: "#FFFFFF",
-  brow: "#1C1923",
+  brow: "#191620",
 
   // Outfit (NO bag, NO strap — sunny mustard-gold separates cleanly from #BC754A skin!)
   shirtBase: "#F2B83B",
@@ -38,15 +45,15 @@ export const KARTHIK_COLORS = {
 
   // Trousers & Shoes
   pantsBase: "#1F304D",
-  pantsShadow: "#131F33",
-  pantsHighlight: "#2E466E",
-  pantsCuff: "#17243A",
-  pantsInk: "#0D1524",
+  pantsShadow: "#121D31",
+  pantsHighlight: "#354F7A",
+  pantsCuff: "#162338",
+  pantsInk: "#0B1220",
   shoeUpper: "#F6F3EC",
-  shoeShade: "#CFCBC1",
+  shoeShade: "#C9C4B8",
   shoeStripe: "#F2B83B",
   shoeAccent: "#1F304D",
   shoeSole: "#223047",
-  shoeSoleShade: "#151F30",
+  shoeSoleShade: "#141D2C",
   shoeInk: "#4E5B70",
 } as const;
