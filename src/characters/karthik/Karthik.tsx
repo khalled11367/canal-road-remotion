@@ -1,6 +1,7 @@
 import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
 import { getTuckedWaist, KARTHIK_ANCHORS, pinOffset } from "./anchors";
+import { KarthikEar, KarthikTextureDefs } from "./textures";
 import {
   KarthikBack,
   KarthikDeepThreeQuarter,
@@ -97,10 +98,22 @@ export const Karthik: React.FC<KarthikProps> = ({
   const sw = (width = 1.3) => (flat ? 0 : width);
 
   const browConfig = {
-    neutral: { l: "M181 124 Q192 118 203 122", r: "M217 122 Q228 118 239 124" },
-    happy: { l: "M181 120 Q192 114 203 118", r: "M217 118 Q228 114 239 120" },
-    focused: { l: "M182 123 Q192 124 203 128", r: "M217 128 Q228 124 238 123" },
-    surprised: { l: "M180 115 Q192 108 203 113", r: "M217 113 Q228 108 240 115" },
+    neutral: {
+      l: "M204.2 131.4 C203.0 126.4 197.0 123.6 189.0 124.8 C183.8 125.6 180.0 128.4 179.0 131.2 C183.4 129.4 187.4 128.2 192.2 128.4 C197.4 128.6 201.0 130.2 204.2 131.4 Z",
+      r: "M215.8 131.4 C217.0 126.4 223.0 123.6 231.0 124.8 C236.2 125.6 240.0 128.4 241.0 131.2 C236.6 129.4 232.6 128.2 227.8 128.4 C222.6 128.6 219.0 130.2 215.8 131.4 Z",
+    },
+    happy: {
+      l: "M204.2 128.4 C203.0 123.0 197.0 120.2 189.0 121.4 C183.8 122.4 180.0 125.2 179.0 128.2 C183.4 126.4 187.4 125.2 192.2 125.4 C197.4 125.6 201.0 127.2 204.2 128.4 Z",
+      r: "M215.8 128.4 C217.0 123.0 223.0 120.2 231.0 121.4 C236.2 122.4 240.0 125.2 241.0 128.2 C236.6 126.4 232.6 125.2 227.8 125.4 C222.6 125.6 219.0 127.2 215.8 128.4 Z",
+    },
+    focused: {
+      l: "M204.4 134.0 C203.0 129.2 197.0 126.6 189.0 126.2 C183.8 126.0 180.0 127.8 179.0 130.0 C183.4 129.0 187.4 128.6 192.4 129.6 C197.6 130.6 201.2 132.4 204.4 134.0 Z",
+      r: "M215.6 134.0 C217.0 129.2 223.0 126.6 231.0 126.2 C236.2 126.0 240.0 127.8 241.0 130.0 C236.6 129.0 232.6 128.6 227.6 129.6 C222.4 130.6 218.8 132.4 215.6 134.0 Z",
+    },
+    surprised: {
+      l: "M204.2 124.2 C203.0 118.4 197.0 115.2 189.0 116.4 C183.8 117.4 180.0 120.4 179.0 123.6 C183.4 121.6 187.4 120.2 192.2 120.4 C197.4 120.6 201.0 122.8 204.2 124.2 Z",
+      r: "M215.8 124.2 C217.0 118.4 223.0 115.2 231.0 116.4 C236.2 117.4 240.0 120.4 241.0 123.6 C236.6 121.6 232.6 120.2 227.8 120.4 C222.6 120.6 219.0 122.8 215.8 124.2 Z",
+    },
   }[expression];
 
   const renderMouth = () => {
@@ -148,13 +161,32 @@ export const Karthik: React.FC<KarthikProps> = ({
             <path d="M199 174 Q210 176 221 174 L219 177 Q210 179 201 177 Z" fill="#FAF8F4" />
           </g>
         ) : (
-          <path
-            d="M198 178 Q212 183 226 173"
-            fill="none"
-            stroke={C.skinInk}
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
+          <g>
+            {!flat && (
+              <path
+                d="M201 180.6 Q211 184.5 222 178.5 Q213 187.2 201 180.6 Z"
+                fill={C.lipTint}
+                opacity="0.3"
+              />
+            )}
+            <path
+              d="M198.2 178.0 Q212.2 183.2 225.8 173.2"
+              fill="none"
+              stroke={C.skinInk}
+              strokeWidth="2.25"
+              strokeLinecap="round"
+            />
+            {!flat && (
+              <path
+                d="M197.2 176.8 L199.0 179.4 M224.8 172.0 L226.8 174.4"
+                fill="none"
+                stroke={C.skinInk}
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                opacity="0.55"
+              />
+            )}
+          </g>
         );
     }
   };
@@ -169,6 +201,19 @@ export const Karthik: React.FC<KarthikProps> = ({
   const torsoPath = `M${A.neckL.x} ${A.neckL.y} L${A.shoulderL.x} ${A.shoulderL.y} C${A.shoulderL.x - 5} ${A.shoulderL.y + 3} ${A.shoulderL.x - 6} ${A.shoulderL.y + 10} ${A.shoulderL.x - 4} ${A.shoulderL.y + 22} L146 326 C148 374 150 420 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} ${A.hemCornerY + 6} ${A.hemLeftX + 3} ${A.hemEdgeY - 1} ${A.hemLeftX + 9} ${A.hemEdgeY} Q210 ${A.hemEdgeY + 7} ${A.hemRightX - 9} ${A.hemEdgeY} C${A.hemRightX - 3} ${A.hemEdgeY - 1} ${A.hemRightX} ${A.hemCornerY + 6} ${A.hemRightX} ${A.hemCornerY} C270 420 272 374 274 326 L${A.shoulderR.x + 4} ${A.shoulderR.y + 22} C${A.shoulderR.x + 6} ${A.shoulderR.y + 10} ${A.shoulderR.x + 5} ${A.shoulderR.y + 3} ${A.shoulderR.x} ${A.shoulderR.y} L${A.neckR.x} ${A.neckR.y} Z`;
   const facePath =
     "M172 126 C171 100 187 82 210 82 C233 82 249 100 248 126 C248 153 242 173 230 187 C222 196 216 199 210 199 C204 199 198 196 190 187 C178 173 172 153 172 126 Z";
+  const neckPath = "M190 184 L230 184 L232 222 L236 236 L210 282 L184 236 L188 222 Z";
+  const collarLPath = "M186 216 L168 234 L184 261 L209 278 L190 229 Z";
+  const collarRPath = "M234 216 L252 234 L236 261 L211 278 L230 229 Z";
+  const sleeveLPath = `M${shL.x} ${shL.y} C${shL.x - 15} ${shL.y + 4} ${shL.x - 27} ${shL.y + 16} ${shL.x - 33} ${shL.y + 37} L106 322 Q134 333 161 322 L158 260 Z`;
+  const sleeveRPath = `M${shR.x} ${shR.y} C${shR.x + 15} ${shR.y + 4} ${shR.x + 27} ${shR.y + 16} ${shR.x + 33} ${shR.y + 37} L314 322 Q286 333 259 322 L262 260 Z`;
+  const eyeClipLPath =
+    expression === "surprised"
+      ? "M180.8 142.2 C184.2 134.8 199.8 134.8 203.2 142.2 C203.2 151.6 198.4 155.2 192 155.2 C185.6 155.2 180.8 151.6 180.8 142.2 Z"
+      : "M181.2 142.8 C184.5 137.0 199.5 137.0 202.8 142.8 C202.8 150.5 198.2 153.2 192 153.2 C185.8 153.2 181.2 150.5 181.2 142.8 Z";
+  const eyeClipRPath =
+    expression === "surprised"
+      ? "M216.8 142.2 C220.2 134.8 235.8 134.8 239.2 142.2 C239.2 151.6 234.4 155.2 228 155.2 C221.6 155.2 216.8 151.6 216.8 142.2 Z"
+      : "M217.2 142.8 C220.5 137.0 235.5 137.0 238.8 142.8 C238.8 150.5 234.2 153.2 228 153.2 C221.8 153.2 217.2 150.5 217.2 142.8 Z";
 
   return (
     <svg
@@ -180,11 +225,33 @@ export const Karthik: React.FC<KarthikProps> = ({
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
+        <KarthikTextureDefs prefix="kfront" flat={flat} />
         <clipPath id="karthikFaceClip">
           <path d={facePath} />
         </clipPath>
+        <clipPath id="karthikNeckClip">
+          <path d={neckPath} />
+        </clipPath>
         <clipPath id="karthikTorsoClip">
           <path d={torsoPath} />
+        </clipPath>
+        <clipPath id="karthikCollarLClip">
+          <path d={collarLPath} />
+        </clipPath>
+        <clipPath id="karthikCollarRClip">
+          <path d={collarRPath} />
+        </clipPath>
+        <clipPath id="karthikSleeveLClip">
+          <path d={sleeveLPath} />
+        </clipPath>
+        <clipPath id="karthikSleeveRClip">
+          <path d={sleeveRPath} />
+        </clipPath>
+        <clipPath id="karthikEyeLClip">
+          <path d={eyeClipLPath} />
+        </clipPath>
+        <clipPath id="karthikEyeRClip">
+          <path d={eyeClipRPath} />
         </clipPath>
         <clipPath id="karthikLegLClip">
           <path d={legLPath} />
@@ -650,10 +717,7 @@ export const Karthik: React.FC<KarthikProps> = ({
             />
           </g>
           {/* Single continuous shoulder-to-sleeve line pinned to shared shoulderL */}
-          <path
-            d={`M${shL.x} ${shL.y} C${shL.x - 15} ${shL.y + 4} ${shL.x - 27} ${shL.y + 16} ${shL.x - 33} ${shL.y + 37} L106 322 Q134 333 161 322 L158 260 Z`}
-            fill={C.shirtBase}
-          />
+          <path d={sleeveLPath} fill={C.shirtBase} />
           {!flat && (
             <>
               <path
@@ -662,6 +726,14 @@ export const Karthik: React.FC<KarthikProps> = ({
                 opacity="0.34"
               />
               <path d="M145 256 L158 260 L161 322 L144 326 Z" fill={C.shirtShadow} opacity="0.58" />
+              <rect
+                x="104"
+                y="240"
+                width="60"
+                height="94"
+                fill="url(#kfrontCottonWeave)"
+                clipPath="url(#karthikSleeveLClip)"
+              />
               <path
                 d={`M${shL.x} ${shL.y} C${shL.x - 15} ${shL.y + 4} ${shL.x - 27} ${shL.y + 16} ${shL.x - 33} ${shL.y + 37} L106 322`}
                 fill="none"
@@ -764,16 +836,21 @@ export const Karthik: React.FC<KarthikProps> = ({
             />
           </g>
           {/* Single continuous shoulder-to-sleeve line pinned to shared shoulderR */}
-          <path
-            d={`M${shR.x} ${shR.y} C${shR.x + 15} ${shR.y + 4} ${shR.x + 27} ${shR.y + 16} ${shR.x + 33} ${shR.y + 37} L314 322 Q286 333 259 322 L262 260 Z`}
-            fill={C.shirtBase}
-          />
+          <path d={sleeveRPath} fill={C.shirtBase} />
           {!flat && (
             <>
               <path
                 d={`M262 260 L${shR.x} ${shR.y + 2} C${shR.x + 14} ${shR.y + 5} ${shR.x + 27} ${shR.y + 17} ${shR.x + 33} ${shR.y + 37} L314 322 L268 326 Z`}
                 fill={C.shirtShadow}
                 opacity="0.58"
+              />
+              <rect
+                x="256"
+                y="240"
+                width="60"
+                height="94"
+                fill="url(#kfrontCottonWeave)"
+                clipPath="url(#karthikSleeveRClip)"
               />
               <path
                 d={`M${shR.x} ${shR.y} C${shR.x + 15} ${shR.y + 4} ${shR.x + 27} ${shR.y + 16} ${shR.x + 33} ${shR.y + 37} L314 322`}
@@ -901,10 +978,20 @@ export const Karthik: React.FC<KarthikProps> = ({
             strokeDasharray="3.5 2.5"
             opacity="0.58"
           />
+          {!flat && (
+            <rect
+              x="116"
+              y="210"
+              width="188"
+              height="292"
+              fill="url(#kfrontCottonWeave)"
+              pointerEvents="none"
+            />
+          )}
         </g>
         {!flat && <path d={torsoPath} fill="none" stroke={C.shirtInk} strokeWidth="1.4" />}
 
-        {/* --- NECK + COLLARBONE + OPEN 3D COLLAR --- */}
+        {/* --- NECK (clipped soft chin shadow — ZERO neckband overhang!) + COLLARBONE + OPEN 3D COLLAR --- */}
         <g id="neck-and-collar">
           <path
             d="M180 218 Q210 207 240 218 L244 234 Q210 223 176 234 Z"
@@ -912,19 +999,31 @@ export const Karthik: React.FC<KarthikProps> = ({
             stroke={ink(C.shirtInk)}
             strokeWidth={sw(1.2)}
           />
-          <path d="M190 184 L230 184 L232 222 L236 236 L210 282 L184 236 L188 222 Z" fill={C.skinBase} />
-          {!flat && (
-            <path
-              d="M214 186 L230 184 L232 222 L236 236 L210 282 L215 234 Z"
-              fill={C.skinShadow}
-              opacity="0.58"
-            />
-          )}
-          <path
-            d="M188 184 L232 184 L232 206 Q210 221 188 206 Z"
-            fill={C.skinShadow}
-            opacity={flat ? 0.35 : 0.92}
-          />
+          <g clipPath="url(#karthikNeckClip)">
+            <path d={neckPath} fill={C.skinBase} />
+            {!flat && (
+              <>
+                <path
+                  d="M214 184 L236 184 L236 282 L210 282 L215 234 Z"
+                  fill={C.skinShadow}
+                  opacity="0.46"
+                />
+                {/* Soft feathered chin-to-neck cast shadow strictly clipped inside neck */}
+                <path
+                  d="M186 184 L234 184 L234 218 Q210 232 186 218 Z"
+                  fill="url(#kfrontNeckShadow)"
+                />
+                <path d={neckPath} fill="url(#kfrontSkinGrain)" />
+              </>
+            )}
+            {flat && (
+              <path
+                d="M188 184 L232 184 L232 204 Q210 218 188 204 Z"
+                fill={C.skinShadow}
+                opacity="0.32"
+              />
+            )}
+          </g>
           <path
             d="M195 246 Q203 253 207 252 M225 246 Q217 253 213 252"
             fill="none"
@@ -947,20 +1046,40 @@ export const Karthik: React.FC<KarthikProps> = ({
             </>
           )}
           <path
-            d="M186 216 L168 234 L184 261 L209 278 L190 229 Z"
+            d={collarLPath}
             fill={flat ? C.shirtBase : C.shirtHighlight}
             stroke={ink(C.shirtInk)}
             strokeWidth={sw(1.35)}
             strokeLinejoin="round"
           />
           <path
-            d="M234 216 L252 234 L236 261 L211 278 L230 229 Z"
+            d={collarRPath}
             fill={C.shirtBase}
             stroke={ink(C.shirtInk)}
             strokeWidth={sw(1.35)}
             strokeLinejoin="round"
           />
-          {!flat && <path d="M234 216 L252 234 L236 261 L224 238 Z" fill={C.shirtShadow} opacity="0.5" />}
+          {!flat && (
+            <>
+              <path d="M234 216 L252 234 L236 261 L224 238 Z" fill={C.shirtShadow} opacity="0.5" />
+              <rect
+                x="166"
+                y="214"
+                width="46"
+                height="66"
+                fill="url(#kfrontCottonWeave)"
+                clipPath="url(#karthikCollarLClip)"
+              />
+              <rect
+                x="208"
+                y="214"
+                width="46"
+                height="66"
+                fill="url(#kfrontCottonWeave)"
+                clipPath="url(#karthikCollarRClip)"
+              />
+            </>
+          )}
           <path
             d="M184 222 L171 234 L185 256 L205 270 M236 222 L249 234 L235 256 L215 270"
             fill="none"
@@ -971,67 +1090,80 @@ export const Karthik: React.FC<KarthikProps> = ({
           />
         </g>
 
-        {/* --- HEAD + LAYERED HAIR + SOFTER CEL SHADOW + TINTED OUTLINES --- */}
+        {/* --- HEAD + ANATOMICAL EARS + MATTE GRAIN + SLEEK LASH ARCS + BRUSHED HAIR --- */}
         <g transform={`translate(210 142) scale(1.06) translate(-210 -142) rotate(${headTilt} 210 192)`}>
           <path
             d="M161 124 C156 90 175 60 210 58 C246 57 264 88 258 124 C255 140 249 151 245 155 L175 155 C171 150 164 140 161 124 Z"
             fill={C.hairBack}
           />
-          <ellipse
-            cx="170"
-            cy="147"
-            rx="8.4"
-            ry="13"
+          <KarthikEar
+            cx={169.5}
+            cy={146.5}
+            side="left"
             fill={C.skinBase}
-            stroke={ink(C.skinInk)}
-            strokeWidth={sw(1.2)}
+            grainUrl={flat ? undefined : "url(#kfrontSkinGrain)"}
+            flat={flat}
           />
-          <path
-            d="M168 141 C165 145 166 151 170 153"
-            fill="none"
-            stroke={C.skinInk}
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            opacity="0.7"
-          />
-          <ellipse
-            cx="250"
-            cy="147"
-            rx="8.4"
-            ry="13"
+          <KarthikEar
+            cx={250.5}
+            cy={146.5}
+            side="right"
             fill={flat ? C.skinBase : C.skinShadow}
-            stroke={ink(C.skinInk)}
-            strokeWidth={sw(1.2)}
-          />
-          <path
-            d="M252 141 C255 145 254 151 250 153"
-            fill="none"
-            stroke={C.skinInk}
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            opacity="0.72"
+            grainUrl={flat ? undefined : "url(#kfrontSkinGrain)"}
+            flat={flat}
           />
 
           <g clipPath="url(#karthikFaceClip)">
             <rect x="166" y="76" width="88" height="128" fill={C.skinBase} />
             {!flat && (
               <>
+                <ellipse cx="187" cy="161" rx="14" ry="8" fill="url(#kfrontCheekBlush)" />
+                <ellipse cx="233" cy="161" rx="13" ry="7.5" fill="url(#kfrontCheekBlush)" />
                 <path
-                  d="M229 82 C246 90 251 118 247 152 C242 178 228 195 212 200 L254 200 L254 82 Z"
-                  fill={C.skinShadow}
-                  opacity="0.44"
+                  d="M214 84 C232 94 242 118 240 148 C238 175 224 192 200 200 L254 200 L254 82 Z"
+                  fill="url(#kfrontJawGrad)"
                 />
                 <path
-                  d="M168 110 C185 101 204 104 220 98 C236 92 246 99 252 110 L252 78 L168 78 Z"
+                  d="M244.5 138 C242.5 160 235 178 222 190"
+                  fill="none"
+                  stroke={C.rimCool}
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  opacity="0.06"
+                />
+                <ellipse cx="187" cy="122" rx="18" ry="13" fill="url(#kfrontKeyGlow)" />
+                <ellipse cx="189" cy="155" rx="13" ry="8" fill="url(#kfrontKeyGlow)" opacity="0.82" />
+                <ellipse cx="208" cy="190" rx="8.5" ry="4.5" fill="url(#kfrontKeyGlow)" opacity="0.65" />
+                <path
+                  d="M171 102 C178 106 180 120 176 138 C172 132 170 118 171 102 Z"
                   fill={C.skinShadow}
-                  opacity="0.48"
+                  opacity="0.14"
                 />
                 <path
-                  d="M174 128 C176 116 184 110 194 112 C186 122 181 134 179 148 Z"
-                  fill={C.skinHighlight}
+                  d="M180 129 Q192 126 203 131 Q192 132 181 134 Z"
+                  fill={C.skinShadow}
+                  opacity="0.18"
+                />
+                <path
+                  d="M217 131 Q228 126 240 129 Q239 134 228 132 Z"
+                  fill={C.skinShadow}
                   opacity="0.28"
                 />
-                <ellipse cx="187" cy="161" rx="8" ry="3.5" fill={C.skinHighlight} opacity="0.24" />
+                <path
+                  d="M168 118 C182 108 194 114 205 108 C218 100 232 102 242 112 C247 116 250 120 252 124 L252 78 L168 78 Z"
+                  fill="url(#kfrontBangsGrad)"
+                />
+                <path
+                  d="M212 142 L216 160 Q212 167 203 166 L207 169 Q214 171 218 164 Z"
+                  fill={C.skinShadow}
+                  opacity="0.34"
+                />
+                <path
+                  d="M203 185 Q211 190 219 184 Q212 187 203 185 Z"
+                  fill={C.skinShadowDeep}
+                  opacity="0.35"
+                />
+                <rect x="166" y="76" width="88" height="128" fill="url(#kfrontSkinGrain)" />
               </>
             )}
           </g>
@@ -1039,65 +1171,103 @@ export const Karthik: React.FC<KarthikProps> = ({
 
           <g id="eyes">
             <g transform={`translate(192 145) scale(1 ${eyeScaleY}) translate(-192 -145)`}>
-              <ellipse
-                cx="192"
-                cy="145"
-                rx="10.8"
-                ry={eyeRy + 0.4}
-                fill={C.sclera}
-                stroke={ink(C.skinInk)}
-                strokeWidth={sw(0.9)}
-              />
-              <circle cx="193.5" cy="145" r={irisR + 0.2} fill={C.iris} />
-              <circle cx="196.2" cy="142.2" r="2.2" fill={C.catchlight} />
-              {!flat && <circle cx="191.2" cy="148.2" r="1.0" fill={C.catchlight} opacity="0.6" />}
+              {!flat && (
+                <path
+                  d="M183 136.5 Q192 131.8 201 136.5"
+                  fill="none"
+                  stroke={C.skinShadowDeep}
+                  strokeWidth="0.95"
+                  strokeLinecap="round"
+                  opacity="0.32"
+                />
+              )}
+              <g clipPath="url(#karthikEyeLClip)">
+                <ellipse cx="192" cy="145.5" rx="10.8" ry={eyeRy + 0.2} fill={C.sclera} />
+                {!flat && (
+                  <path
+                    d="M180 144.2 Q192 136 204 144.2 Q192 139.2 180 144.2 Z"
+                    fill="#C9C4B8"
+                    opacity="0.82"
+                  />
+                )}
+                <circle cx="193.5" cy="145.2" r={irisR + 0.15} fill="#2A170E" />
+                {!flat && (
+                  <path
+                    d="M188.6 146.5 A5.4 5.4 0 0 0 198.4 146.5 A5.8 3.2 0 0 1 188.6 146.5 Z"
+                    fill="#63361F"
+                  />
+                )}
+                <circle cx="193.5" cy="145.2" r={expression === "surprised" ? 2.5 : 3.0} fill="#120A07" />
+                <circle cx="196.2" cy="142.3" r="2.1" fill={C.catchlight} />
+                {!flat && <circle cx="191.0" cy="148.2" r="0.95" fill={C.catchlight} opacity="0.65" />}
+              </g>
               <path
-                d={`M180 ${expression === "surprised" ? 139 : 142} Q192 ${expression === "surprised" ? 129 : 132} 204 ${expression === "surprised" ? 139 : 142}`}
-                fill="none"
-                stroke={C.hairBase}
-                strokeWidth="4.6"
-                strokeLinecap="round"
+                d={
+                  expression === "surprised"
+                    ? "M180.4 142.2 C184.0 133.4 200.0 133.4 203.6 142.2 C199.6 136.4 184.4 136.4 180.4 142.2 Z"
+                    : "M180.6 143.0 C184.2 135.8 199.8 135.8 203.4 143.0 C199.4 138.2 184.6 138.2 180.6 143.0 Z"
+                }
+                fill={C.hairBase}
               />
               {!flat && (
                 <path
-                  d="M185 154 Q192 156 199 154"
+                  d="M185 153.6 Q192 155.8 199 153.4"
                   fill="none"
                   stroke={C.skinInk}
-                  strokeWidth="1.1"
+                  strokeWidth="1.05"
                   strokeLinecap="round"
-                  opacity="0.45"
+                  opacity="0.44"
                 />
               )}
             </g>
 
             <g transform={`translate(228 145) scale(1 ${eyeScaleY}) translate(-228 -145)`}>
-              <ellipse
-                cx="228"
-                cy="145"
-                rx="10.8"
-                ry={eyeRy + 0.4}
-                fill={C.sclera}
-                stroke={ink(C.skinInk)}
-                strokeWidth={sw(0.9)}
-              />
-              <circle cx="226.5" cy="145" r={irisR + 0.2} fill={C.iris} />
-              <circle cx="229.2" cy="142.2" r="2.2" fill={C.catchlight} />
-              {!flat && <circle cx="224.2" cy="148.2" r="1.0" fill={C.catchlight} opacity="0.6" />}
+              {!flat && (
+                <path
+                  d="M219 136.5 Q228 131.8 237 136.5"
+                  fill="none"
+                  stroke={C.skinShadowDeep}
+                  strokeWidth="0.95"
+                  strokeLinecap="round"
+                  opacity="0.34"
+                />
+              )}
+              <g clipPath="url(#karthikEyeRClip)">
+                <ellipse cx="228" cy="145.5" rx="10.8" ry={eyeRy + 0.2} fill={C.sclera} />
+                {!flat && (
+                  <path
+                    d="M216 144.2 Q228 136 240 144.2 Q228 139.2 216 144.2 Z"
+                    fill="#C2BDB1"
+                    opacity="0.86"
+                  />
+                )}
+                <circle cx="226.5" cy="145.2" r={irisR + 0.15} fill="#2A170E" />
+                {!flat && (
+                  <path
+                    d="M221.6 146.5 A5.4 5.4 0 0 0 231.4 146.5 A5.8 3.2 0 0 1 221.6 146.5 Z"
+                    fill="#63361F"
+                  />
+                )}
+                <circle cx="226.5" cy="145.2" r={expression === "surprised" ? 2.5 : 3.0} fill="#120A07" />
+                <circle cx="229.2" cy="142.3" r="2.1" fill={C.catchlight} />
+                {!flat && <circle cx="224.0" cy="148.2" r="0.95" fill={C.catchlight} opacity="0.65" />}
+              </g>
               <path
-                d={`M216 ${expression === "surprised" ? 139 : 142} Q228 ${expression === "surprised" ? 129 : 132} 240 ${expression === "surprised" ? 139 : 142}`}
-                fill="none"
-                stroke={C.hairBase}
-                strokeWidth="4.6"
-                strokeLinecap="round"
+                d={
+                  expression === "surprised"
+                    ? "M216.4 142.2 C220.0 133.4 236.0 133.4 239.6 142.2 C235.6 136.4 220.4 136.4 216.4 142.2 Z"
+                    : "M216.6 143.0 C220.2 135.8 235.8 135.8 239.4 143.0 C235.4 138.2 220.6 138.2 216.6 143.0 Z"
+                }
+                fill={C.hairBase}
               />
               {!flat && (
                 <path
-                  d="M221 154 Q228 156 235 154"
+                  d="M221 153.4 Q228 155.8 235 153.6"
                   fill="none"
                   stroke={C.skinInk}
-                  strokeWidth="1.1"
+                  strokeWidth="1.05"
                   strokeLinecap="round"
-                  opacity="0.45"
+                  opacity="0.44"
                 />
               )}
             </g>
@@ -1110,26 +1280,41 @@ export const Karthik: React.FC<KarthikProps> = ({
             )}
           </g>
 
-          <path d={browConfig.l} fill="none" stroke={C.brow} strokeWidth="4.2" strokeLinecap="round" />
-          <path d={browConfig.r} fill="none" stroke={C.brow} strokeWidth="4.2" strokeLinecap="round" />
+          <path d={browConfig.l} fill={C.brow} />
+          <path d={browConfig.r} fill={C.brow} />
 
-          {!flat && <path d="M210 148 L215 163 Q210 168 204 165" fill={C.skinShadow} opacity="0.28" />}
+          {!flat && (
+            <>
+              <path
+                d="M208.5 147.8 L209.4 160.2"
+                fill="none"
+                stroke={C.skinHighlight}
+                strokeWidth="1.45"
+                strokeLinecap="round"
+                opacity="0.34"
+              />
+              <ellipse cx="209.4" cy="161.2" rx="1.8" ry="1.1" fill={C.skinHighlight} opacity="0.36" />
+            </>
+          )}
           <path
-            d="M210 148 L214 164 Q210 168 204 165"
+            d="M211.2 147.5 L214.0 162.8 Q210.0 167.8 204.6 164.8"
             fill="none"
             stroke={flat ? C.skinShadow : C.skinInk}
-            strokeWidth={flat ? 2.6 : 2.1}
+            strokeWidth={flat ? 2.4 : 1.95}
             strokeLinecap="round"
             strokeLinejoin="round"
             opacity={flat ? 1 : 0.72}
           />
-
-          {renderMouth()}
-          {!flat && mouth === "smile" && expression === "neutral" && (
-            <path d="M206 186 Q211 188 216 185" fill="none" stroke={C.skinShadow} strokeWidth="1.4" strokeLinecap="round" opacity="0.72" />
+          {!flat && (
+            <>
+              <ellipse cx="206.4" cy="164.2" rx="1.35" ry="0.75" fill={C.skinShadowDeep} opacity="0.52" />
+              <ellipse cx="212.2" cy="164.0" rx="1.5" ry="0.8" fill={C.skinShadowDeep} opacity="0.66" />
+            </>
           )}
 
-          {/* Layered sculpted hair crown (blended charcoal mid-tone + subtle crown sheen) */}
+          {renderMouth()}
+
+          {/* Layered sculpted hair crown + brushed strand lines */}
           <path
             d="M169 128 C163 102 167 78 179 67 C192 55 212 53 231 59 C245 64 254 75 256 90 C257 104 253 118 248 128 C245 119 242 110 237 103 C230 92 217 91 202 97 C191 101 182 104 176 108 C172 112 170 120 169 128 Z"
             fill={C.hairBase}
@@ -1147,6 +1332,18 @@ export const Karthik: React.FC<KarthikProps> = ({
               <path d="M196 68 C208 62 222 61 232 66 C222 65 208 67 198 72 Z" fill={C.hairHighlight} opacity="0.62" />
               <path d="M214 82 C226 76 239 79 247 89 C237 85 225 84 214 87 Z" fill={C.hairMid} opacity="0.9" />
               <path d="M177 96 C188 86 202 82 214 83 C201 87 188 92 179 101 Z" fill={C.hairMid} opacity="0.72" />
+              <g fill="none" strokeLinecap="round" opacity="0.7">
+                <path d="M174 102 C186 78 214 66 244 78" stroke={C.hairHighlight} strokeWidth="0.95" />
+                <path d="M180 94 C194 74 220 68 242 84" stroke={C.hairMid} strokeWidth="1.2" />
+                <path d="M176 84 C194 64 224 60 248 76" stroke={C.hairHighlight} strokeWidth="0.85" />
+                <path d="M192 98 C206 84 226 80 244 92" stroke={C.hairHighlight} strokeWidth="0.8" />
+                <path d="M186 74 C202 60 222 58 238 66" stroke="#6B6287" strokeWidth="0.75" opacity="0.65" />
+                <path d="M174 114 C180 98 194 92 208 94" stroke={C.hairHighlight} strokeWidth="0.75" opacity="0.58" />
+                <path d="M226 98 C236 98 244 108 246 120" stroke={C.hairMid} strokeWidth="0.95" />
+                <path d="M171 124 L173 108" stroke={C.hairHighlight} strokeWidth="0.75" opacity="0.5" />
+                <path d="M204 60 C218 54 234 57 246 66" stroke="#786F96" strokeWidth="0.65" opacity="0.45" />
+                <path d="M184 68 C196 58 210 56 226 60" stroke={C.hairHighlight} strokeWidth="0.65" opacity="0.48" />
+              </g>
             </>
           )}
           <path

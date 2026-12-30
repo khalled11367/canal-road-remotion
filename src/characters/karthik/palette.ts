@@ -1,10 +1,13 @@
 export const KARTHIK_COLORS = {
-  // Skin (v12 upgraded value separation: richer warm medium-brown South Indian tone)
+  // Skin (v12 upgraded value separation; v21 adds deep shadow, highlight & lip tint tokens)
   skinBase: "#BC754A",
   skinShadow: "#945632",
-  skinHighlight: "#D99A73",
+  skinShadowDeep: "#743E20",
+  skinHighlight: "#DF9F75",
   skinLine: "#6E3D22",
-  skinInk: "#6B3B20",
+  skinInk: "#63361C",
+  lipTint: "#A35643",
+  rimCool: "#D6E4F7",
 
   // Nails (subtle close-value dorsal flat tone — never bright floating stickers)
   nailBase: "#CE936E",
