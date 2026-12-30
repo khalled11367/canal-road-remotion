@@ -201,8 +201,8 @@ export const KarthikActionsTest: React.FC = () => {
   }
 
   const config: Record<number, { action: ActionType; label: string; t: number; scroll?: number }> = {
-    0: { action: "walk", label: "1/12 · Walk (Fixed)", t: (local / 30) % 1, scroll: local * 9 },
-    1: { action: "run", label: "2/12 · Run", t: (local / 18) % 1, scroll: local * 20 },
+    0: { action: "walk", label: "1/12 · Walk (Fixed v10)", t: (local / 30) % 1, scroll: local * 9.7 },
+    1: { action: "run", label: "2/12 · Run (Fixed v10)", t: (local / 24) % 1, scroll: local * 25.7 },
     2: { action: "jump", label: "3/12 · Jump", t: k },
     3: { action: "crouch", label: "4/12 · Crouch", t: k },
     4: { action: "wave", label: "5/12 · Wave", t: k },

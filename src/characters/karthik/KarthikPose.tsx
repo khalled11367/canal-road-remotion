@@ -92,6 +92,107 @@ const ParcelBox: React.FC<{ cx: number; cy: number; rot?: number }> = ({
   </g>
 );
 
+interface GaitKeyframe {
+  nearThigh: number;
+  nearKnee: number;
+  nearFootWorld: number;
+  farThigh: number;
+  farKnee: number;
+  farFootWorld: number;
+  nearShoulder: number;
+  nearElbow: number;
+  farShoulder: number;
+  farElbow: number;
+  torsoDeg: number;
+  headDeg: number;
+  lift?: number; // extra airborne height in px (used only in Run flight phase)
+}
+
+function sampleGaitKeyframes(frames: GaitKeyframe[], t: number): GaitKeyframe {
+  const n = frames.length;
+  const wrapped = ((t % 1) + 1) % 1;
+  const pos = wrapped * n;
+  const i0 = Math.floor(pos) % n;
+  const i1 = (i0 + 1) % n;
+  const u = pos - Math.floor(pos);
+  // Smooth cubic ease within keyframe interval keeps poses crisp & organic
+  const k = u * u * (3 - 2 * u);
+  const a = frames[i0];
+  const b = frames[i1];
+  return {
+    nearThigh: lerp(a.nearThigh, b.nearThigh, k),
+    nearKnee: lerp(a.nearKnee, b.nearKnee, k),
+    nearFootWorld: lerp(a.nearFootWorld, b.nearFootWorld, k),
+    farThigh: lerp(a.farThigh, b.farThigh, k),
+    farKnee: lerp(a.farKnee, b.farKnee, k),
+    farFootWorld: lerp(a.farFootWorld, b.farFootWorld, k),
+    nearShoulder: lerp(a.nearShoulder, b.nearShoulder, k),
+    nearElbow: lerp(a.nearElbow, b.nearElbow, k),
+    farShoulder: lerp(a.farShoulder, b.farShoulder, k),
+    farElbow: lerp(a.farElbow, b.farElbow, k),
+    torsoDeg: lerp(a.torsoDeg, b.torsoDeg, k),
+    headDeg: lerp(a.headDeg, b.headDeg, k),
+    lift: lerp(a.lift ?? 0, b.lift ?? 0, k),
+  };
+}
+
+/** Exact lowest Y coordinate below hip pivot including rotated heel (-24, 31) and toe (+58, 31). */
+function legSoleDropY(thighDeg: number, kneeDeg: number, footWorldDeg: number): number {
+  const rT = degToRad(thighDeg);
+  const rK = degToRad(thighDeg + kneeDeg);
+  const rF = degToRad(footWorldDeg);
+  const ankleY = 186 * Math.cos(rT) + 166 * Math.cos(rK);
+  const heelY = -24 * Math.sin(rF) + 31 * Math.cos(rF);
+  const toeY = 58 * Math.sin(rF) + 31 * Math.cos(rF);
+  return ankleY + Math.max(heelY, toeY);
+}
+
+/**
+ * Richard Williams "Animator's Survival Kit" 8-keyframe Walk Cycle:
+ * Contact -> Down -> Passing -> Up (then exact opposite step mirror).
+ * Guarantees straight heel-strike, lifted bent-knee passing swing, and natural push-off (zero moonwalk!).
+ */
+const WALK_FRAMES: GaitKeyframe[] = [
+  // 0: Contact (near heel strikes straight ahead, far toe pushes behind)
+  { nearThigh: -26, nearKnee: 2, nearFootWorld: -14, farThigh: 22, farKnee: 14, farFootWorld: 20, nearShoulder: 22, nearElbow: -14, farShoulder: -24, farElbow: -26, torsoDeg: 4, headDeg: -3 },
+  // 1: Down (near knee absorbs weight, far heel lifts cleanly off ground)
+  { nearThigh: -14, nearKnee: 15, nearFootWorld: 0, farThigh: 18, farKnee: 38, farFootWorld: 28, nearShoulder: 16, nearElbow: -16, farShoulder: -16, farElbow: -24, torsoDeg: 5, headDeg: -4 },
+  // 2: Passing (near leg straight vertical supporting body, far knee bent & lifted clear of ground)
+  { nearThigh: 0, nearKnee: 2, nearFootWorld: 0, farThigh: -4, farKnee: 56, farFootWorld: 14, nearShoulder: 0, nearElbow: -18, farShoulder: 0, farElbow: -18, torsoDeg: 3, headDeg: -2 },
+  // 3: Up / High point (near leg rolls onto ball/toe, far shin unfolds forward in mid-air)
+  { nearThigh: 15, nearKnee: 4, nearFootWorld: 14, farThigh: -20, farKnee: 20, farFootWorld: -6, nearShoulder: -16, nearElbow: -24, farShoulder: 15, farElbow: -15, torsoDeg: 2, headDeg: -1 },
+  // 4: Opposite Contact (far heel strikes straight ahead, near toe pushes behind)
+  { nearThigh: 22, nearKnee: 14, nearFootWorld: 20, farThigh: -26, farKnee: 2, farFootWorld: -14, nearShoulder: -24, nearElbow: -26, farShoulder: 22, farElbow: -14, torsoDeg: 4, headDeg: -3 },
+  // 5: Opposite Down
+  { nearThigh: 18, nearKnee: 38, nearFootWorld: 28, farThigh: -14, farKnee: 15, farFootWorld: 0, nearShoulder: -16, nearElbow: -24, farShoulder: 16, farElbow: -16, torsoDeg: 5, headDeg: -4 },
+  // 6: Opposite Passing (near knee bent high clearing ground!)
+  { nearThigh: -4, nearKnee: 56, nearFootWorld: 14, farThigh: 0, farKnee: 2, farFootWorld: 0, nearShoulder: 0, nearElbow: -18, farShoulder: 0, farElbow: -18, torsoDeg: 3, headDeg: -2 },
+  // 7: Opposite Up
+  { nearThigh: -20, nearKnee: 20, nearFootWorld: -6, farThigh: 15, farKnee: 4, farFootWorld: 14, nearShoulder: 15, nearElbow: -15, farShoulder: -16, farElbow: -24, torsoDeg: 2, headDeg: -1 },
+];
+
+/**
+ * 8-keyframe Run Cycle: Contact -> Down (Squash) -> Drive (Push-off) -> Flight (Airborne!).
+ */
+const RUN_FRAMES: GaitKeyframe[] = [
+  // 0: Contact (near foot lands under/ahead of hip, far heel kicks high behind)
+  { nearThigh: -26, nearKnee: 14, nearFootWorld: -10, farThigh: 26, farKnee: 74, farFootWorld: 34, nearShoulder: 36, nearElbow: -86, farShoulder: -38, farElbow: -88, torsoDeg: 17, headDeg: -13, lift: 0 },
+  // 1: Down (compression under hip, far knee tucks rapidly forward)
+  { nearThigh: -6, nearKnee: 28, nearFootWorld: 0, farThigh: 4, farKnee: 92, farFootWorld: 22, nearShoulder: 14, nearElbow: -90, farShoulder: -14, farElbow: -86, torsoDeg: 19, headDeg: -14, lift: 0 },
+  // 2: Drive / Push-off (near leg blasts straight back off toe, far knee drives high forward)
+  { nearThigh: 30, nearKnee: 6, nearFootWorld: 26, farThigh: -34, farKnee: 66, farFootWorld: 10, nearShoulder: -34, nearElbow: -84, farShoulder: 34, farElbow: -90, torsoDeg: 20, headDeg: -15, lift: 6 },
+  // 3: Flight (BOTH feet clearly airborne!)
+  { nearThigh: 36, nearKnee: 56, nearFootWorld: 32, farThigh: -36, farKnee: 28, farFootWorld: -8, nearShoulder: -42, nearElbow: -86, farShoulder: 40, farElbow: -88, torsoDeg: 16, headDeg: -12, lift: 32 },
+  // 4: Opposite Contact
+  { nearThigh: 26, nearKnee: 74, nearFootWorld: 34, farThigh: -26, farKnee: 14, farFootWorld: -10, nearShoulder: -38, nearElbow: -88, farShoulder: 36, farElbow: -86, torsoDeg: 17, headDeg: -13, lift: 0 },
+  // 5: Opposite Down
+  { nearThigh: 4, nearKnee: 92, nearFootWorld: 22, farThigh: -6, farKnee: 28, farFootWorld: 0, nearShoulder: -14, nearElbow: -86, farShoulder: 14, farElbow: -90, torsoDeg: 19, headDeg: -14, lift: 0 },
+  // 6: Opposite Drive
+  { nearThigh: -34, nearKnee: 66, nearFootWorld: 10, farThigh: 30, farKnee: 6, farFootWorld: 26, nearShoulder: 34, nearElbow: -90, farShoulder: -34, farElbow: -84, torsoDeg: 20, headDeg: -15, lift: 6 },
+  // 7: Opposite Flight
+  { nearThigh: -36, nearKnee: 28, nearFootWorld: -8, farThigh: 36, farKnee: 56, farFootWorld: 32, nearShoulder: 40, nearElbow: -88, farShoulder: -42, farElbow: -86, torsoDeg: 16, headDeg: -12, lift: 32 },
+];
+
 /**
  * Pure-code flat-vector Karthik Side-Profile articulated 2-joint rig (no shading, no bag).
  * Joint caps sit directly on pivot centers so bending knees/elbows/hips stays 100% seamless.
@@ -830,86 +931,62 @@ export const KarthikAction: React.FC<KarthikActionProps> = ({
       }
 
       case "walk": {
-        // Grounded natural opposite arm/leg 2-step cycle over t = 0..1 with heel-to-toe roll
-        const p = t * Math.PI * 2;
-        const swing = Math.sin(p);
-        const nearThigh = -swing * 28;
-        const farThigh = swing * 28;
-        const nearKnee = Math.max(4, (Math.sin(p - 0.85) * 0.5 + 0.5) * 50);
-        const farKnee = Math.max(4, (Math.sin(p + Math.PI - 0.85) * 0.5 + 0.5) * 50);
-        const legDrop = (th: number, kn: number) =>
-          186 * Math.cos(degToRad(th)) + 166 * Math.cos(degToRad(th + kn)) + 31;
-        const maxDrop = Math.max(legDrop(nearThigh, nearKnee), legDrop(farThigh, farKnee));
+        // True 8-keyframe Walk Cycle (exact rotated heel/toe sole clamping to floor y=855!)
+        const kf = sampleGaitKeyframes(WALK_FRAMES, t);
+        const maxDrop = Math.max(
+          legSoleDropY(kf.nearThigh, kf.nearKnee, kf.nearFootWorld),
+          legSoleDropY(kf.farThigh, kf.farKnee, kf.farFootWorld),
+        );
         const hipY = 855 - maxDrop;
-
-        // Heel strike dorsiflex (-8°) on forward reach, plantarflex (+16°) on push-off
-        const footAngle = (th: number, kn: number, phase: number) => {
-          const swingLift = Math.sin(phase);
-          if (swingLift > 0.25) return -th - kn * 0.45 - 8 * swingLift;
-          if (swingLift < -0.25) return -th - kn * 0.72 + 12 * Math.abs(swingLift);
-          return -th - kn * 0.65;
-        };
-
-        const nearShoulder = swing * 28; // opposite near leg!
-        const farShoulder = -swing * 28; // opposite far leg!
-        const nearElbow = -16 - Math.max(0, -swing) * 20;
-        const farElbow = -16 - Math.max(0, swing) * 20;
 
         return (
           <ArticulatedSideBody
             hipX={210}
             hipY={hipY}
-            torsoDeg={4 + Math.cos(p * 2) * 1.4}
-            headDeg={-2 + Math.sin(p * 2) * 1.5}
-            nearThighDeg={nearThigh}
-            nearKneeDeg={nearKnee}
-            nearFootDeg={footAngle(nearThigh, nearKnee, p)}
-            farThighDeg={farThigh}
-            farKneeDeg={farKnee}
-            farFootDeg={footAngle(farThigh, farKnee, p + Math.PI)}
-            nearShoulderDeg={nearShoulder}
-            nearElbowDeg={nearElbow}
-            farShoulderDeg={farShoulder}
-            farElbowDeg={farElbow}
+            torsoDeg={kf.torsoDeg}
+            headDeg={kf.headDeg}
+            nearThighDeg={kf.nearThigh}
+            nearKneeDeg={kf.nearKnee}
+            nearFootDeg={kf.nearFootWorld - (kf.nearThigh + kf.nearKnee)}
+            farThighDeg={kf.farThigh}
+            farKneeDeg={kf.farKnee}
+            farFootDeg={kf.farFootWorld - (kf.farThigh + kf.farKnee)}
+            nearShoulderDeg={kf.nearShoulder}
+            nearElbowDeg={kf.nearElbow}
+            farShoulderDeg={kf.farShoulder}
+            farElbowDeg={kf.farElbow}
             blink={t > 0.72 && t < 0.8 ? 1 : 0}
           />
         );
       }
 
       case "run": {
-        // High-energy run cycle over t = 0..1 with airborne flight phase & pumped elbows!
-        const p = t * Math.PI * 2;
-        const swing = Math.sin(p);
-        const nearThigh = -swing * 44;
-        const farThigh = swing * 44;
-        const nearKnee = Math.max(10, (Math.sin(p - 0.65) * 0.5 + 0.5) * 84);
-        const farKnee = Math.max(10, (Math.sin(p + Math.PI - 0.65) * 0.5 + 0.5) * 84);
-        const legDrop = (th: number, kn: number) =>
-          186 * Math.cos(degToRad(th)) + 166 * Math.cos(degToRad(th + kn)) + 31;
-        const maxDrop = Math.max(legDrop(nearThigh, nearKnee), legDrop(farThigh, farKnee));
-        // Double-bounce flight lift peaks right between foot contacts
-        const flightLift = Math.pow(Math.abs(Math.sin(p)), 1.4) * 28;
-        const hipY = 855 - maxDrop - flightLift;
-        const shadowScale = 1 - (flightLift / 28) * 0.24;
+        // True 8-keyframe Run Cycle with real airborne flight phase & rotated sole clamping
+        const kf = sampleGaitKeyframes(RUN_FRAMES, t);
+        const maxDrop = Math.max(
+          legSoleDropY(kf.nearThigh, kf.nearKnee, kf.nearFootWorld),
+          legSoleDropY(kf.farThigh, kf.farKnee, kf.farFootWorld),
+        );
+        const lift = kf.lift ?? 0;
+        const hipY = 855 - maxDrop - lift;
+        const shadowScale = 1 - (lift / 32) * 0.28;
 
-        const nearShoulder = swing * 44;
-        const farShoulder = -swing * 44;
         return (
           <ArticulatedSideBody
             hipX={210}
             hipY={hipY}
-            torsoDeg={18 + Math.cos(p * 2) * 2}
-            headDeg={-13 + Math.sin(p * 2) * 1.5}
-            nearThighDeg={nearThigh}
-            nearKneeDeg={nearKnee}
-            nearFootDeg={-(nearThigh + nearKnee) * 0.62}
-            farThighDeg={farThigh}
-            farKneeDeg={farKnee}
-            farFootDeg={-(farThigh + farKnee) * 0.62}
-            nearShoulderDeg={nearShoulder}
-            nearElbowDeg={-86}
-            farShoulderDeg={farShoulder}
-            farElbowDeg={-86}
+            torsoDeg={kf.torsoDeg}
+            headDeg={kf.headDeg}
+            nearThighDeg={kf.nearThigh}
+            nearKneeDeg={kf.nearKnee}
+            nearFootDeg={kf.nearFootWorld - (kf.nearThigh + kf.nearKnee)}
+            farThighDeg={kf.farThigh}
+            farKneeDeg={kf.farKnee}
+            farFootDeg={kf.farFootWorld - (kf.farThigh + kf.farKnee)}
+            nearShoulderDeg={kf.nearShoulder}
+            nearElbowDeg={kf.nearElbow}
+            farShoulderDeg={kf.farShoulder}
+            farElbowDeg={kf.farElbow}
             brow="focused"
             mouth="effort"
             shadowScale={shadowScale}
