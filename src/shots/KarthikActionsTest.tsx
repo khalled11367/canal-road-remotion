@@ -126,7 +126,7 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
           letterSpacing: "0.02em",
         }}
       >
-        14/14 · Sleep
+        15/15 · Sleep
       </div>
     </AbsoluteFill>
   );
@@ -134,11 +134,11 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
 
 export const KarthikActionsTest: React.FC = () => {
   const frame = useCurrentFrame();
-  const segment = Math.min(13, Math.floor(frame / 60));
+  const segment = Math.min(14, Math.floor(frame / 60));
   const local = frame % 60;
   const k = local / 60;
 
-  if (segment === 13) {
+  if (segment === 14) {
     return (
       <AbsoluteFill>
         <NightSleepStage localFrame={local} />
@@ -163,19 +163,20 @@ export const KarthikActionsTest: React.FC = () => {
   }
 
   const config: Record<number, { action: ActionType; label: string; t: number; scroll?: number }> = {
-    0: { action: "walk", label: "1/14 · Walk (Neutral + Overlap)", t: (local / 30) % 1, scroll: local * 9.7 },
-    1: { action: "walkHappy", label: "2/14 · Walk: Happy Bounce", t: (local / 28) % 1, scroll: local * 11.4 },
-    2: { action: "walkSad", label: "3/14 · Walk: Sad Shuffle", t: (local / 42) % 1, scroll: local * 4.6 },
-    3: { action: "walkAngry", label: "4/14 · Walk: Angry Stomp", t: (local / 26) % 1, scroll: local * 11.6 },
-    4: { action: "walkSneak", label: "5/14 · Walk: Sneak Tiptoe", t: (local / 40) % 1, scroll: local * 5.8 },
-    5: { action: "run", label: "6/14 · Run (Flight + Overlap)", t: (local / 24) % 1, scroll: local * 25.7 },
-    6: { action: "jump", label: "7/14 · Jump (Squash & Stretch)", t: k },
-    7: { action: "doubleTake", label: "8/14 · Double-Take (Eyes First!)", t: k },
-    8: { action: "talk", label: "9/14 · Talk (8-Shape Lip-Sync)", t: k },
-    9: { action: "holdHeavy", label: "10/14 · Heavy Box (Back Lean)", t: k },
-    10: { action: "sitDown", label: "11/14 · Sit Down (Weight Shift)", t: k },
-    11: { action: "sad", label: "12/14 · Sad", t: k },
-    12: { action: "angry", label: "13/14 · Angry", t: k },
+    0: { action: "walk", label: "1/15 · Walk (v12)", t: (local / 30) % 1, scroll: local * 9.7 },
+    1: { action: "walkHappy", label: "2/15 · Walk: Happy Bounce", t: (local / 28) % 1, scroll: local * 11.4 },
+    2: { action: "walkSad", label: "3/15 · Walk: Sad Shuffle", t: (local / 42) % 1, scroll: local * 4.6 },
+    3: { action: "walkAngry", label: "4/15 · Walk: Angry Stomp", t: (local / 26) % 1, scroll: local * 11.6 },
+    4: { action: "walkSneak", label: "5/15 · Walk: Sneak Tiptoe", t: (local / 40) % 1, scroll: local * 5.8 },
+    5: { action: "run", label: "6/15 · Run (Flight)", t: (local / 24) % 1, scroll: local * 25.7 },
+    6: { action: "jump", label: "7/15 · Jump (Squash & Stretch)", t: k },
+    7: { action: "doubleTake", label: "8/15 · Double-Take (Eyes First!)", t: k },
+    8: { action: "talk", label: "9/15 · Talk (8-Shape Lip-Sync)", t: k },
+    9: { action: "holdChai", label: "10/15 · Cutting Chai Grip (v12)", t: k },
+    10: { action: "holdHeavy", label: "11/15 · Heavy Box (Back Lean)", t: k },
+    11: { action: "sitDown", label: "12/15 · Sit Down (Weight Shift)", t: k },
+    12: { action: "sad", label: "13/15 · Sad", t: k },
+    13: { action: "angry", label: "14/15 · Angry", t: k },
   };
   const { action, label, t, scroll = 0 } = config[segment];
 
@@ -187,6 +188,9 @@ export const KarthikActionsTest: React.FC = () => {
     action === "walkAngry" ||
     action === "walkSneak" ||
     action === "holdHeavy" ||
+    action === "holdChai" ||
+    action === "wave" ||
+    action === "talk" ||
     action === "doubleTake";
   const charW = (isMediumWide ? 600 : 420) * charScale;
   const charH = 900 * charScale;
@@ -201,7 +205,7 @@ export const KarthikActionsTest: React.FC = () => {
       <DaylightStage scrollX={scroll} label={label} />
 
       {/* Wooden bench behind Sit Down */}
-      {segment === 10 && (
+      {segment === 11 && (
         <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ position: "absolute", inset: 0 }}>
           <rect x="548" y="524" width="142" height="16" rx="4" fill="#925e34" />
           <rect x="558" y="540" width="12" height="94" fill="#664022" />

@@ -1,35 +1,40 @@
 export const KARTHIK_COLORS = {
-  // Skin (warm medium-brown South Indian palette, clean 2-tone cel shading)
-  skinBase: "#CC895C",
-  skinShadow: "#A86840",
-  skinHighlight: "#DE9F74",
-  skinLine: "#7E4B2D",
+  // Skin (v12 upgraded value separation: richer warm medium-brown South Indian tone)
+  skinBase: "#BC754A",
+  skinShadow: "#995C38",
+  skinHighlight: "#D6946B",
+  skinLine: "#6E3D22",
 
-  // Hair (warm charcoal-slate, never pure harsh #000000)
-  hairBase: "#211E24",
-  hairBack: "#161419",
-  hairHighlight: "#3D3A47",
+  // Nails (subtle close-value dorsal flat tone — never bright floating stickers)
+  nailBase: "#CE936E",
+  nailEdge: "#8C5230",
+  nailTip: "#E8C3A8",
+
+  // Hair (deep rich charcoal-slate, never pure harsh #000000)
+  hairBase: "#1E1B24",
+  hairBack: "#131117",
+  hairHighlight: "#383444",
 
   // Eyes & Brows
   sclera: "#FAF8F4",
-  iris: "#301E17",
+  iris: "#281710",
   catchlight: "#FFFFFF",
-  brow: "#211E24",
+  brow: "#1E1B24",
 
-  // Outfit (NO bag, NO strap)
-  shirtBase: "#E5A933",
-  shirtShadow: "#C28419",
-  shirtHighlight: "#F5C965",
-  shirtDetail: "#9A6612",
-  shirtCollarIn: "#8F5A38",
+  // Outfit (NO bag, NO strap — sunny mustard-gold separates cleanly from #BC754A skin!)
+  shirtBase: "#F2B83B",
+  shirtShadow: "#CE9622",
+  shirtHighlight: "#F9D06F",
+  shirtDetail: "#A67311",
+  shirtCollarIn: "#7F4D2D",
 
   // Trousers & Shoes
-  pantsBase: "#26344B",
-  pantsShadow: "#1A2538",
-  pantsCuff: "#1E2B40",
-  shoeUpper: "#F3F1EC",
-  shoeShade: "#DCD8CF",
-  shoeStripe: "#E5A933",
-  shoeAccent: "#26344B",
-  shoeSole: "#334155",
+  pantsBase: "#1F304D",
+  pantsShadow: "#142034",
+  pantsCuff: "#18263D",
+  shoeUpper: "#F7F5EF",
+  shoeShade: "#D5D2CA",
+  shoeStripe: "#F2B83B",
+  shoeAccent: "#1F304D",
+  shoeSole: "#26344B",
 } as const;

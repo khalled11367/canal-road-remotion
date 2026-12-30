@@ -1,5 +1,6 @@
 import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
+import { KarthikHand, type KarthikHandKind } from "./hands";
 
 export type KarthikAction =
   | "idle"
@@ -17,6 +18,7 @@ export type KarthikAction =
   | "pickup"
   | "hold"
   | "holdHeavy"
+  | "holdChai"
   | "sad"
   | "angry"
   | "sit"
@@ -313,6 +315,8 @@ interface SideAngles {
   farShoulderDeg?: number;
   farElbowDeg?: number;
   fists?: boolean;
+  nearHand?: KarthikHandKind;
+  farHand?: KarthikHandKind;
   blink?: number;
   brow?: "neutral" | "focused" | "sad" | "angry" | "happy" | "surprised";
   mouth?: "smile" | "closed" | "talk" | "effort" | "sad" | "sleep";
@@ -349,26 +353,28 @@ const SideLimbLeg: React.FC<{
   soleCol,
 }) => (
   <g transform={`rotate(${thighDeg} 0 0)`}>
-    <circle cx="0" cy="0" r="26" fill={pantsCol} />
-    <path d="M-26 0 L26 0 L21 186 L-21 186 Z" fill={pantsCol} />
+    <circle cx="0" cy="0" r="24" fill={pantsCol} />
+    {/* Straight-front vs curved-back thigh */}
+    <path d="M-24 0 L24 0 L19 186 L-18 186 C-26 124 -27 62 -24 0 Z" fill={pantsCol} />
     <g transform="translate(0 186)">
-      <circle cx="0" cy="0" r="21" fill={pantsCol} />
+      <circle cx="0" cy="0" r="19" fill={pantsCol} />
       <g transform={`rotate(${kneeDeg} 0 0)`}>
-        <path d="M-21 0 L21 0 L17 154 L-17 154 Z" fill={pantsCol} />
-        <rect x="-10" y="144" width="20" height="28" rx="7" fill={skinCol} />
-        <rect x="-21" y="138" width="42" height="17" rx="5" fill={cuffCol} />
+        {/* Sculpted calf taper -> slimmer ankle */}
+        <path d="M-19 0 L19 0 L13 150 L-12 150 C-19 112 -25 56 -19 0 Z" fill={pantsCol} />
+        <path d="M-16 8 Q-4 14 8 8" fill="none" stroke={C.pantsShadow} strokeWidth="2.2" strokeLinecap="round" opacity="0.55" />
+        <rect x="-8" y="142" width="16" height="28" rx="6" fill={skinCol} />
+        {/* 3D-wrapped curved trouser cuff */}
+        <path d="M-16 138 Q0 145 17 138 L16 154 Q0 162 -17 154 Z" fill={cuffCol} />
         <g transform={`translate(0 166) rotate(${footDeg} 0 0)`}>
+          {/* Chunkier balanced sneaker */}
           <path
-            d="M-22 2 C-26 6 -27 14 -27 22 L-27 25 C-27 28 -24 30 -20 30 L56 30 C62 30 65 26 63 20 C60 12 50 7 31 5 L8 -1 C0 3 -14 3 -22 2 Z"
+            d="M-22 2 C-26 6 -27 14 -27 23 L-27 26 C-27 29 -24 31 -20 31 L60 31 C66 31 69 26 66 20 C62 12 52 7 32 5 L8 -1 C0 3 -14 3 -22 2 Z"
             fill={shoeCol}
           />
           <path d="M-22 2 C-26 6 -27 14 -27 21 L-11 21 L-10 2 Z" fill={accentCol} />
           <path d="M22 6 L14 4 L7 21 L16 21 Z" fill={accentCol} />
           <path d="M10 3 L3 1 L-4 21 L4 21 Z" fill={stripeCol} />
-          <path
-            d="M-27 21 L63 21 L63 25 C63 29 60 31 56 31 L-21 31 C-25 31 -28 28 -27 23 Z"
-            fill={soleCol}
-          />
+          <path d="M-27 21 L66 21 L66 26 C66 30 63 31 59 31 L-21 31 C-25 31 -28 28 -27 23 Z" fill={soleCol} />
         </g>
       </g>
     </g>
@@ -382,35 +388,57 @@ const SideLimbArm: React.FC<{
   shirtCol: string;
   cuffCol: string;
   fist?: boolean;
-}> = ({ shoulderDeg, elbowDeg, skinCol, shirtCol, cuffCol, fist = false }) => (
-  <g transform={`rotate(${shoulderDeg} 0 0)`}>
-    <circle cx="0" cy="0" r="14" fill={skinCol} />
-    <path d="M-13 8 L13 8 L11 132 L-11 132 Z" fill={skinCol} />
-    <circle cx="0" cy="2" r="20" fill={shirtCol} />
-    <path d="M-20 4 C-22 24 -22 46 -20 68 L20 68 C22 46 22 24 20 4 Z" fill={shirtCol} />
-    <rect x="-21" y="60" width="42" height="13" rx="4" fill={cuffCol} />
-    <g transform="translate(0 132)">
-      <circle cx="0" cy="0" r="11" fill={skinCol} />
-      <g transform={`rotate(${elbowDeg} 0 0)`}>
-        <path d="M-11 0 L11 0 L8 112 L-8 112 Z" fill={skinCol} />
-        {fist ? (
-          <rect x="-12" y="106" width="25" height="24" rx="10" fill={skinCol} />
-        ) : (
-          <>
-            <path
-              d="M-9 106 C-11 116 -11 127 -9 135 C-7 141 -3 144 2 144 C6 144 9 140 10 134 C11 126 10 116 8 106 Z"
+  hand?: KarthikHandKind;
+}> = ({ shoulderDeg, elbowDeg, skinCol, shirtCol, cuffCol, fist = false, hand }) => {
+  const effectiveHand: KarthikHandKind = hand ?? (fist ? "fist" : "relaxed");
+  return (
+    <g transform={`rotate(${shoulderDeg} 0 0)`}>
+      <circle cx="0" cy="0" r="13" fill={skinCol} />
+      <path d="M-12 14 C-16 56 -15 96 -11 132 L11 132 C14 96 15 56 12 14 Z" fill={skinCol} />
+      {/* 3D-wrapped curved short sleeve */}
+      <circle cx="0" cy="2" r="19" fill={shirtCol} />
+      <path d="M-18 -6 C-24 14 -23 40 -20 66 Q2 78 23 66 C25 40 24 14 16 -6 Z" fill={shirtCol} />
+      <path d="M-20 62 Q2 76 23 62 L22 74 Q2 88 -21 74 Z" fill={cuffCol} />
+      <g transform="translate(0 132)">
+        <circle cx="0" cy="0" r="11" fill={skinCol} />
+        <g transform={`rotate(${elbowDeg} 0 0)`}>
+          <path d="M-11 0 L11 0 C13 38 9 76 6 112 L-6 112 C-9 76 -12 38 -11 0 Z" fill={skinCol} />
+          <path d="M-8 6 Q1 12 9 6" fill="none" stroke={C.skinShadow} strokeWidth="1.9" strokeLinecap="round" opacity="0.55" />
+          {effectiveHand === "chaiGrip" ? (
+            <KarthikHand
+              kind="chaiGrip"
               fill={skinCol}
+              line={C.skinLine}
+              transform="translate(2 128) rotate(90) scale(0.95)"
             />
-            <path
-              d="M6 112 C11 114 14 120 14 127 C14 131 11 133 8 133 L6 118 Z"
+          ) : effectiveHand === "wavePalm" ? (
+            <KarthikHand
+              kind="wavePalm"
               fill={skinCol}
+              line={C.skinLine}
+              mirrorX
+              transform="translate(0 134) rotate(180) scale(0.68)"
             />
-          </>
-        )}
+          ) : effectiveHand === "fist" ? (
+            <KarthikHand
+              kind="fist"
+              fill={skinCol}
+              line={C.skinLine}
+              transform="translate(0 118) rotate(90) scale(0.84)"
+            />
+          ) : (
+            <KarthikHand
+              kind={effectiveHand}
+              fill={skinCol}
+              line={C.skinLine}
+              transform="translate(0 112) scale(0.9)"
+            />
+          )}
+        </g>
       </g>
     </g>
-  </g>
-);
+  );
+};
 
 const ArticulatedSideBody: React.FC<SideAngles> = ({
   hipX = 210,
@@ -430,6 +458,8 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
   farShoulderDeg = 0,
   farElbowDeg = 0,
   fists = false,
+  nearHand,
+  farHand,
   blink = 0,
   brow = "neutral",
   mouth = "smile",
@@ -496,6 +526,7 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
               shirtCol={C.shirtShadow}
               cuffCol={C.shirtDetail}
               fist={fists}
+              hand={farHand}
             />
           </g>
 
@@ -518,33 +549,33 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
           {/* Pelvis cap tucked neatly under shirt hem */}
           <ellipse cx="0" cy="10" rx="26" ry="20" fill={C.pantsBase} />
 
-          {/* TORSO + NECK + HEAD */}
+          {/* S-CURVE v12 TORSO + NECK + HEAD */}
           <g transform={`rotate(${torsoDeg} 0 0) translate(0 ${breathe})`}>
             <path
-              d="M-24 -250 C-38 -240 -44 -216 -42 -186 C-40 -146 -34 -96 -34 -24 C-34 -6 -28 8 -18 10 L30 10 C38 8 42 -6 40 -22 C36 -60 32 -106 36 -148 C40 -196 38 -234 22 -250 Z"
+              d="M-22 -248 C-40 -238 -46 -214 -42 -182 C-36 -142 -28 -96 -34 -22 C-36 -4 -30 8 -20 12 Q2 24 36 12 C42 8 42 -8 38 -24 C32 -62 32 -106 38 -150 C44 -198 38 -236 20 -250 Z"
               fill={C.shirtBase}
             />
             <path
-              d="M-34 4 Q2 13 40 4"
+              d="M-32 4 Q2 18 36 4"
               fill="none"
               stroke={C.shirtDetail}
-              strokeWidth="1.8"
+              strokeWidth="1.6"
               opacity="0.45"
             />
             <path d="M-16 -288 L18 -286 L22 -246 L-22 -244 Z" fill={C.skinBase} />
             <path d="M-16 -286 C-6 -272 6 -266 20 -269 L18 -286 Z" fill={C.skinShadow} opacity="0.32" />
-            <path d="M-24 -254 L22 -252 L28 -236 L12 -224 L-22 -242 Z" fill={C.shirtBase} />
+            <path d="M-24 -254 Q2 -258 24 -252 L28 -236 L10 -224 L-22 -242 Z" fill={C.shirtBase} />
             <path
-              d="M-24 -254 L22 -252 L28 -236 L12 -224 L-22 -242 Z"
+              d="M-24 -254 Q2 -258 24 -252 L28 -236 L10 -224"
               fill="none"
               stroke={C.shirtDetail}
               strokeWidth="1.7"
               strokeLinejoin="round"
-              opacity="0.52"
+              opacity="0.55"
             />
 
-            {/* PROFILE HEAD w/ subtle follow-through hair spring! */}
-            <g transform={`translate(0 -284) rotate(${headDeg} 0 0)`}>
+            {/* PROFILE HEAD w/ thicker upper eyelid, lowered eye & follow-through hair spring! */}
+            <g transform={`translate(0 -284) scale(1.06) rotate(${headDeg} 0 0)`}>
               <path
                 d="M-44 -54 C-49 -92 -34 -124 0 -126 C28 -126 40 -108 37 -84 L-16 -10 C-30 -12 -40 -30 -44 -54 Z"
                 fill={C.hairBack}
@@ -572,7 +603,7 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
                     d={brow === "angry" ? "M11 -52 Q22 -55 31 -46" : "M12 -49 Q22 -58 30 -49"}
                     fill="none"
                     stroke={C.hairBase}
-                    strokeWidth="2.9"
+                    strokeWidth="4.4"
                     strokeLinecap="round"
                   />
                 </g>
@@ -653,6 +684,7 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
             shirtCol={C.shirtBase}
             cuffCol={C.shirtShadow}
             fist={fists}
+            hand={nearHand}
           />
         </g>
       </g>
@@ -868,17 +900,28 @@ const FrontKarthikPose: React.FC<FrontPoseConfig> = ({
               <circle cx="0" cy="0" r="11" fill={C.skinBase} />
               <path d="M-11 0 L11 0 L8 112 L-8 112 Z" fill={C.skinBase} />
               {openWaveHand ? (
-                <>
-                  <path d="M-11 108 C-14 118 -13 130 -9 139 C-5 145 4 145 9 139 C13 131 13 118 9 108 Z" fill={C.skinBase} />
-                  <path d="M8 110 C15 112 20 119 19 126 C18 130 14 132 10 130 Z" fill={C.skinBase} />
-                </>
+                <KarthikHand
+                  kind="wavePalm"
+                  fill={C.skinBase}
+                  line={C.skinLine}
+                  mirrorX
+                  transform="translate(0 134) rotate(180) scale(0.7)"
+                />
               ) : fists ? (
-                <rect x="-12" y="106" width="25" height="24" rx="10" fill={C.skinBase} />
+                <KarthikHand
+                  kind="fist"
+                  fill={C.skinBase}
+                  line={C.skinLine}
+                  transform="translate(0 118) rotate(90) scale(0.84)"
+                />
               ) : (
-                <>
-                  <path d="M-9 106 C-11 116 -11 127 -9 135 C-7 141 -3 144 2 144 C6 144 9 140 10 134 C11 126 10 116 8 106 Z" fill={C.skinBase} />
-                  <path d="M6 112 C11 114 14 120 14 127 C14 131 11 133 8 133 L6 118 Z" fill={C.skinBase} />
-                </>
+                <KarthikHand
+                  kind="relaxed"
+                  fill={C.skinBase}
+                  line={C.skinLine}
+                  mirrorX
+                  transform="translate(0 112) scale(0.9)"
+                />
               )}
             </g>
           </g>
@@ -1498,6 +1541,28 @@ export const KarthikAction: React.FC<KarthikActionProps> = ({
         );
       }
 
+      case "holdChai": {
+        // Approved v12 Chai Grip action: horizontal forearm + steaming cutting chai glass!
+        const breathe = Math.sin(t * Math.PI * 2) * 2.4;
+        return (
+          <ArticulatedSideBody
+            hipX={192}
+            hipY={472}
+            torsoDeg={2}
+            headDeg={-1 + Math.sin(t * Math.PI * 2) * 1.5}
+            nearShoulderDeg={-14}
+            nearElbowDeg={-78}
+            nearHand="chaiGrip"
+            farShoulderDeg={6}
+            farElbowDeg={-12}
+            breathe={breathe}
+            brow="happy"
+            mouth="smile"
+            blink={t > 0.72 && t < 0.82 ? 1 : 0}
+          />
+        );
+      }
+
       case "sitDown": {
         // #3 Animated stand -> lean forward weight shift -> hip drop onto bench -> upright settle!
         const k = clamp(t, 0, 1);
@@ -1659,6 +1724,9 @@ export const KarthikAction: React.FC<KarthikActionProps> = ({
     action === "walkAngry" ||
     action === "walkSneak" ||
     action === "holdHeavy" ||
+    action === "holdChai" ||
+    action === "wave" ||
+    action === "talk" ||
     action === "doubleTake";
   const vbW = isWide ? 900 : isMediumWide ? 600 : 420;
   const vbH = isWide ? 460 : 900;

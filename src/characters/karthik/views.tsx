@@ -208,7 +208,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
               <circle cx="203" cy="141" r={irisR} fill={C.iris} />
               <circle cx="205.4" cy="138.4" r="1.9" fill={C.catchlight} />
             </g>
-            <path d="M189 139.5 Q200 130 211 139" fill="none" stroke={C.hairBase} strokeWidth="3" strokeLinecap="round" />
+            <path d="M189 139.5 Q200 130 211 139" fill="none" stroke={C.hairBase} strokeWidth="4.4" strokeLinecap="round" />
           </g>
 
           {/* Far Eye (viewer's right — foreshortened inside cheek contour) */}
@@ -218,7 +218,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
               <circle cx="235" cy="141" r={irisR * 0.88} fill={C.iris} />
               <circle cx="237" cy="138.6" r="1.6" fill={C.catchlight} />
             </g>
-            <path d="M225 139 Q233 130.5 241 139.5" fill="none" stroke={C.hairBase} strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M225 139 Q233 130.5 241 139.5" fill="none" stroke={C.hairBase} strokeWidth="4.0" strokeLinecap="round" />
           </g>
 
           {blink > 0.72 && (
@@ -370,7 +370,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
               <circle cx="233.5" cy="140" r={irisR * 0.92} fill={C.iris} />
               <circle cx="235.5" cy="137.8" r="1.6" fill={C.catchlight} />
             </g>
-            <path d="M220 139 Q230 130 238 139" fill="none" stroke={C.hairBase} strokeWidth="2.9" strokeLinecap="round" />
+            <path d="M220 139 Q230 130 238 139" fill="none" stroke={C.hairBase} strokeWidth="4.4" strokeLinecap="round" />
           </g>
           {blink > 0.72 && (
             <path d="M221 141 Q230 145 237 141" fill="none" stroke={C.hairBase} strokeWidth="2.6" strokeLinecap="round" />
@@ -672,7 +672,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
               <circle cx="219" cy="141" r={irisR * 0.96} fill={C.iris} />
               <circle cx="221.2" cy="138.4" r="1.8" fill={C.catchlight} />
             </g>
-            <path d="M205 139.5 Q215 130 225 139" fill="none" stroke={C.hairBase} strokeWidth="3" strokeLinecap="round" />
+            <path d="M205 139.5 Q215 130 225 139" fill="none" stroke={C.hairBase} strokeWidth="4.4" strokeLinecap="round" />
           </g>
 
           {/* Far Eye (narrowly peeking right inside far brow edge) */}
@@ -681,7 +681,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
               <ellipse cx="240" cy="141" rx="5.0" ry={eyeRy * 0.94} fill={C.sclera} />
               <circle cx="242" cy="141" r={irisR * 0.72} fill={C.iris} />
             </g>
-            <path d="M235 139 Q240 131 245 140" fill="none" stroke={C.hairBase} strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M235 139 Q240 131 245 140" fill="none" stroke={C.hairBase} strokeWidth="3.8" strokeLinecap="round" />
           </g>
 
           {blink > 0.72 && (
