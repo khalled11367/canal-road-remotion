@@ -317,6 +317,7 @@ interface SideAngles {
   fists?: boolean;
   nearHand?: KarthikHandKind;
   farHand?: KarthikHandKind;
+  showFarArm?: boolean;
   blink?: number;
   brow?: "neutral" | "focused" | "sad" | "angry" | "happy" | "surprised";
   mouth?: "smile" | "closed" | "talk" | "effort" | "sad" | "sleep";
@@ -403,7 +404,7 @@ const SideLimbArm: React.FC<{
         <circle cx="0" cy="0" r="11" fill={skinCol} />
         <g transform={`rotate(${elbowDeg} 0 0)`}>
           <path d="M-11 0 L11 0 C13 38 9 76 6 112 L-6 112 C-9 76 -12 38 -11 0 Z" fill={skinCol} />
-          <path d="M-8 6 Q1 12 9 6" fill="none" stroke={C.skinShadow} strokeWidth="1.9" strokeLinecap="round" opacity="0.55" />
+          <path d="M-7 1 Q-1 5 3 -1" fill="none" stroke={C.skinShadow} strokeWidth="1.6" strokeLinecap="round" opacity="0.48" />
           {effectiveHand === "chaiGrip" ? (
             <KarthikHand
               kind="chaiGrip"
@@ -460,6 +461,7 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
   fists = false,
   nearHand,
   farHand,
+  showFarArm = true,
   blink = 0,
   brow = "neutral",
   mouth = "smile",
@@ -518,17 +520,19 @@ const ArticulatedSideBody: React.FC<SideAngles> = ({
           </g>
 
           {/* FAR ARM */}
-          <g transform={`rotate(${torsoDeg} 0 0) translate(8 ${-210 + breathe})`}>
-            <SideLimbArm
-              shoulderDeg={farShoulderDeg}
-              elbowDeg={farElbowDeg}
-              skinCol={C.skinShadow}
-              shirtCol={C.shirtShadow}
-              cuffCol={C.shirtDetail}
-              fist={fists}
-              hand={farHand}
-            />
-          </g>
+          {showFarArm && (
+            <g transform={`rotate(${torsoDeg} 0 0) translate(8 ${-210 + breathe})`}>
+              <SideLimbArm
+                shoulderDeg={farShoulderDeg}
+                elbowDeg={farElbowDeg}
+                skinCol={C.skinShadow}
+                shirtCol={C.shirtShadow}
+                cuffCol={C.shirtDetail}
+                fist={fists}
+                hand={farHand}
+              />
+            </g>
+          )}
 
           {/* NEAR LEG */}
           <g transform="translate(-2 0)">
@@ -1542,7 +1546,7 @@ export const KarthikAction: React.FC<KarthikActionProps> = ({
       }
 
       case "holdChai": {
-        // Approved v12 Chai Grip action: horizontal forearm + steaming cutting chai glass!
+        // Locked v13 true RIGHT-hand dorsal chai grip (far arm tucked behind torso, clean elbow bend!)
         const breathe = Math.sin(t * Math.PI * 2) * 2.4;
         return (
           <ArticulatedSideBody
@@ -1553,8 +1557,7 @@ export const KarthikAction: React.FC<KarthikActionProps> = ({
             nearShoulderDeg={-14}
             nearElbowDeg={-78}
             nearHand="chaiGrip"
-            farShoulderDeg={6}
-            farElbowDeg={-12}
+            showFarArm={false}
             breathe={breathe}
             brow="happy"
             mouth="smile"

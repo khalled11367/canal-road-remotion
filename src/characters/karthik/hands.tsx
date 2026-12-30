@@ -9,7 +9,8 @@ export type KarthikHandKind =
   | "point"
   | "thumbsUp"
   | "fist"
-  | "chaiGrip";
+  | "chaiGrip"
+  | "chaiGripLeft";
 
 export interface KarthikHandProps {
   kind: KarthikHandKind;
@@ -47,6 +48,32 @@ const SubtleNail: React.FC<{
       strokeWidth={1.0}
       strokeLinecap="round"
       opacity={0.55}
+    />
+  </g>
+);
+
+/** Subtle nail curving cleanly away around the RIGHT/far edge of the glass */
+const RightEdgeNail: React.FC<{ cx: number; cy: number; rx: number; ry: number }> = ({
+  cx,
+  cy,
+  rx,
+  ry,
+}) => (
+  <g transform={`translate(${cx} ${cy})`}>
+    <path
+      d={`M${-rx} ${-ry} L${rx * 0.4} ${-ry} C${rx * 1.15} ${-ry} ${rx * 1.15} ${ry} ${rx * 0.4} ${ry} L${-rx} ${ry} Q${-rx * 0.65} 0 ${-rx} ${-ry} Z`}
+      fill={C.nailBase}
+      stroke={C.nailEdge}
+      strokeWidth={0.65}
+      strokeOpacity={0.45}
+    />
+    <path
+      d={`M${-rx * 0.35} ${-ry * 0.62} C${-rx * 0.65} ${-ry * 0.3} ${-rx * 0.65} ${ry * 0.3} ${-rx * 0.35} ${ry * 0.62}`}
+      fill="none"
+      stroke={C.nailTip}
+      strokeWidth={0.9}
+      strokeLinecap="round"
+      opacity={0.5}
     />
   </g>
 );
@@ -209,24 +236,38 @@ export const KarthikHand: React.FC<KarthikHandProps> = ({
           </g>
         );
 
-      case "chaiGrip":
-      default:
+      case "chaiGripLeft":
         return (
           <g>
-            {/* Tightened snug palm curve behind glass */}
+            {/* Left-hand palm-side view (fingers wrap back left toward forearm, thumb on near side) */}
             <path d="M-20 -7 C-10 -15 10 -17 28 -14 L34 -12 L34 21 L24 22 C8 22 -6 19 -17 13 Z" fill={fill} />
             <CuttingChaiGlass x={22} y={4} />
-            {/* 4 wrapped fingers coming around RIGHT rim curving LEFT toward forearm */}
             <path d="M36 -13 L15 -13 C9 -13 9 -4 15 -4 L36 -4 Z M36 -4 L13 -4 C7 -4 7 5 13 5 L36 5 Z M35 5 L14 5 C8 5 8 14 14 14 L35 14 Z M33 14 L18 14 C12 14 12 22 18 22 L33 22 Z" fill={fill} />
             <path d="M14 -4 L34 -4 M13 5 L34 5 M15 14 L32 14" stroke={line} strokeWidth={1.5} strokeLinecap="round" opacity={0.56} />
-            {/* Subtle dorsal nails facing LEFT toward forearm */}
             <SubtleNail cx={13.8} cy={-8.5} rx={2.2} ry={2.5} rot={-90} />
             <SubtleNail cx={12.2} cy={0.5} rx={2.2} ry={2.5} rot={-90} />
             <SubtleNail cx={13.2} cy={9.5} rx={2.1} ry={2.4} rot={-90} />
             <SubtleNail cx={17.0} cy={18.0} rx={1.9} ry={2.2} rot={-90} />
-            {/* Near stabilizing thumb */}
             <path d="M-16 -6 C-8 -16 4 -18 10 -12 C14 -8 10 -2 4 -1 C-3 0 -10 1 -16 4 Z" fill={fill} />
             <path d="M-8 -2 C-2 -3 4 -3 8 -6" fill="none" stroke={line} strokeWidth={1.4} strokeLinecap="round" opacity={0.45} />
+          </g>
+        );
+
+      case "chaiGrip":
+      default:
+        return (
+          <g>
+            {/* True RIGHT-hand dorsal chai grip (back of palm faces camera, thumb tucked behind glass, 4 fingers wrap right!) */}
+            <path d="M-8 -16 C0 -24 10 -24 14 -16 L14 -8 L-8 -8 Z" fill={C.skinShadow} />
+            <CuttingChaiGlass x={22} y={4} />
+            <path d="M-20 -7 C-10 -14 2 -15 11 -13 L11 22 C2 23 -10 18 -20 13 Z" fill={fill} />
+            <path d="M6 -9 Q8 -10 10 -9 M6 0 Q8 -1 10 0 M6 9 Q8 8 10 9 M6 18 Q8 17 10 18" fill="none" stroke={line} strokeWidth={1.3} strokeLinecap="round" opacity={0.42} />
+            <path d="M9 -13 L30 -13 C36 -13 38 -4 31 -4 L9 -4 Z M9 -4 L31 -4 C37 -4 38 5 31 5 L9 5 Z M9 5 L30 5 C36 5 37 14 30 14 L9 14 Z M9 14 L26 14 C32 14 33 22 26 22 L9 22 Z" fill={fill} />
+            <path d="M11 -4 L32 -4 M11 5 L31 5 M11 14 L29 14" stroke={line} strokeWidth={1.45} strokeLinecap="round" opacity={0.54} />
+            <RightEdgeNail cx={32.5} cy={-8.5} rx={2.3} ry={2.6} />
+            <RightEdgeNail cx={33.2} cy={0.5} rx={2.3} ry={2.6} />
+            <RightEdgeNail cx={32.2} cy={9.5} rx={2.2} ry={2.4} />
+            <RightEdgeNail cx={28.5} cy={18.0} rx={2.0} ry={2.2} />
           </g>
         );
     }
