@@ -1499,12 +1499,15 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
             flat={flat}
             detailed={false}
           />
-          <path d="M222 96 C236 104 244 120 244 138 C244 156 239 178 223 193 L206 176 Z" fill={C.skinBase} stroke={ink(C.skinInk)} strokeWidth={sw(1.25)} />
+          <path d="M222 96 C236 104 244 120 244 138 C244 156 239 170 230 180 C224 186 216 187 206 182 L206 168 Z" fill={C.skinBase} />
           {!flat && (
             <>
-              <path d="M222 96 C236 104 244 120 244 138 C244 156 239 178 223 193 L206 176 Z" fill="url(#krqSkinGrain)" />
-              <path d="M223 185 Q234 176 239 162 L241 168 Q235 186 223 193 Z" fill={C.skinShadow} opacity="0.48" />
+              <path d="M222 96 C236 104 244 120 244 138 C244 156 239 170 230 180 C224 186 216 187 206 182 L206 168 Z" fill="url(#krqSkinGrain)" />
+              <path d="M210 180 C220 183 227 180 234 171 C238 166 240 160 242 154 L242 162 C239 171 235 177 229 181 C223 186 216 186 208 182 Z" fill={C.skinShadow} opacity="0.45" />
             </>
+          )}
+          {!flat && (
+            <path d="M222 96 C236 104 244 120 244 138 C244 156 239 170 230 180 C225 185 218 186 211 184" fill="none" stroke={C.skinInk} strokeWidth="1.25" strokeLinecap="round" />
           )}
           <path
             d="M168 128 C162 94 178 62 210 58 C236 60 249 82 246 112 C243 122 237 127 230 130 C223 133 221 144 220 156 C219 169 214 179 205 185 Q188 190 176 180 C170 168 168 148 168 128 Z"
