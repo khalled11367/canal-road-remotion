@@ -1,5 +1,6 @@
 import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
+import { getTuckedWaist, KARTHIK_ANCHORS, pinOffset } from "./anchors";
 import {
   KarthikBack,
   KarthikDeepThreeQuarter,
@@ -158,12 +159,14 @@ export const Karthik: React.FC<KarthikProps> = ({
     }
   };
 
-  const legLPath =
-    "M151 478 L205 478 C206 534 199 596 191 654 C188 678 189 706 187 732 C185 758 182 782 180 803 L156 803 C152 778 148 746 146 716 C144 690 148 666 149 650 C145 596 144 536 151 478 Z";
-  const legRPath =
-    "M215 478 L269 478 C276 536 275 596 271 650 C272 666 276 690 274 716 C272 746 268 778 264 803 L240 803 C238 782 235 758 233 732 C231 706 232 678 229 654 C221 596 214 534 215 478 Z";
-  const torsoPath =
-    "M180 220 L144 236 C139 239 138 246 140 258 L146 326 C148 374 150 420 148 474 C148 480 151 484 157 485 Q210 492 263 485 C269 484 272 480 272 474 C270 420 272 374 274 326 L280 258 C282 246 281 239 276 236 L240 220 Z";
+  const A = KARTHIK_ANCHORS.front;
+  const W = getTuckedWaist(A);
+  const shL = pinOffset(A.shoulderL, 2, 1);
+  const shR = pinOffset(A.shoulderR, -2, 1);
+
+  const legLPath = `M${W.leftX} ${W.topY} L205 ${W.topY} C206 534 199 596 191 654 C188 678 189 706 187 732 C185 758 182 782 180 803 L156 803 C152 778 148 746 146 716 C144 690 148 666 149 650 C145 596 144 536 ${W.leftX} ${W.topY} Z`;
+  const legRPath = `M215 ${W.topY} L${W.rightX} ${W.topY} C276 536 275 596 271 650 C272 666 276 690 274 716 C272 746 268 778 264 803 L240 803 C238 782 235 758 233 732 C231 706 232 678 229 654 C221 596 214 534 215 ${W.topY} Z`;
+  const torsoPath = `M${A.neckL.x} ${A.neckL.y} L${A.shoulderL.x} ${A.shoulderL.y} C${A.shoulderL.x - 5} ${A.shoulderL.y + 3} ${A.shoulderL.x - 6} ${A.shoulderL.y + 10} ${A.shoulderL.x - 4} ${A.shoulderL.y + 22} L146 326 C148 374 150 420 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} ${A.hemCornerY + 6} ${A.hemLeftX + 3} ${A.hemEdgeY - 1} ${A.hemLeftX + 9} ${A.hemEdgeY} Q210 ${A.hemEdgeY + 7} ${A.hemRightX - 9} ${A.hemEdgeY} C${A.hemRightX - 3} ${A.hemEdgeY - 1} ${A.hemRightX} ${A.hemCornerY + 6} ${A.hemRightX} ${A.hemCornerY} C270 420 272 374 274 326 L${A.shoulderR.x + 4} ${A.shoulderR.y + 22} C${A.shoulderR.x + 6} ${A.shoulderR.y + 10} ${A.shoulderR.x + 5} ${A.shoulderR.y + 3} ${A.shoulderR.x} ${A.shoulderR.y} L${A.neckR.x} ${A.neckR.y} Z`;
   const facePath =
     "M172 126 C171 100 187 82 210 82 C233 82 249 100 248 126 C248 153 242 173 230 187 C222 196 216 199 210 199 C204 199 198 196 190 187 C178 173 172 153 172 126 Z";
 
@@ -545,13 +548,13 @@ export const Karthik: React.FC<KarthikProps> = ({
         </g>
       </g>
 
-      {/* Pelvis bridge + hem cast shadow + fly J-stitch (tucked 100% inside shirt hem!) */}
-      <path d="M151 478 L269 478 L269 514 L217 514 L211 508 L205 514 L151 514 Z" fill={C.pantsBase} />
+      {/* Pelvis bridge + hem cast shadow + fly J-stitch (derived from shared waist pins!) */}
+      <path d={`M${W.leftX} ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 514 L217 514 L211 508 L205 514 L${W.leftX} 514 Z`} fill={C.pantsBase} />
       {!flat && (
         <>
-          <path d="M214 478 L269 478 L269 514 L217 514 L211 508 Z" fill={C.pantsShadow} opacity="0.58" />
+          <path d={`M214 ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 514 L217 514 L211 508 Z`} fill={C.pantsShadow} opacity="0.58" />
           <path
-            d="M150 480 Q210 496 270 480 L270 496 Q210 508 150 494 Z"
+            d={`M${W.leftX - 1} ${W.topY + 2} Q210 ${W.topY + 18} ${W.rightX + 1} ${W.topY + 2} L${W.rightX + 1} ${W.topY + 18} Q210 ${W.topY + 30} ${W.leftX - 1} ${W.topY + 16} Z`}
             fill={C.pantsInk}
             opacity="0.48"
           />
@@ -646,21 +649,21 @@ export const Karthik: React.FC<KarthikProps> = ({
               opacity="0.62"
             />
           </g>
-          {/* Single continuous shoulder-to-sleeve line (zero double shoulder hump!) */}
+          {/* Single continuous shoulder-to-sleeve line pinned to shared shoulderL */}
           <path
-            d="M146 237 C131 241 119 253 113 274 L106 322 Q134 333 161 322 L158 260 Z"
+            d={`M${shL.x} ${shL.y} C${shL.x - 15} ${shL.y + 4} ${shL.x - 27} ${shL.y + 16} ${shL.x - 33} ${shL.y + 37} L106 322 Q134 333 161 322 L158 260 Z`}
             fill={C.shirtBase}
           />
           {!flat && (
             <>
               <path
-                d="M115 272 C121 254 132 245 144 242 L141 254 C131 256 123 263 119 278 Z"
+                d={`M115 272 C121 254 132 245 ${shL.x - 2} ${shL.y + 5} L141 254 C131 256 123 263 119 278 Z`}
                 fill={C.shirtHighlight}
                 opacity="0.34"
               />
               <path d="M145 256 L158 260 L161 322 L144 326 Z" fill={C.shirtShadow} opacity="0.58" />
               <path
-                d="M146 237 C131 241 119 253 113 274 L106 322"
+                d={`M${shL.x} ${shL.y} C${shL.x - 15} ${shL.y + 4} ${shL.x - 27} ${shL.y + 16} ${shL.x - 33} ${shL.y + 37} L106 322`}
                 fill="none"
                 stroke={C.shirtInk}
                 strokeWidth="1.35"
@@ -760,19 +763,20 @@ export const Karthik: React.FC<KarthikProps> = ({
               opacity="0.62"
             />
           </g>
+          {/* Single continuous shoulder-to-sleeve line pinned to shared shoulderR */}
           <path
-            d="M274 237 C289 241 301 253 307 274 L314 322 Q286 333 259 322 L262 260 Z"
+            d={`M${shR.x} ${shR.y} C${shR.x + 15} ${shR.y + 4} ${shR.x + 27} ${shR.y + 16} ${shR.x + 33} ${shR.y + 37} L314 322 Q286 333 259 322 L262 260 Z`}
             fill={C.shirtBase}
           />
           {!flat && (
             <>
               <path
-                d="M262 260 L274 239 C288 242 301 254 307 274 L314 322 L268 326 Z"
+                d={`M262 260 L${shR.x} ${shR.y + 2} C${shR.x + 14} ${shR.y + 5} ${shR.x + 27} ${shR.y + 17} ${shR.x + 33} ${shR.y + 37} L314 322 L268 326 Z`}
                 fill={C.shirtShadow}
                 opacity="0.58"
               />
               <path
-                d="M274 237 C289 241 301 253 307 274 L314 322"
+                d={`M${shR.x} ${shR.y} C${shR.x + 15} ${shR.y + 4} ${shR.x + 27} ${shR.y + 16} ${shR.x + 33} ${shR.y + 37} L314 322`}
                 fill="none"
                 stroke={C.shirtInk}
                 strokeWidth="1.35"

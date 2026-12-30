@@ -1,5 +1,6 @@
 import React from "react";
 import { KARTHIK_COLORS as C } from "./palette";
+import { getTuckedWaist, KARTHIK_ANCHORS, pinOffset } from "./anchors";
 
 export interface ViewProps {
   flat: boolean;
@@ -38,14 +39,16 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
   const ink = (c: string) => inkOf(flat, c);
   const sw = (w = 1.3) => swOf(flat, w);
 
+  const A = KARTHIK_ANCHORS.threeQuarter;
+  const W = getTuckedWaist(A);
+  const shL = pinOffset(A.shoulderL, 4, -1);
+  const shR = pinOffset(A.shoulderR, -2, 1);
+
   const facePath =
     "M174 126 C173 99 190 82 214 82 C236 82 249 98 249 124 C249 144 248 164 238 182 C231 194 224 199 216 199 C202 199 189 191 180 176 C174 162 174 144 174 126 Z";
-  const torsoPath =
-    "M180 222 L144 235 C139 238 137 245 138 256 L146 326 C152 374 154 422 151 474 C151 479 154 483 160 484 Q214 491 260 484 C266 483 271 479 271 474 C270 422 272 374 273 324 L278 256 C279 246 277 239 272 236 L236 222 Z";
-  const legNearPath =
-    "M153 478 L214 478 L212 544 L203 664 L194 812 C193 817 189 820 183 820 L170 820 C164 820 160 816 160 811 L156 660 L150 532 Z";
-  const legFarPath =
-    "M210 478 L264 478 L268 534 L263 660 L256 811 C256 816 252 820 246 820 L234 820 C228 820 224 817 224 812 L219 664 L212 544 Z";
+  const torsoPath = `M${A.neckL.x} ${A.neckL.y} L${A.shoulderL.x} ${A.shoulderL.y} C${A.shoulderL.x - 5} ${A.shoulderL.y + 3} ${A.shoulderL.x - 7} ${A.shoulderL.y + 10} ${A.shoulderL.x - 6} ${A.shoulderL.y + 21} L146 326 C152 374 154 422 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} ${A.hemCornerY + 5} ${A.hemLeftX + 3} ${A.hemEdgeY - 1} ${A.hemLeftX + 9} ${A.hemEdgeY} Q214 ${A.hemEdgeY + 7} ${A.hemRightX - 11} ${A.hemEdgeY} C${A.hemRightX - 5} ${A.hemEdgeY - 1} ${A.hemRightX} ${A.hemCornerY + 5} ${A.hemRightX} ${A.hemCornerY} C270 422 272 374 273 324 L${A.shoulderR.x + 6} ${A.shoulderR.y + 20} C${A.shoulderR.x + 7} ${A.shoulderR.y + 10} ${A.shoulderR.x + 5} ${A.shoulderR.y + 3} ${A.shoulderR.x} ${A.shoulderR.y} L${A.neckR.x} ${A.neckR.y} Z`;
+  const legNearPath = `M${W.leftX - 1} ${W.topY} L214 ${W.topY} L212 544 L203 664 L194 812 C193 817 189 820 183 820 L170 820 C164 820 160 816 160 811 L156 660 L150 532 Z`;
+  const legFarPath = `M210 ${W.topY} L${W.rightX} ${W.topY} L268 534 L263 660 L256 811 C256 816 252 820 246 820 L234 820 C228 820 224 817 224 812 L219 664 L212 544 Z`;
 
   const nearBrow =
     expression === "focused"
@@ -150,10 +153,10 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
         <line x1="159" y1="849.5" x2="241" y2="849.5" stroke="#94A3B8" strokeWidth="1.2" opacity="0.72" />
       </g>
 
-      {/* Pelvis bridge + hem cast shadow (tucked inside shirt hem!) */}
-      <path d="M155 478 L264 478 L264 514 L216 514 L212 498 L206 514 L154 514 Z" fill={C.pantsBase} />
-      <path d="M216 478 L264 478 L264 514 L216 514 Z" fill={C.pantsShadow} opacity={flat ? 0.5 : 0.72} />
-      <path d="M154 480 Q214 495 266 480 L266 496 Q214 508 154 494 Z" fill={C.pantsInk} opacity={flat ? 0.32 : 0.48} />
+      {/* Pelvis bridge + hem cast shadow (derived from shared waist pins!) */}
+      <path d={`M${W.leftX + 1} ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 514 L216 514 L212 498 L206 514 L${W.leftX} 514 Z`} fill={C.pantsBase} />
+      <path d={`M216 ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 514 L216 514 Z`} fill={C.pantsShadow} opacity={flat ? 0.5 : 0.72} />
+      <path d={`M${W.leftX} ${W.topY + 2} Q214 ${W.topY + 17} ${W.rightX + 2} ${W.topY + 2} L${W.rightX + 2} ${W.topY + 18} Q214 ${W.topY + 30} ${W.leftX} ${W.topY + 16} Z`} fill={C.pantsInk} opacity={flat ? 0.32 : 0.48} />
 
       {/* UPPER BODY */}
       <g transform={`translate(0, ${breathe})`}>
@@ -168,7 +171,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
             <path d="M299 508 C301 518 301 527 299 536 C298 542 294 545 289 545 C285 545 282 541 281 535 C280 526 281 517 284 508" fill="none" stroke={C.skinInk} strokeWidth="1.25" />
           )}
           <path
-            d="M270 237 C280 241 287 252 291 268 L300 318 C301 323 298 327 293 329 L268 336 C264 337 260 334 259 329 L256 264 Z"
+            d={`M${shR.x} ${shR.y} C${shR.x + 10} ${shR.y + 4} ${shR.x + 17} ${shR.y + 15} 291 268 L300 318 C301 323 298 327 293 329 L268 336 C264 337 260 334 259 329 L256 264 Z`}
             fill={C.shirtShadow}
             stroke={ink(C.shirtInk)}
             strokeWidth={sw(1.3)}
@@ -229,8 +232,8 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
               </>
             )}
           </g>
-          {/* Flush near shoulder-to-sleeve line (zero double hump on 35°!) */}
-          <path d="M148 234 C135 239 126 250 120 270 L111 318 C110 323 113 327 119 329 L149 337 C153 338 157 335 158 330 L164 264 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
+          {/* Flush near shoulder-to-sleeve line pinned to shared shoulderL */}
+          <path d={`M${shL.x} ${shL.y} C${shL.x - 13} ${shL.y + 5} ${shL.x - 22} ${shL.y + 16} 120 270 L111 318 C110 323 113 327 119 329 L149 337 C153 338 157 335 158 330 L164 264 Z`} fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
           {!flat && (
             <>
               <path d="M122 270 C127 254 136 244 146 240 L145 253 C136 256 128 264 125 279 Z" fill={C.shirtHighlight} opacity="0.34" />
@@ -350,10 +353,11 @@ export const KarthikSide: React.FC<ViewProps> = ({
   const ink = (c: string) => inkOf(flat, c);
   const sw = (w = 1.3) => swOf(flat, w);
 
-  const sideLegPath =
-    "M177 478 L250 478 C254 522 251 584 243 656 C239 714 233 768 230 812 C229 817 225 820 219 820 L199 820 C193 820 190 816 190 811 C188 776 179 730 177 694 C176 676 180 662 180 650 C172 590 171 532 177 478 Z";
-  const sideTorsoPath =
-    "M186 222 C170 232 162 254 164 282 C166 318 172 356 172 396 C172 426 174 452 174 468 C174 477 179 483 187 484 L242 484 C250 483 254 477 254 468 C252 434 248 394 252 354 C258 308 258 256 240 226 Z";
+  const A = KARTHIK_ANCHORS.side;
+  const W = getTuckedWaist(A);
+
+  const sideLegPath = `M${W.leftX} ${W.topY} L${W.rightX} ${W.topY} C254 522 251 584 243 656 C239 714 233 768 230 812 C229 817 225 820 219 820 L199 820 C193 820 190 816 190 811 C188 776 179 730 177 694 C176 676 180 662 180 650 C172 590 171 532 ${W.leftX} ${W.topY} Z`;
+  const sideTorsoPath = `M${A.neckL.x} ${A.neckL.y} C170 232 162 254 164 282 C166 318 172 356 172 396 C172 426 ${A.hemLeftX} 452 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} 477 179 483 187 ${A.hemEdgeY} L242 ${A.hemEdgeY} C250 483 ${A.hemRightX} 477 ${A.hemRightX} ${A.hemCornerY} C252 434 248 394 252 354 C258 308 258 256 ${A.neckR.x} ${A.neckR.y} Z`;
   const sideFacePath =
     "M186 88 C220 85 239 98 242 122 C243 132 242 138 245 144 C250 152 252 158 249 162 C247 165 242 165 241 168 C241 171 242 174 240 177 C240 180 239 183 237 185 C238 190 235 196 224 198 C208 199 194 188 186 168 C178 150 176 122 186 88 Z";
 
@@ -534,12 +538,14 @@ export const KarthikBack: React.FC<ViewProps> = ({
   const ink = (c: string) => inkOf(flat, c);
   const sw = (w = 1.3) => swOf(flat, w);
 
-  const torsoPath =
-    "M180 220 L144 236 C139 239 138 246 140 258 L146 326 C148 374 150 420 148 474 C148 480 151 484 157 485 Q210 492 263 485 C269 484 272 480 272 474 C270 420 272 374 274 326 L280 258 C282 246 281 239 276 236 L240 220 Z";
-  const legLPath =
-    "M151 478 L207 478 L204 544 L192 664 L184 812 C183 817 179 820 173 820 L161 820 C155 820 151 816 151 811 L147 660 L144 532 Z";
-  const legRPath =
-    "M213 478 L269 478 L276 532 L273 660 L269 811 C269 816 265 820 259 820 L247 820 C241 820 237 817 236 812 L228 664 L216 544 Z";
+  const A = KARTHIK_ANCHORS.back;
+  const W = getTuckedWaist(A);
+  const shL = pinOffset(A.shoulderL, 2, 1);
+  const shR = pinOffset(A.shoulderR, -2, 1);
+
+  const torsoPath = `M${A.neckL.x} ${A.neckL.y} L${A.shoulderL.x} ${A.shoulderL.y} C${A.shoulderL.x - 5} ${A.shoulderL.y + 3} ${A.shoulderL.x - 6} ${A.shoulderL.y + 10} ${A.shoulderL.x - 4} ${A.shoulderL.y + 22} L146 326 C148 374 150 420 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} ${A.hemCornerY + 6} ${A.hemLeftX + 3} ${A.hemEdgeY - 1} ${A.hemLeftX + 9} ${A.hemEdgeY} Q210 ${A.hemEdgeY + 7} ${A.hemRightX - 9} ${A.hemEdgeY} C${A.hemRightX - 3} ${A.hemEdgeY - 1} ${A.hemRightX} ${A.hemCornerY + 6} ${A.hemRightX} ${A.hemCornerY} C270 420 272 374 274 326 L${A.shoulderR.x + 4} ${A.shoulderR.y + 22} C${A.shoulderR.x + 6} ${A.shoulderR.y + 10} ${A.shoulderR.x + 5} ${A.shoulderR.y + 3} ${A.shoulderR.x} ${A.shoulderR.y} L${A.neckR.x} ${A.neckR.y} Z`;
+  const legLPath = `M${W.leftX} ${W.topY} L207 ${W.topY} L204 544 L192 664 L184 812 C183 817 179 820 173 820 L161 820 C155 820 151 816 151 811 L147 660 L144 532 Z`;
+  const legRPath = `M213 ${W.topY} L${W.rightX} ${W.topY} L276 532 L273 660 L269 811 C269 816 265 820 259 820 L247 820 C241 820 237 817 236 812 L228 664 L216 544 Z`;
 
   return (
     <>
@@ -590,9 +596,9 @@ export const KarthikBack: React.FC<ViewProps> = ({
         <path d="M148 488 L149 660 L150 803 M272 488 L271 660 L270 803" fill="none" stroke="#476694" strokeWidth="1.15" strokeDasharray="4 3.5" opacity={flat ? 0.48 : 0.58} />
       </g>
 
-      {/* Rear pelvis + clean back pockets (tucked inside shirt hem!) */}
-      <path d="M151 478 L269 478 L269 520 L214 520 L210 502 L206 520 L151 520 Z" fill={C.pantsBase} />
-      <path d="M214 478 L269 478 L269 520 L214 520 Z" fill={C.pantsShadow} opacity={flat ? 0 : 0.56} />
+      {/* Rear pelvis + clean back pockets (derived from shared waist pins!) */}
+      <path d={`M${W.leftX} ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 520 L214 520 L210 502 L206 520 L${W.leftX} 520 Z`} fill={C.pantsBase} />
+      <path d={`M214 ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 520 L214 520 Z`} fill={C.pantsShadow} opacity={flat ? 0 : 0.56} />
       <line x1="210" y1="482" x2="210" y2="508" stroke={C.pantsInk} strokeWidth="2.2" opacity="0.72" />
       <path d="M158 488 L196 488 L196 510 L177 517 L158 510 Z" fill={C.pantsShadow} stroke={ink(C.pantsInk)} strokeWidth={sw(1.2)} opacity={flat ? 0.34 : 0.85} />
       <path d="M224 488 L262 488 L262 510 L243 517 L224 510 Z" fill={C.pantsShadow} stroke={ink(C.pantsInk)} strokeWidth={sw(1.2)} opacity={flat ? 0.34 : 0.92} />
@@ -601,7 +607,7 @@ export const KarthikBack: React.FC<ViewProps> = ({
       <circle cx="193" cy="491" r="1.3" fill="#CBD5E1" opacity="0.78" />
       <circle cx="227" cy="491" r="1.3" fill="#CBD5E1" opacity="0.78" />
       <circle cx="259" cy="491" r="1.3" fill="#CBD5E1" opacity="0.78" />
-      <path d="M150 480 Q210 495 270 480 L270 496 Q210 508 150 494 Z" fill={C.pantsInk} opacity={flat ? 0 : 0.48} />
+      <path d={`M${W.leftX - 1} ${W.topY + 2} Q210 ${W.topY + 17} ${W.rightX + 1} ${W.topY + 2} L${W.rightX + 1} ${W.topY + 18} Q210 ${W.topY + 30} ${W.leftX - 1} ${W.topY + 16} Z`} fill={C.pantsInk} opacity={flat ? 0 : 0.48} />
 
       {/* UPPER BODY */}
       <g transform={`translate(0, ${breathe})`}>
@@ -620,8 +626,8 @@ export const KarthikBack: React.FC<ViewProps> = ({
           {!flat && (
             <path d="M98 508 C96 518 96 527 98 536 C99 542 103 545 108 545 C112 545 115 541 116 535 C117 526 116 517 114 508" fill="none" stroke={C.skinInk} strokeWidth="1.25" />
           )}
-          {/* Flush single back-left shoulder-to-sleeve line */}
-          <path d="M146 237 C132 241 121 253 115 272 L104 318 C103 323 106 327 112 329 L142 337 C146 338 150 335 151 330 L156 264 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
+          {/* Flush single back-left shoulder-to-sleeve line pinned to shared shoulderL */}
+          <path d={`M${shL.x} ${shL.y} C${shL.x - 14} ${shL.y + 4} ${shL.x - 25} ${shL.y + 16} ${shL.x - 31} ${shL.y + 35} L104 318 C103 323 106 327 112 329 L142 337 C146 338 150 335 151 330 L156 264 Z`} fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
           {!flat && (
             <>
               <path d="M117 271 C123 254 134 244 144 241 L141 255 C132 257 124 264 119 278 Z" fill={C.shirtHighlight} opacity="0.34" />
@@ -647,8 +653,8 @@ export const KarthikBack: React.FC<ViewProps> = ({
           {!flat && (
             <path d="M322 508 C324 518 324 527 322 536 C321 542 317 545 312 545 C308 545 305 541 304 535 C303 526 304 517 306 508" fill="none" stroke={C.skinInk} strokeWidth="1.25" />
           )}
-          {/* Flush single back-right shoulder-to-sleeve line */}
-          <path d="M274 237 C288 241 299 253 305 272 L316 318 C317 323 314 327 308 329 L278 337 C274 338 270 335 269 330 L264 264 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
+          {/* Flush single back-right shoulder-to-sleeve line pinned to shared shoulderR */}
+          <path d={`M${shR.x} ${shR.y} C${shR.x + 14} ${shR.y + 4} ${shR.x + 25} ${shR.y + 16} ${shR.x + 31} ${shR.y + 35} L316 318 C317 323 314 327 308 329 L278 337 C274 338 270 335 269 330 L264 264 Z`} fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
           {!flat && (
             <path d="M274 240 C286 244 297 254 303 274 L316 318 C317 323 314 327 308 329 L292 333 L276 260 Z" fill={C.shirtShadow} opacity="0.62" />
           )}
@@ -727,12 +733,15 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
   const ink = (c: string) => inkOf(flat, c);
   const sw = (w = 1.3) => swOf(flat, w);
 
+  const A = KARTHIK_ANCHORS.deepThreeQuarter;
+  const W = getTuckedWaist(A);
+  const shL = pinOffset(A.shoulderL, 12, -6);
+  const shR = pinOffset(A.shoulderR, 6, 4);
+
   const facePath =
     "M178 124 C178 97 194 82 216 82 C236 82 246 96 246 122 C246 135 247 146 249 154 C248 166 245 182 234 192 C226 198 214 199 202 191 C186 180 178 154 178 124 Z";
-  const torsoPath =
-    "M182 222 L168 238 L161 266 L158 326 L162 472 C162 478 166 482 173 483 Q214 491 250 483 C257 482 260 477 260 471 L260 326 L260 254 C260 245 256 237 248 232 L230 222 Z";
-  const legNearPath =
-    "M164 478 L224 478 C227 532 223 590 216 660 L206 812 C205 817 201 820 195 820 L180 820 C174 820 171 816 171 811 L167 660 C162 594 159 532 164 478 Z";
+  const torsoPath = `M${A.neckL.x} ${A.neckL.y} L${A.shoulderL.x} ${A.shoulderL.y} L161 266 L158 326 L${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} ${A.hemCornerY + 6} ${A.hemLeftX + 4} ${A.hemEdgeY - 1} ${A.hemLeftX + 11} ${A.hemEdgeY} Q214 ${A.hemEdgeY + 8} ${A.hemRightX - 10} ${A.hemEdgeY} C${A.hemRightX - 3} ${A.hemEdgeY - 1} ${A.hemRightX} ${A.hemCornerY + 5} ${A.hemRightX} ${A.hemCornerY - 1} L260 326 L260 254 C260 245 256 237 ${A.shoulderR.x} ${A.shoulderR.y} L${A.neckR.x} ${A.neckR.y} Z`;
+  const legNearPath = `M${W.leftX} ${W.topY} L224 ${W.topY} C227 532 223 590 216 660 L206 812 C205 817 201 820 195 820 L180 820 C174 820 171 816 171 811 L167 660 C162 594 159 532 ${W.leftX} ${W.topY} Z`;
 
   return (
     <>
@@ -756,7 +765,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
       {/* FAR LEG */}
       <g id="dq-leg-far">
         <rect x="218" y="806" width="20" height="32" rx="7" fill={C.skinShadow} stroke={ink(C.skinInk)} strokeWidth={sw(1.2)} />
-        <path d="M204 478 L252 478 L255 538 L249 662 L244 811 C243 816 240 820 234 820 L222 820 C216 820 213 817 213 812 L209 664 L204 544 Z" fill={C.pantsShadow} stroke={ink(C.pantsInk)} strokeWidth={sw(1.3)} />
+        <path d={`M204 ${W.topY} L${W.rightX} ${W.topY} L255 538 L249 662 L244 811 C243 816 240 820 234 820 L222 820 C216 820 213 817 213 812 L209 664 L204 544 Z`} fill={C.pantsShadow} stroke={ink(C.pantsInk)} strokeWidth={sw(1.3)} />
         <rect x="210" y="804" width="38" height="19" rx="5" fill="#131D2E" stroke={ink(C.pantsInk)} strokeWidth={sw(1.25)} />
         <path
           d="M214 823 C210 827 209 835 209 845 L209 848 C209 852 212 854 216 854 L286 854 C292 854 295 850 293 844 C290 835 280 830 264 828 L242 821 C234 825 222 825 214 823 Z"
@@ -817,10 +826,10 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
         <line x1="169" y1="849.5" x2="255" y2="849.5" stroke="#94A3B8" strokeWidth="1.2" opacity="0.7" />
       </g>
 
-      {/* Pelvis bridge + hem cast shadow (tucked inside shirt hem!) */}
-      <path d="M164 478 L252 478 L252 514 L214 514 L210 498 L206 514 L164 514 Z" fill={C.pantsBase} />
-      <path d="M216 478 L252 478 L252 514 L216 514 Z" fill={C.pantsShadow} opacity={flat ? 0.5 : 0.72} />
-      <path d="M163 480 Q214 495 256 480 L256 496 Q214 508 163 494 Z" fill={C.pantsInk} opacity={flat ? 0.32 : 0.48} />
+      {/* Pelvis bridge + hem cast shadow (derived from shared waist pins!) */}
+      <path d={`M${W.leftX} ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 514 L214 514 L210 498 L206 514 L${W.leftX} 514 Z`} fill={C.pantsBase} />
+      <path d={`M216 ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 514 L216 514 Z`} fill={C.pantsShadow} opacity={flat ? 0.5 : 0.72} />
+      <path d={`M${W.leftX - 1} ${W.topY + 2} Q214 ${W.topY + 17} ${W.rightX + 4} ${W.topY + 2} L${W.rightX + 4} ${W.topY + 18} Q214 ${W.topY + 30} ${W.leftX - 1} ${W.topY + 16} Z`} fill={C.pantsInk} opacity={flat ? 0.32 : 0.48} />
 
       {/* UPPER BODY */}
       <g transform={`translate(0, ${breathe})`}>
@@ -830,8 +839,8 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
           {!flat && <path d="M262 278 C268 308 272 352 274 398 C275 426 272 468 271 510" fill="none" stroke={C.skinInk} strokeWidth="1.25" />}
           <path d="M271 506 C272 516 272 527 270 536 C269 542 265 545 261 545 C258 545 256 541 255 535 L257 506 Z" fill={C.skinShadow} />
           {!flat && <path d="M271 508 C272 518 272 527 270 536 C269 542 265 545 261 545 C258 545 256 541 255 535" fill="none" stroke={C.skinInk} strokeWidth="1.25" />}
-          {/* Flush single far-right shoulder-to-sleeve line */}
-          <path d="M254 236 C261 241 267 252 270 270 L276 318 C276 323 273 327 268 329 L252 334 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
+          {/* Flush single far-right shoulder-to-sleeve line pinned to shared shoulderR */}
+          <path d={`M${shR.x} ${shR.y} C${shR.x + 7} ${shR.y + 5} ${shR.x + 13} ${shR.y + 16} 270 270 L276 318 C276 323 273 327 268 329 L252 334 Z`} fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
         </g>
 
         {/* TORSO */}
@@ -888,8 +897,8 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
               <path d="M176 512 C181 514 184 520 184 527 C184 531 181 533 178 533" fill="none" stroke={C.skinInk} strokeWidth="1.2" />
             </>
           )}
-          {/* Clean continuous near shoulder-to-sleeve line (zero protruding shoulder hump!) */}
-          <path d="M180 232 C163 234 152 246 148 270 L146 320 C145 325 149 329 154 331 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
+          {/* Clean continuous near shoulder-to-sleeve line pinned to shared shoulderL */}
+          <path d={`M${shL.x} ${shL.y} C${shL.x - 17} ${shL.y + 2} ${shL.x - 28} ${shL.y + 14} 148 270 L146 320 C145 325 149 329 154 331 L188 336 C193 337 196 333 197 328 L198 264 Z`} fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
           {!flat && (
             <>
               <path d="M150 270 C155 249 166 239 179 238 L176 254 C165 256 157 264 154 280 Z" fill={C.shirtHighlight} opacity="0.34" />
@@ -981,12 +990,14 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
   const ink = (c: string) => inkOf(flat, c);
   const sw = (w = 1.3) => swOf(flat, w);
 
-  const torsoPath =
-    "M180 220 L150 236 C145 240 144 248 145 260 L151 328 C156 378 159 422 156 474 C156 480 159 484 165 485 Q210 492 256 485 C262 484 265 480 265 474 C264 422 266 376 269 326 L272 254 C272 245 267 238 258 234 L234 220 Z";
-  const legFarPath =
-    "M160 478 L210 478 L208 544 C205 588 201 628 198 660 C197 688 198 712 195 738 C193 764 192 788 191 809 L160 809 C158 784 156 756 155 724 C153 692 155 668 155 654 C153 598 154 536 160 478 Z";
-  const legNearPath =
-    "M206 478 L262 478 C268 536 268 598 261 656 C262 676 264 704 260 732 C257 760 254 786 252 809 L221 809 C219 784 218 758 215 730 C213 704 215 676 213 656 C207 598 204 538 206 478 Z";
+  const A = KARTHIK_ANCHORS.rearThreeQuarter;
+  const W = getTuckedWaist(A);
+  const shL = pinOffset(A.shoulderL, 0, 1);
+  const shR = pinOffset(A.shoulderR, -2, -1);
+
+  const torsoPath = `M${A.neckL.x} ${A.neckL.y} L${A.shoulderL.x} ${A.shoulderL.y} C${A.shoulderL.x - 5} ${A.shoulderL.y + 4} ${A.shoulderL.x - 6} ${A.shoulderL.y + 12} ${A.shoulderL.x - 5} ${A.shoulderL.y + 24} L151 328 C156 378 159 422 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} ${A.hemCornerY + 6} ${A.hemLeftX + 3} ${A.hemEdgeY - 1} ${A.hemLeftX + 9} ${A.hemEdgeY} Q210 ${A.hemEdgeY + 7} ${A.hemRightX - 9} ${A.hemEdgeY} C${A.hemRightX - 3} ${A.hemEdgeY - 1} ${A.hemRightX} ${A.hemCornerY + 6} ${A.hemRightX} ${A.hemCornerY} C264 422 266 376 269 326 L272 254 C272 245 267 238 ${A.shoulderR.x} ${A.shoulderR.y} L${A.neckR.x} ${A.neckR.y} Z`;
+  const legFarPath = `M${W.leftX + 1} ${W.topY} L210 ${W.topY} L208 544 C205 588 201 628 198 660 C197 688 198 712 195 738 C193 764 192 788 191 809 L160 809 C158 784 156 756 155 724 C153 692 155 668 155 654 C153 598 154 536 ${W.leftX + 1} ${W.topY} Z`;
+  const legNearPath = `M206 ${W.topY} L${W.rightX} ${W.topY} C268 536 268 598 261 656 C262 676 264 704 260 732 C257 760 254 786 252 809 L221 809 C219 784 218 758 215 730 C213 704 215 676 213 656 C207 598 204 538 206 ${W.topY} Z`;
 
   return (
     <>
@@ -1061,10 +1072,10 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
         <line x1="218" y1="849.5" x2="274" y2="849.5" stroke="#94A3B8" strokeWidth="1.2" opacity="0.72" />
       </g>
 
-      {/* Pelvis bridge + pockets + shifted LEFT back center seam (tucked inside shirt hem!) */}
-      <path d="M159 478 L262 478 L262 520 L202 520 L198 502 L194 520 L159 520 Z" fill={C.pantsBase} />
-      <path d="M159 478 L194 478 L194 520 L159 520 Z" fill={C.pantsShadow} opacity={flat ? 0.32 : 0.92} />
-      <path d="M158 480 Q210 495 263 480 L263 496 Q210 508 158 494 Z" fill={C.pantsInk} opacity={flat ? 0 : 0.48} />
+      {/* Pelvis bridge + pockets + shifted LEFT back center seam (derived from shared waist pins!) */}
+      <path d={`M${W.leftX} ${W.topY} L${W.rightX} ${W.topY} L${W.rightX} 520 L202 520 L198 502 L194 520 L${W.leftX} 520 Z`} fill={C.pantsBase} />
+      <path d={`M${W.leftX} ${W.topY} L194 ${W.topY} L194 520 L${W.leftX} 520 Z`} fill={C.pantsShadow} opacity={flat ? 0.32 : 0.92} />
+      <path d={`M${W.leftX - 1} ${W.topY + 2} Q210 ${W.topY + 17} ${W.rightX + 1} ${W.topY + 2} L${W.rightX + 1} ${W.topY + 18} Q210 ${W.topY + 30} ${W.leftX - 1} ${W.topY + 16} Z`} fill={C.pantsInk} opacity={flat ? 0 : 0.48} />
       <line x1="194" y1="482" x2="194" y2="508" stroke={C.pantsInk} strokeWidth="2.1" opacity={flat ? 0.6 : 0.9} />
       <path d="M161 488 L184 488 L184 509 L172.5 516 L161 509 Z" fill="#131E30" stroke={ink(C.pantsInk)} strokeWidth={sw(1.15)} opacity={flat ? 0.46 : 1} />
       <path d="M163 492 L182 492" stroke="#476694" strokeWidth="1.1" opacity="0.6" />
@@ -1082,8 +1093,8 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
           {!flat && <path d="M135 278 C126 306 121 344 121 378 C121 392 120 400 121 410 C121 434 123 466 126 510" fill="none" stroke={C.skinInk} strokeWidth="1.25" />}
           <path d="M126 506 C124 516 124 527 126 536 C127 542 131 545 135 545 C139 545 141 541 142 535 L139 506 Z" fill={C.skinShadow} />
           {!flat && <path d="M126 508 C124 518 124 527 126 536 C127 542 131 545 135 545 C139 545 141 541 142 535" fill="none" stroke={C.skinInk} strokeWidth="1.25" />}
-          {/* Flush single far-left shoulder-to-sleeve line */}
-          <path d="M150 237 C139 242 132 252 129 268 L123 318 C122 323 125 327 131 329 L155 335 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
+          {/* Flush single far-left shoulder-to-sleeve line pinned to shared shoulderL */}
+          <path d={`M${shL.x} ${shL.y} C${shL.x - 11} ${shL.y + 5} ${shL.x - 18} ${shL.y + 15} 129 268 L123 318 C122 323 125 327 131 329 L155 335 Z`} fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
           <path d="M124 318 L153 325" stroke={C.shirtInk} strokeWidth="1.0" strokeDasharray="3 2.5" opacity="0.7" />
         </g>
 
@@ -1129,12 +1140,12 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
             <path d="M265 508 C263 518 263 527 265 536 C267 542 271 545 276 545 C280 545 283 541 284 535 C285 526 283 517 281 508" fill="none" stroke={C.skinInk} strokeWidth="1.25" />
           )}
           <path d="M277 523 C278 529 278 535 276 539" fill="none" stroke={C.skinInk} strokeWidth="1.1" strokeLinecap="round" opacity={flat ? 0.3 : 0.58} />
-          {/* Flush single near-right shoulder-to-sleeve line (zero sliver sticking out!) */}
-          <path d="M256 233 C268 238 275 251 279 270 L285 320 C286 325 282 329 276 331 L248 336 C243 337 240 333 239 328 L238 260 Z" fill={C.shirtBase} />
+          {/* Flush single near-right shoulder-to-sleeve line pinned to shared shoulderR */}
+          <path d={`M${shR.x} ${shR.y} C${shR.x + 12} ${shR.y + 5} ${shR.x + 19} ${shR.y + 18} 279 270 L285 320 C286 325 282 329 276 331 L248 336 C243 337 240 333 239 328 L238 260 Z`} fill={C.shirtBase} />
           {!flat && (
             <>
-              <path d="M253 236 C264 240 272 251 277 270 L269 274 C264 256 256 247 246 247 Z" fill={C.shirtHighlight} opacity="0.34" />
-              <path d="M256 233 C268 238 275 251 279 270 L285 320" fill="none" stroke={C.shirtInk} strokeWidth="1.35" />
+              <path d={`M${shR.x - 3} ${shR.y + 3} C${shR.x + 8} ${shR.y + 7} ${shR.x + 16} ${shR.y + 18} 277 270 L269 274 C264 256 256 247 246 247 Z`} fill={C.shirtHighlight} opacity="0.34" />
+              <path d={`M${shR.x} ${shR.y} C${shR.x + 12} ${shR.y + 5} ${shR.x + 19} ${shR.y + 18} 279 270 L285 320`} fill="none" stroke={C.shirtInk} strokeWidth="1.35" />
             </>
           )}
           <path d="M285 318 L244 325 L246 337 C247 339 250 339 253 338 L286 330 C289 329 290 326 289 323 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
