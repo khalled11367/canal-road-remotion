@@ -46,7 +46,7 @@ export const KarthikThreeQuarter: React.FC<ViewProps> = ({
   const shR = pinOffset(A.shoulderR, -2, 1);
 
   const facePath =
-    "M174 126 C173 99 190 82 214 82 C236 82 249 98 249 124 C249 144 248 164 238 182 C231 194 224 199 216 199 C202 199 189 191 180 176 C174 162 174 144 174 126 Z";
+    "M174 126 C173 99 190 82 214 82 C236 82 249 98 249 124 C249 143 247 161 241 176 C235 189 227 199 218 199 C211 199 205 195 197 188 C189 181 182 174 178 166 C175 159 174 144 174 126 Z";
   const neckPath = "M190 184 L227 184 L232 222 L236 236 L218 282 L187 236 L189 222 Z";
   const collarLPath = "M186 216 L169 234 L186 261 L217 278 L193 229 Z";
   const collarRPath = "M234 216 L248 234 L236 261 L219 278 L232 229 Z";
@@ -451,11 +451,11 @@ export const KarthikSide: React.FC<ViewProps> = ({
 
   const sideLegPath = `M${W.leftX} ${W.topY} L${W.rightX} ${W.topY} C254 522 251 584 243 656 C239 714 233 768 230 812 C229 817 225 820 219 820 L199 820 C193 820 190 816 190 811 C188 776 179 730 177 694 C176 676 180 662 180 650 C172 590 171 532 ${W.leftX} ${W.topY} Z`;
   const sideTorsoPath = `M${A.neckL.x} ${A.neckL.y} C170 232 162 254 164 282 C166 318 172 356 172 396 C172 426 ${A.hemLeftX} 452 ${A.hemLeftX} ${A.hemCornerY} C${A.hemLeftX} 477 179 483 187 ${A.hemEdgeY} L242 ${A.hemEdgeY} C250 483 ${A.hemRightX} 477 ${A.hemRightX} ${A.hemCornerY} C252 434 248 394 252 354 C258 308 258 256 ${A.neckR.x} ${A.neckR.y} Z`;
-  const sideNeckPath = "M192 182 L228 184 L232 224 L186 226 Z";
+  const sideNeckPath = "M191 174 L226 184 L232 224 L186 226 Z";
   const sideCollarPath = "M182 218 L230 220 L238 238 L225 256 L186 232 Z";
   const sideSleevePath = "M185 260 C186 239 197 229 211 232 C221 235 227 248 227 270 L227 326 L185 326 Z";
   const sideFacePath =
-    "M186 88 C220 85 239 98 242 122 C243 132 242 138 245 144 C250 152 252 158 249 162 C247 165 242 165 241 168 C241 171 242 174 240 177 C240 180 239 183 237 185 C238 190 235 196 224 198 C208 199 194 188 186 168 C178 150 176 122 186 88 Z";
+    "M186 88 C220 85 239 98 242 122 C243 132 242 138 245 144 C250 152 252 158 249 162 C247 165 242 165 241 168 C241 171 242 174 240 177 C240 180 239 183 237 185 C238 190 235 196 227 197 C217 196 207 190 198 182 C191 176 186 168 184 156 C181 140 178 116 186 88 Z";
 
   return (
     <>
@@ -605,7 +605,7 @@ export const KarthikSide: React.FC<ViewProps> = ({
             {!flat && (
               <>
                 <ellipse cx="222" cy="158" rx="14" ry="8" fill="url(#ksideCheekBlush)" />
-                <path d="M178 152 C192 182 208 194 232 195 L224 198 C208 199 194 188 186 168 Z" fill={C.skinShadow} opacity="0.42" />
+                <path d="M180 154 C194 176 209 191 232 194 L227 197 C217 196 207 190 198 182 C191 176 186 168 184 156 Z" fill={C.skinShadow} opacity="0.42" />
                 <path d="M180 112 C202 102 224 104 244 108 L244 82 L180 82 Z" fill="url(#ksideBangsGrad)" />
                 <ellipse cx="212" cy="122" rx="16" ry="11" fill="url(#ksideKeyGlow)" opacity="0.7" />
                 <path d={sideFacePath} fill="url(#ksideSkinGrain)" />
@@ -952,8 +952,8 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
   const shR = pinOffset(A.shoulderR, 6, 4);
 
   const facePath =
-    "M178 124 C178 97 194 82 216 82 C236 82 246 96 246 122 C246 135 247 146 249 154 C248 166 245 182 234 192 C226 198 214 199 202 191 C186 180 178 154 178 124 Z";
-  const dqNeckPath = "M191 182 L228 184 L234 222 L238 238 L232 278 L190 236 Z";
+    "M178 124 C178 97 194 82 216 82 C236 82 246 96 246 122 C246 135 247 146 249 154 C248 166 244 180 236 190 C231 196 226 199 220 198 C212 196 203 188 194 180 C187 174 184 167 182 158 C179 146 178 136 178 124 Z";
+  const dqNeckPath = "M193 176 L228 184 L234 222 L238 238 L232 278 L190 236 Z";
   const dqCollarLPath = "M184 216 L172 234 L192 260 L231 278 L200 229 Z";
   const dqCollarRPath = "M232 216 L244 234 L237 262 L232 278 L233 229 Z";
   const dqSleeveNearPath = `M${shL.x} ${shL.y} C${shL.x - 17} ${shL.y + 2} ${shL.x - 28} ${shL.y + 14} 148 270 L146 320 C145 325 149 329 154 331 L188 336 C193 337 196 333 197 328 L198 264 Z`;
@@ -1233,6 +1233,15 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
             }
             fill={C.brow}
           />
+
+          {/* Subtle angled 60° nose bridge highlight + tip contour + nostril */}
+          {!flat && (
+            <path d="M234.5 145 L240.5 156.5" fill="none" stroke={C.skinHighlight} strokeWidth="1.25" strokeLinecap="round" opacity="0.34" />
+          )}
+          <path d="M235.5 145 L244.5 159.5 Q242 164.5 234 162.5" fill="none" stroke={flat ? C.skinShadow : C.skinInk} strokeWidth={flat ? 2.2 : 1.85} strokeLinecap="round" strokeLinejoin="round" opacity={flat ? 1 : 0.68} />
+          {!flat && (
+            <ellipse cx="238.5" cy="161.8" rx="1.3" ry="0.7" fill={C.skinShadowDeep} opacity="0.58" />
+          )}
 
           {mouth === "talk" || mouth === "wide" ? (
             <path d="M226 173 Q234 175 241 173 Q240 183 233 184 Q227 183 226 173 Z" fill="#5B2A22" />
