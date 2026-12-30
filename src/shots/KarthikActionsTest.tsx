@@ -38,7 +38,7 @@ const DaylightStage: React.FC<{ scrollX?: number; label: string }> = ({
       <rect x="0" y="618" width="1280" height="102" fill="#d6cbb8" />
       <rect x="0" y="612" width="1280" height="8" fill="#b8a890" />
 
-      {/* Scrolling dashed road marks during Walk */}
+      {/* Scrolling dashed road marks during Walk / Run */}
       {Array.from({ length: 14 }).map((_, i) => {
         const x = ((i * 120 - (scrollX % 120)) + 120) % 1680 - 120;
         return (
@@ -118,7 +118,7 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
         <rect x="0" y="618" width="1280" height="102" fill="#1e293b" />
         <rect x="0" y="612" width="1280" height="6" fill="#475569" />
 
-        {/* Wooden cot + blue mattress + white pillow (matched to horizontal sleep sprite below) */}
+        {/* Wooden cot + blue mattress + white pillow */}
         <rect x="330" y="476" width="620" height="32" rx="6" fill="#93c5fd" />
         <rect x="338" y="446" width="114" height="32" rx="14" fill="#f1f5f9" />
         <rect x="322" y="508" width="636" height="24" rx="4" fill="#784a2a" />
@@ -164,7 +164,7 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
           letterSpacing: "0.02em",
         }}
       >
-        6/6 · Sleep
+        12/12 · Sleep
       </div>
     </AbsoluteFill>
   );
@@ -172,11 +172,11 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
 
 export const KarthikActionsTest: React.FC = () => {
   const frame = useCurrentFrame();
-  const segment = Math.min(5, Math.floor(frame / 60));
+  const segment = Math.min(11, Math.floor(frame / 60));
   const local = frame % 60;
   const k = local / 60;
 
-  if (segment === 5) {
+  if (segment === 11) {
     return (
       <AbsoluteFill>
         <NightSleepStage localFrame={local} />
@@ -200,18 +200,24 @@ export const KarthikActionsTest: React.FC = () => {
     );
   }
 
-  const config: Record<number, { action: ActionType; label: string; t: number }> = {
-    0: { action: "walk", label: "1/6 · Walk", t: (local / 30) % 1 }, // 2 full brisk walk cycles in 2s
-    1: { action: "jump", label: "2/6 · Jump", t: k },
-    2: { action: "crouch", label: "3/6 · Crouch", t: k },
-    3: { action: "wave", label: "4/6 · Wave", t: k },
-    4: { action: "sit", label: "5/6 · Sit", t: k },
+  const config: Record<number, { action: ActionType; label: string; t: number; scroll?: number }> = {
+    0: { action: "walk", label: "1/12 · Walk (Fixed)", t: (local / 30) % 1, scroll: local * 9 },
+    1: { action: "run", label: "2/12 · Run", t: (local / 18) % 1, scroll: local * 20 },
+    2: { action: "jump", label: "3/12 · Jump", t: k },
+    3: { action: "crouch", label: "4/12 · Crouch", t: k },
+    4: { action: "wave", label: "5/12 · Wave", t: k },
+    5: { action: "talk", label: "6/12 · Talk (Lip-Sync)", t: k },
+    6: { action: "pickup", label: "7/12 · Pick Up", t: k },
+    7: { action: "hold", label: "8/12 · Hold", t: k },
+    8: { action: "sad", label: "9/12 · Sad", t: k },
+    9: { action: "angry", label: "10/12 · Angry", t: k },
+    10: { action: "sit", label: "11/12 · Sit", t: k },
   };
-  const { action, label, t } = config[segment];
+  const { action, label, t, scroll = 0 } = config[segment];
 
-  // Floor line in scene = y 618. Character viewBox floor y = 855. Scale = 0.62 -> 855 * 0.62 = 530.1
   const charScale = 0.62;
-  const charW = 420 * charScale;
+  const isMediumWide = action === "run" || action === "pickup";
+  const charW = (isMediumWide ? 600 : 420) * charScale;
   const charH = 900 * charScale;
   const floorY = 634;
   const charTop = floorY - 855 * charScale;
@@ -219,10 +225,10 @@ export const KarthikActionsTest: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <DaylightStage scrollX={segment === 0 ? local * 9 : 0} label={label} />
+      <DaylightStage scrollX={scroll} label={label} />
 
-      {/* Simple clean wooden park bench right behind seated Karthik (exact seat y=524, hip x=598, knee x=713) */}
-      {segment === 4 && (
+      {/* Simple clean wooden park bench behind seated Karthik */}
+      {segment === 10 && (
         <svg
           width="1280"
           height="720"
