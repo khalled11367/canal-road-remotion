@@ -459,11 +459,12 @@ export const KarthikSide: React.FC<ViewProps> = ({
               <path d="M222 512 C227 514 230 520 230 527 C230 531 227 533 224 533" fill="none" stroke={C.skinInk} strokeWidth="1.2" />
             </>
           )}
-          <path d="M188 246 C183 264 183 292 185 326 L227 326 C228 292 226 264 220 246 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
+          {/* Rounded natural side sleeve cap under collar (replaces flat top chop!) */}
+          <path d="M185 260 C186 239 197 229 211 232 C221 235 227 248 227 270 L227 326 L185 326 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
           {!flat && (
             <>
-              <path d="M185 264 L198 264 L199 326 L185 326 Z" fill={C.shirtShadow} opacity="0.72" />
-              <path d="M214 252 L222 252 L225 318 L215 318 Z" fill={C.shirtHighlight} opacity="0.28" />
+              <path d="M185 260 C186 244 192 235 200 232 L200 326 L185 326 Z" fill={C.shirtShadow} opacity="0.72" />
+              <path d="M214 238 C221 243 225 254 226 270 L225 318 L215 318 Z" fill={C.shirtHighlight} opacity="0.28" />
             </>
           )}
           <rect x="184" y="318" width="44" height="14" rx="4" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
@@ -729,7 +730,7 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
   const facePath =
     "M178 124 C178 97 194 82 216 82 C236 82 246 96 246 122 C246 135 247 146 249 154 C248 166 245 182 234 192 C226 198 214 199 202 191 C186 180 178 154 178 124 Z";
   const torsoPath =
-    "M182 222 L152 238 C146 242 145 250 147 262 L158 326 L162 472 C162 478 166 482 173 483 Q214 491 250 483 C257 482 260 477 260 471 L260 326 L262 256 C262 246 257 236 248 232 L230 222 Z";
+    "M182 222 L168 238 L161 266 L158 326 L162 472 C162 478 166 482 173 483 Q214 491 250 483 C257 482 260 477 260 471 L260 326 L260 254 C260 245 256 237 248 232 L230 222 Z";
   const legNearPath =
     "M164 478 L224 478 C227 532 223 590 216 660 L206 812 C205 817 201 820 195 820 L180 820 C174 820 171 816 171 811 L167 660 C162 594 159 532 164 478 Z";
 
@@ -829,7 +830,8 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
           {!flat && <path d="M262 278 C268 308 272 352 274 398 C275 426 272 468 271 510" fill="none" stroke={C.skinInk} strokeWidth="1.25" />}
           <path d="M271 506 C272 516 272 527 270 536 C269 542 265 545 261 545 C258 545 256 541 255 535 L257 506 Z" fill={C.skinShadow} />
           {!flat && <path d="M271 508 C272 518 272 527 270 536 C269 542 265 545 261 545 C258 545 256 541 255 535" fill="none" stroke={C.skinInk} strokeWidth="1.25" />}
-          <path d="M250 242 C258 240 266 247 270 270 L276 318 C276 323 273 327 268 329 L252 334 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
+          {/* Flush single far-right shoulder-to-sleeve line */}
+          <path d="M254 236 C261 241 267 252 270 270 L276 318 C276 323 273 327 268 329 L252 334 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
         </g>
 
         {/* TORSO */}
@@ -886,12 +888,12 @@ export const KarthikDeepThreeQuarter: React.FC<ViewProps> = ({
               <path d="M176 512 C181 514 184 520 184 527 C184 531 181 533 178 533" fill="none" stroke={C.skinInk} strokeWidth="1.2" />
             </>
           )}
-          {/* Flush single near shoulder-to-sleeve line */}
-          <path d="M180 236 C166 238 156 248 151 270 L146 320 C145 325 149 329 154 331 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
+          {/* Clean continuous near shoulder-to-sleeve line (zero protruding shoulder hump!) */}
+          <path d="M180 232 C163 234 152 246 148 270 L146 320 C145 325 149 329 154 331 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtBase} stroke={ink(C.shirtInk)} strokeWidth={sw(1.35)} />
           {!flat && (
             <>
-              <path d="M152 269 C158 249 169 242 180 244 L176 257 C166 257 158 264 155 280 Z" fill={C.shirtHighlight} opacity="0.34" />
-              <path d="M182 262 L179 332 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtShadow} opacity="0.68" />
+              <path d="M150 270 C155 249 166 239 179 238 L176 254 C165 256 157 264 154 280 Z" fill={C.shirtHighlight} opacity="0.34" />
+              <path d="M182 262 L179 332 L188 336 C193 337 196 333 197 328 L198 264 Z" fill={C.shirtShadow} opacity="0.52" />
             </>
           )}
           <path d="M146 318 L191 325 L189 337 C188 339 185 339 182 338 L145 330 C142 329 141 326 142 323 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
@@ -1101,7 +1103,7 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
           <path d="M188 275 L186 318 M200 275 L202 318" fill="none" stroke={C.shirtShadowDeep} strokeWidth="1.4" strokeLinecap="round" opacity={flat ? 0.44 : 0.75} />
           <path d="M214 294 Q228 310 232 332" fill="none" stroke={C.shirtShadowDeep} strokeWidth="1.35" strokeLinecap="round" opacity={flat ? 0.3 : 0.5} />
           <path d="M154 316 Q164 324 171 334 M164 434 Q170 452 167 472 M238 434 Q233 452 236 472" fill="none" stroke={C.shirtShadowDeep} strokeWidth="1.55" strokeLinecap="round" opacity={flat ? 0.45 : 0.72} />
-          <path d="M153 239 Q161 278 159 324" fill="none" stroke={C.shirtInk} strokeWidth="1.9" opacity={flat ? 0.55 : 0.68} />
+          <path d="M154 264 Q157 294 156 324" fill="none" stroke={C.shirtInk} strokeWidth="1.5" opacity={flat ? 0.42 : 0.56} />
           {!flat && <path d="M156 468 Q210 482 264 468 L264 488 Q210 494 156 488 Z" fill={C.shirtShadow} opacity="0.7" />}
           <path d="M156 464 Q210 478 264 464" fill="none" stroke={C.shirtInk} strokeWidth="1.05" strokeDasharray="3.5 2.5" opacity="0.6" />
         </g>
@@ -1127,12 +1129,12 @@ export const KarthikRearThreeQuarter: React.FC<ViewProps> = ({
             <path d="M265 508 C263 518 263 527 265 536 C267 542 271 545 276 545 C280 545 283 541 284 535 C285 526 283 517 281 508" fill="none" stroke={C.skinInk} strokeWidth="1.25" />
           )}
           <path d="M277 523 C278 529 278 535 276 539" fill="none" stroke={C.skinInk} strokeWidth="1.1" strokeLinecap="round" opacity={flat ? 0.3 : 0.58} />
-          {/* Flush single near-right shoulder-to-sleeve line */}
-          <path d="M258 235 C269 241 275 253 279 270 L285 320 C286 325 282 329 276 331 L248 336 C243 337 240 333 239 328 L238 260 Z" fill={C.shirtBase} />
+          {/* Flush single near-right shoulder-to-sleeve line (zero sliver sticking out!) */}
+          <path d="M256 233 C268 238 275 251 279 270 L285 320 C286 325 282 329 276 331 L248 336 C243 337 240 333 239 328 L238 260 Z" fill={C.shirtBase} />
           {!flat && (
             <>
-              <path d="M254 238 C264 242 271 252 276 270 L269 274 C264 256 256 248 246 248 Z" fill={C.shirtHighlight} opacity="0.34" />
-              <path d="M258 235 C269 241 275 253 279 270 L285 320" fill="none" stroke={C.shirtInk} strokeWidth="1.35" />
+              <path d="M253 236 C264 240 272 251 277 270 L269 274 C264 256 256 247 246 247 Z" fill={C.shirtHighlight} opacity="0.34" />
+              <path d="M256 233 C268 238 275 251 279 270 L285 320" fill="none" stroke={C.shirtInk} strokeWidth="1.35" />
             </>
           )}
           <path d="M285 318 L244 325 L246 337 C247 339 250 339 253 338 L286 330 C289 329 290 326 289 323 Z" fill={C.shirtShadow} stroke={ink(C.shirtInk)} strokeWidth={sw(1.3)} />
