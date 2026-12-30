@@ -159,11 +159,11 @@ export const Karthik: React.FC<KarthikProps> = ({
   };
 
   const legLPath =
-    "M148 466 L205 466 C206 530 199 596 191 654 C188 678 189 706 187 732 C185 758 182 782 180 803 L156 803 C152 778 148 746 146 716 C144 690 148 666 149 650 C145 596 142 532 148 466 Z";
+    "M151 478 L205 478 C206 534 199 596 191 654 C188 678 189 706 187 732 C185 758 182 782 180 803 L156 803 C152 778 148 746 146 716 C144 690 148 666 149 650 C145 596 144 536 151 478 Z";
   const legRPath =
-    "M215 466 L272 466 C278 532 275 596 271 650 C272 666 276 690 274 716 C272 746 268 778 264 803 L240 803 C238 782 235 758 233 732 C231 706 232 678 229 654 C221 596 214 530 215 466 Z";
+    "M215 478 L269 478 C276 536 275 596 271 650 C272 666 276 690 274 716 C272 746 268 778 264 803 L240 803 C238 782 235 758 233 732 C231 706 232 678 229 654 C221 596 214 534 215 478 Z";
   const torsoPath =
-    "M180 220 C166 225 148 230 132 237 C124 241 122 250 125 262 L140 328 C146 374 150 420 148 470 C148 477 152 482 160 484 Q210 493 260 484 C268 482 272 477 272 470 C270 420 274 374 280 328 L295 262 C298 250 296 241 288 237 C272 230 254 225 240 220 Z";
+    "M180 220 L144 236 C139 239 138 246 140 258 L146 326 C148 374 150 420 148 474 C148 480 151 484 157 485 Q210 492 263 485 C269 484 272 480 272 474 C270 420 272 374 274 326 L280 258 C282 246 281 239 276 236 L240 220 Z";
   const facePath =
     "M172 126 C171 100 187 82 210 82 C233 82 249 100 248 126 C248 153 242 173 230 187 C222 196 216 199 210 199 C204 199 198 196 190 187 C178 173 172 153 172 126 Z";
 
@@ -545,13 +545,13 @@ export const Karthik: React.FC<KarthikProps> = ({
         </g>
       </g>
 
-      {/* Pelvis bridge + hem cast shadow + fly J-stitch (stays 100% inside solid pants!) */}
-      <path d="M148 466 L274 466 L272 514 L217 514 L211 508 L205 514 L150 514 Z" fill={C.pantsBase} />
+      {/* Pelvis bridge + hem cast shadow + fly J-stitch (tucked 100% inside shirt hem!) */}
+      <path d="M151 478 L269 478 L269 514 L217 514 L211 508 L205 514 L151 514 Z" fill={C.pantsBase} />
       {!flat && (
         <>
-          <path d="M214 466 L274 466 L272 514 L217 514 L211 508 Z" fill={C.pantsShadow} opacity="0.58" />
+          <path d="M214 478 L269 478 L269 514 L217 514 L211 508 Z" fill={C.pantsShadow} opacity="0.58" />
           <path
-            d="M148 476 Q210 495 274 476 L274 494 Q210 508 148 492 Z"
+            d="M150 480 Q210 496 270 480 L270 496 Q210 508 150 494 Z"
             fill={C.pantsInk}
             opacity="0.48"
           />
@@ -646,21 +646,21 @@ export const Karthik: React.FC<KarthikProps> = ({
               opacity="0.62"
             />
           </g>
-          {/* Matte cotton short sleeve + stitched cuff lip */}
+          {/* Single continuous shoulder-to-sleeve line (zero double shoulder hump!) */}
           <path
-            d="M150 238 C132 234 117 244 112 272 L106 322 Q134 333 161 322 L158 260 Z"
+            d="M146 237 C131 241 119 253 113 274 L106 322 Q134 333 161 322 L158 260 Z"
             fill={C.shirtBase}
           />
           {!flat && (
             <>
               <path
-                d="M114 268 C119 246 134 238 148 240 L142 252 C131 251 122 258 117 276 Z"
+                d="M115 272 C121 254 132 245 144 242 L141 254 C131 256 123 263 119 278 Z"
                 fill={C.shirtHighlight}
                 opacity="0.34"
               />
-              <path d="M144 252 L158 260 L161 322 L141 326 Z" fill={C.shirtShadow} opacity="0.66" />
+              <path d="M145 256 L158 260 L161 322 L144 326 Z" fill={C.shirtShadow} opacity="0.58" />
               <path
-                d="M150 238 C132 234 117 244 112 272 L106 322"
+                d="M146 237 C131 241 119 253 113 274 L106 322"
                 fill="none"
                 stroke={C.shirtInk}
                 strokeWidth="1.35"
@@ -761,18 +761,18 @@ export const Karthik: React.FC<KarthikProps> = ({
             />
           </g>
           <path
-            d="M270 238 C288 234 303 244 308 272 L314 322 Q286 333 259 322 L262 260 Z"
+            d="M274 237 C289 241 301 253 307 274 L314 322 Q286 333 259 322 L262 260 Z"
             fill={C.shirtBase}
           />
           {!flat && (
             <>
               <path
-                d="M262 260 L276 238 C291 236 303 245 308 272 L314 322 L268 326 Z"
+                d="M262 260 L274 239 C288 242 301 254 307 274 L314 322 L268 326 Z"
                 fill={C.shirtShadow}
-                opacity="0.62"
+                opacity="0.58"
               />
               <path
-                d="M270 238 C288 234 303 244 308 272 L314 322"
+                d="M274 237 C289 241 301 253 307 274 L314 322"
                 fill="none"
                 stroke={C.shirtInk}
                 strokeWidth="1.35"
