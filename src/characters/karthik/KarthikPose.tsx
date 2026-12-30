@@ -858,22 +858,34 @@ const FrontKarthikPose: React.FC<FrontPoseConfig> = ({
           <path d="M148 468 L207 468 L204 544 L192 664 L184 812 C183 817 179 820 173 820 L161 820 C155 820 151 816 151 811 L147 660 L144 532 Z" fill={C.pantsBase} />
           <path d="M156 656 Q169 663 183 655" fill="none" stroke={C.pantsShadow} strokeWidth="2.8" strokeLinecap="round" />
           <rect x="148" y="804" width="40" height="19" rx="5" fill={C.pantsCuff} />
-          <path d="M182 823 C187 826 189 834 189 845 L189 848 C189 852 186 854 182 854 L118 854 C112 854 109 850 110 844 C112 836 121 831 138 828 L156 821 C163 825 175 825 182 823 Z" fill={C.shoeUpper} />
-          <path d="M182 823 C187 826 189 834 189 844 L176 844 L175 824 Z" fill={C.shoeAccent} />
-          <path d="M146 829 L154 827 L161 845 L152 845 Z" fill={C.shoeAccent} />
-          <path d="M158 826 L165 824 L172 845 L164 845 Z" fill={C.shoeStripe} />
-          <path d="M110 845 L189 845 L189 849 C189 853 185 855 181 855 L117 855 C112 855 109 852 110 847 Z" fill={C.shoeSole} />
+          <g transform="translate(168.5 0)">
+            <path d="M-21 820 Q0 815 21 820 L22 831 Q0 835 -22 831 Z" fill={C.shoeAccent} />
+            <path d="M-12 817 Q0 813 12 817 L13 829 L-13 829 Z" fill={C.shoeUpper} />
+            <line x1="-6" y1="818" x2="6" y2="818" stroke={C.shoeStripe} strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M-21 822 L21 822 C25 829 23 838 22 847 L-28 847 C-29 838 -25 829 -21 822 Z" fill={C.shoeUpper} />
+            <path d="M-22 827 L-15 828 L-18 845 L-24 845 Z" fill={C.shoeAccent} />
+            <path d="M-16 832 L-11 832 L-13 845 L-17 845 Z" fill={C.shoeStripe} />
+            <path d="M-26 845 C-23 836 17 836 20 845" fill="none" stroke={C.shoeShade} strokeWidth="2.0" strokeLinecap="round" />
+            <path d="M-8 825 L8 825 M-9 829 L9 829 M-10 833 L10 833" stroke={C.shoeAccent} strokeWidth="2.0" strokeLinecap="round" />
+            <path d="M-28 846 L22 846 L22 850 C22 853.5 19 855 15 855 L-21 855 C-25 855 -28 853.5 -28 850 Z" fill={C.shoeSole} />
+          </g>
         </g>
         <g transform={`translate(${stanceSpread} 0)`}>
           <rect x="240" y="806" width="21" height="32" rx="7" fill={C.skinBase} />
           <path d="M213 468 L272 468 L276 532 L273 660 L269 811 C269 816 265 820 259 820 L247 820 C241 820 237 817 236 812 L228 664 L216 544 Z" fill={C.pantsBase} />
           <path d="M237 655 Q251 663 264 656" fill="none" stroke={C.pantsShadow} strokeWidth="2.8" strokeLinecap="round" />
           <rect x="232" y="804" width="40" height="19" rx="5" fill={C.pantsCuff} />
-          <path d="M238 823 C233 826 231 834 231 845 L231 848 C231 852 234 854 238 854 L302 854 C308 854 311 850 310 844 C308 836 299 831 282 828 L264 821 C257 825 245 825 238 823 Z" fill={C.shoeUpper} />
-          <path d="M238 823 C233 826 231 834 231 844 L244 844 L245 824 Z" fill={C.shoeAccent} />
-          <path d="M274 829 L266 827 L259 845 L268 845 Z" fill={C.shoeAccent} />
-          <path d="M262 826 L255 824 L248 845 L256 845 Z" fill={C.shoeStripe} />
-          <path d="M231 845 L310 845 L310 849 C310 853 307 855 303 855 L239 855 C234 855 231 852 231 847 Z" fill={C.shoeSole} />
+          <g transform="translate(251.5 0)">
+            <path d="M-21 820 Q0 815 21 820 L22 831 Q0 835 -22 831 Z" fill={C.shoeAccent} />
+            <path d="M-12 817 Q0 813 12 817 L13 829 L-13 829 Z" fill={C.shoeUpper} />
+            <line x1="-6" y1="818" x2="6" y2="818" stroke={C.shoeStripe} strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M-21 822 L21 822 C25 829 29 838 28 847 L-22 847 C-23 838 -25 829 -21 822 Z" fill={C.shoeUpper} />
+            <path d="M22 827 L15 828 L18 845 L24 845 Z" fill={C.shoeAccent} />
+            <path d="M16 832 L11 832 L13 845 L17 845 Z" fill={C.shoeStripe} />
+            <path d="M-20 845 C-17 836 23 836 26 845" fill="none" stroke={C.shoeShade} strokeWidth="2.0" strokeLinecap="round" />
+            <path d="M-8 825 L8 825 M-9 829 L9 829 M-10 833 L10 833" stroke={C.shoeAccent} strokeWidth="2.0" strokeLinecap="round" />
+            <path d="M-22 846 L28 846 L28 850 C28 853.5 25 855 21 855 L-15 855 C-19 855 -22 853.5 -22 850 Z" fill={C.shoeSole} />
+          </g>
         </g>
         <path
           d={`M${146 - stanceSpread * 0.5} 468 L${274 + stanceSpread * 0.5} 468 L${271 + stanceSpread * 0.5} 516 L216 516 L210 500 L204 516 L${149 - stanceSpread * 0.5} 516 Z`}

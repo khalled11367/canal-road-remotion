@@ -197,14 +197,33 @@ export const Karthik: React.FC<KarthikProps> = ({
         <path d="M159 650 Q171 655 182 649" fill="none" stroke={C.pantsShadow} strokeWidth="2.5" strokeLinecap="round" />
         {/* Curved 3D-wrapped cuff */}
         <path d="M151 798 Q169 805 186 798 L185 814 Q169 822 152 814 Z" fill={C.pantsCuff} />
-        {/* Chunkier sneaker */}
-        <g>
-          <path d="M180 822 C185 825 188 834 188 846 L188 850 C188 853 185 855 181 855 L110 855 C103 855 100 849 103 841 C107 832 118 827 137 825 L156 818 C163 822 173 823 180 822 Z" fill={C.shoeUpper} />
-          <path d="M180 822 C185 825 188 834 188 844 L173 844 L172 823 Z" fill={C.shoeAccent} />
-          <path d="M144 826 L152 824 L159 844 L150 844 Z" fill={C.shoeAccent} />
-          <path d="M156 823 L163 821 L170 844 L161 844 Z" fill={C.shoeStripe} />
-          <path d="M102 844 L188 844 L188 849 C188 853 185 855 181 855 L109 855 C104 855 101 851 102 846 Z" fill={C.shoeSole} />
+        {/* Compact forward-facing sneaker (relaxed ~12° outward — replaces sideways duck foot) */}
+        <g transform="translate(168.5 0)">
+          <path d="M-21 820 Q0 815 21 820 L22 831 Q0 835 -22 831 Z" fill={C.shoeAccent} />
+          <path d="M-12 817 Q0 813 12 817 L13 829 L-13 829 Z" fill={C.shoeUpper} />
+          <line x1="-6" y1="818" x2="6" y2="818" stroke={C.shoeStripe} strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M-21 822 L21 822 C25 829 23 838 22 847 L-28 847 C-29 838 -25 829 -21 822 Z" fill={C.shoeUpper} />
+          <path d="M-22 827 L-15 828 L-18 845 L-24 845 Z" fill={C.shoeAccent} />
+          <path d="M-16 832 L-11 832 L-13 845 L-17 845 Z" fill={C.shoeStripe} />
+          <path d="M-26 845 C-23 836 17 836 20 845" fill="none" stroke={C.shoeShade} strokeWidth="2.0" strokeLinecap="round" />
+          <path d="M-8 825 L8 825 M-9 829 L9 829 M-10 833 L10 833" stroke={C.shoeAccent} strokeWidth="2.0" strokeLinecap="round" />
+          <circle cx="-10" cy="825" r="1.2" fill="#475569" />
+          <circle cx="10" cy="825" r="1.2" fill="#475569" />
+          <circle cx="-11" cy="829" r="1.2" fill="#475569" />
+          <circle cx="11" cy="829" r="1.2" fill="#475569" />
+          <circle cx="-12" cy="833" r="1.2" fill="#475569" />
+          <circle cx="12" cy="833" r="1.2" fill="#475569" />
+          <path d="M-28 846 L22 846 L22 850 C22 853.5 19 855 15 855 L-21 855 C-25 855 -28 853.5 -28 850 Z" fill={C.shoeSole} />
+          <line x1="-27" y1="849.2" x2="21" y2="849.2" stroke="#94A3B8" strokeWidth="1.2" opacity="0.72" />
         </g>
+        {/* Dress creases & outer seam stitch (left trouser) */}
+        <path d="M153 506 Q167 516 177 526" fill="none" stroke="#0F1A2B" strokeWidth="1.7" strokeLinecap="round" opacity="0.55" />
+        <path d="M152 522 Q164 529 172 537" fill="none" stroke="#0F1A2B" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
+        <path d="M149 488 L150 658 L153 797" fill="none" stroke="#3B557E" strokeWidth="1.1" strokeDasharray="4 3.5" opacity="0.48" />
+        <path d="M156 662 Q170 668 183 662" fill="none" stroke="#0F1A2B" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
+        <path d="M161 642 Q170 638 179 642" fill="none" stroke="#3B557E" strokeWidth="1.2" strokeLinecap="round" opacity="0.42" />
+        <path d="M157 791 Q169 796 181 791" fill="none" stroke="#0F1A2B" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
+        <path d="M152 800 Q169 806 185 800" fill="none" stroke="#2D4366" strokeWidth="3.2" opacity="0.8" />
       </g>
 
       {/* Viewer's RIGHT Leg (subtle staggered offset) */}
@@ -219,17 +238,37 @@ export const Karthik: React.FC<KarthikProps> = ({
         )}
         <path d="M238 649 Q249 655 261 650" fill="none" stroke={C.pantsShadow} strokeWidth="2.5" strokeLinecap="round" />
         <path d="M234 798 Q251 805 269 798 L268 814 Q251 822 235 814 Z" fill={C.pantsCuff} />
-        <g>
-          <path d="M240 822 C235 825 232 834 232 846 L232 850 C232 853 235 855 239 855 L311 855 C318 855 321 849 318 841 C314 832 303 827 284 825 L264 818 C257 822 247 823 240 822 Z" fill={C.shoeUpper} />
-          <path d="M240 822 C235 825 232 834 232 844 L247 844 L248 823 Z" fill={C.shoeAccent} />
-          <path d="M276 826 L268 824 L261 844 L270 844 Z" fill={C.shoeAccent} />
-          <path d="M264 823 L257 821 L250 844 L259 844 Z" fill={C.shoeStripe} />
-          <path d="M232 844 L318 844 L318 849 C318 853 315 855 311 855 L239 855 C234 855 231 851 232 846 Z" fill={C.shoeSole} />
+        <g transform="translate(251.5 0)">
+          <path d="M-21 820 Q0 815 21 820 L22 831 Q0 835 -22 831 Z" fill={C.shoeAccent} />
+          <path d="M-12 817 Q0 813 12 817 L13 829 L-13 829 Z" fill={C.shoeUpper} />
+          <line x1="-6" y1="818" x2="6" y2="818" stroke={C.shoeStripe} strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M-21 822 L21 822 C25 829 29 838 28 847 L-22 847 C-23 838 -25 829 -21 822 Z" fill={C.shoeUpper} />
+          <path d="M22 827 L15 828 L18 845 L24 845 Z" fill={C.shoeAccent} />
+          <path d="M16 832 L11 832 L13 845 L17 845 Z" fill={C.shoeStripe} />
+          <path d="M-20 845 C-17 836 23 836 26 845" fill="none" stroke={C.shoeShade} strokeWidth="2.0" strokeLinecap="round" />
+          <path d="M-8 825 L8 825 M-9 829 L9 829 M-10 833 L10 833" stroke={C.shoeAccent} strokeWidth="2.0" strokeLinecap="round" />
+          <circle cx="-10" cy="825" r="1.2" fill="#475569" />
+          <circle cx="10" cy="825" r="1.2" fill="#475569" />
+          <circle cx="-11" cy="829" r="1.2" fill="#475569" />
+          <circle cx="11" cy="829" r="1.2" fill="#475569" />
+          <circle cx="-12" cy="833" r="1.2" fill="#475569" />
+          <circle cx="12" cy="833" r="1.2" fill="#475569" />
+          <path d="M-22 846 L28 846 L28 850 C28 853.5 25 855 21 855 L-15 855 C-19 855 -22 853.5 -22 850 Z" fill={C.shoeSole} />
+          <line x1="-21" y1="849.2" x2="27" y2="849.2" stroke="#94A3B8" strokeWidth="1.2" opacity="0.72" />
         </g>
+        {/* Dress creases & outer seam stitch (right trouser) */}
+        <path d="M267 506 Q253 516 243 526" fill="none" stroke="#0F1A2B" strokeWidth="1.7" strokeLinecap="round" opacity="0.55" />
+        <path d="M268 522 Q256 529 248 537" fill="none" stroke="#0F1A2B" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
+        <path d="M271 488 L270 658 L267 797" fill="none" stroke="#3B557E" strokeWidth="1.1" strokeDasharray="4 3.5" opacity="0.48" />
+        <path d="M236 662 Q249 668 262 662" fill="none" stroke="#0F1A2B" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
+        <path d="M240 642 Q249 638 258 642" fill="none" stroke="#3B557E" strokeWidth="1.2" strokeLinecap="round" opacity="0.42" />
+        <path d="M239 791 Q251 796 263 791" fill="none" stroke="#0F1A2B" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
+        <path d="M235 800 Q251 806 268 800" fill="none" stroke="#2D4366" strokeWidth="3.2" opacity="0.8" />
       </g>
 
-      {/* Pelvis bridge */}
+      {/* Pelvis bridge + fly J-stitch hint */}
       <path d="M148 466 L274 466 L272 514 L217 514 L211 496 L205 514 L150 514 Z" fill={C.pantsBase} />
+      <path d="M211 490 L211 508 Q211 516 203 517" fill="none" stroke="#3B557E" strokeWidth="1.2" opacity="0.52" />
       {!flat && (
         <>
           <path d="M214 466 L274 466 L272 514 L217 514 Z" fill={C.pantsShadow} opacity="0.32" />
@@ -291,12 +330,31 @@ export const Karthik: React.FC<KarthikProps> = ({
           <path d="M135 236 Q146 276 143 324" fill="none" stroke={C.shirtDetail} strokeWidth="2" strokeLinecap="round" opacity="0.58" />
           <path d="M285 236 Q274 276 277 324" fill="none" stroke={C.shirtDetail} strokeWidth="2" strokeLinecap="round" opacity="0.58" />
           <path d="M232 302 L262 302 L262 331 L247 338 L232 331 Z" fill={C.shirtShadow} opacity="0.34" />
-          <path d="M232 302 L262 302" stroke={C.shirtDetail} strokeWidth="2.2" opacity="0.7" />
+          <rect x="249" y="286" width="4.5" height="20" rx="1.6" fill="#334155" />
+          <line x1="251.2" y1="289" x2="251.2" y2="299" stroke="#CBD5E1" strokeWidth="1.4" strokeLinecap="round" />
+          <rect x="232" y="302" width="30" height="8" rx="1" fill={C.shirtDetail} opacity="0.18" />
+          <path d="M232 302 L262 302 L262 331 L247 338 L232 331 Z" fill="none" stroke="#8C5E0C" strokeWidth="1.35" opacity="0.62" />
+          <path d="M234 306 L260 306" stroke="#8C5E0C" strokeWidth="0.9" strokeDasharray="2.5 2" opacity="0.55" />
+          <line x1="232" y1="302" x2="232" y2="306" stroke="#8C5E0C" strokeWidth="2.1" opacity="0.7" />
+          <line x1="262" y1="302" x2="262" y2="306" stroke="#8C5E0C" strokeWidth="2.1" opacity="0.7" />
+          {/* Armpit tension pulls (staying clear of sleeves and pocket corner!) */}
+          <path d="M161 312 Q170 318 176 329" fill="none" stroke={C.shirtDetail} strokeWidth="1.7" strokeLinecap="round" opacity="0.56" />
+          <path d="M161 323 Q168 328 173 336" fill="none" stroke={C.shirtDetail} strokeWidth="1.4" strokeLinecap="round" opacity="0.44" />
+          <path d="M259 341 Q252 346 247 352" fill="none" stroke={C.shirtDetail} strokeWidth="1.5" strokeLinecap="round" opacity="0.46" />
+          {/* Lower waist weight drape folds */}
+          <path d="M164 434 Q169 448 167 466" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinecap="round" opacity="0.48" />
+          <path d="M180 448 Q182 459 179 470" fill="none" stroke={C.shirtDetail} strokeWidth="1.4" strokeLinecap="round" opacity="0.42" />
+          <path d="M256 434 Q251 448 253 466" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinecap="round" opacity="0.48" />
+          <path d="M240 448 Q238 459 241 470" fill="none" stroke={C.shirtDetail} strokeWidth="1.4" strokeLinecap="round" opacity="0.42" />
           <rect x="202" y="274" width="16" height="206" fill="#FFFFFF" opacity="0.16" />
           <line x1="202" y1="274" x2="202" y2="478" stroke={C.shirtDetail} strokeWidth="1.3" opacity="0.4" />
           <line x1="218" y1="274" x2="218" y2="478" stroke={C.shirtDetail} strokeWidth="1.3" opacity="0.48" />
           {[300, 342, 384, 426, 462].map((by) => (
-            <circle key={by} cx="210" cy={by} r="3.4" fill={C.shirtDetail} />
+            <g key={by}>
+              <line x1="205.5" y1={by} x2="214.5" y2={by} stroke="#8C5E0C" strokeWidth="1.0" opacity="0.45" />
+              <circle cx="210" cy={by} r="3.4" fill={C.shirtDetail} />
+              <circle cx="209" cy={by - 0.8} r="0.7" fill="#FFFFFF" opacity="0.55" />
+            </g>
           ))}
           <path d="M150 462 Q210 482 270 462" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" opacity="0.42" />
         </g>
@@ -357,8 +415,10 @@ export const Karthik: React.FC<KarthikProps> = ({
           {!flat && <path d="M234 216 L252 234 L236 261 L224 238 Z" fill={C.shirtShadow} opacity="0.35" />}
           <path d="M236 261 L211 278 L230 229" fill="none" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinejoin="round" opacity="0.65" />
 
-          {/* Crisp collar fold top edge separating neck skin from yellow lapel */}
+          {/* Crisp collar fold top edge + dashed top-stitch */}
           <path d="M186 216 L190 229 M234 216 L230 229" stroke={C.shirtDetail} strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
+          <path d="M184 222 L171 234 L185 256 L205 270" fill="none" stroke="#8C5E0C" strokeWidth="1.0" strokeDasharray="2.5 2.5" opacity="0.58" />
+          <path d="M236 222 L249 234 L235 256 L215 270" fill="none" stroke="#8C5E0C" strokeWidth="1.0" strokeDasharray="2.5 2.5" opacity="0.58" />
         </g>
 
         {/* --- v12 HEAD, STRONGER UPPER LIDS, LOWERED EYES & BALANCED ASYMMETRIC HAIR --- */}
