@@ -1,6 +1,11 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { KarthikAction, type KarthikAction as ActionType } from "../characters/karthik/KarthikPose";
+import {
+  DEMO_TALK_CUES,
+  KarthikAction,
+  sampleLipSyncAtFrame,
+  type KarthikAction as ActionType,
+} from "../characters/karthik/KarthikPose";
 
 const DaylightStage: React.FC<{ scrollX?: number; label: string }> = ({
   scrollX = 0,
@@ -18,40 +23,16 @@ const DaylightStage: React.FC<{ scrollX?: number; label: string }> = ({
       viewBox="0 0 1280 720"
       style={{ position: "absolute", inset: 0 }}
     >
-      {/* Sun */}
       <circle cx="1060" cy="138" r="52" fill="#fde68a" opacity="0.65" />
       <circle cx="1060" cy="138" r="36" fill="#fef08a" />
-
-      {/* Distant gentle hills */}
-      <path
-        d="M0 492 Q280 392 560 462 T1280 440 L1280 720 L0 720 Z"
-        fill="#a7f3d0"
-        opacity="0.72"
-      />
-      <path
-        d="M0 540 Q360 472 740 530 T1280 496 L1280 720 L0 720 Z"
-        fill="#6ee7b7"
-        opacity="0.58"
-      />
-
-      {/* Village canal road ground band */}
+      <path d="M0 492 Q280 392 560 462 T1280 440 L1280 720 L0 720 Z" fill="#a7f3d0" opacity="0.72" />
+      <path d="M0 540 Q360 472 740 530 T1280 496 L1280 720 L0 720 Z" fill="#6ee7b7" opacity="0.58" />
       <rect x="0" y="618" width="1280" height="102" fill="#d6cbb8" />
       <rect x="0" y="612" width="1280" height="8" fill="#b8a890" />
-
-      {/* Scrolling dashed road marks during Walk / Run */}
       {Array.from({ length: 14 }).map((_, i) => {
         const x = ((i * 120 - (scrollX % 120)) + 120) % 1680 - 120;
         return (
-          <rect
-            key={i}
-            x={x}
-            y="664"
-            width="54"
-            height="6"
-            rx="3"
-            fill="#f1ece1"
-            opacity="0.75"
-          />
+          <rect key={i} x={x} y="664" width="54" height="6" rx="3" fill="#f1ece1" opacity="0.75" />
         );
       })}
     </svg>
@@ -63,7 +44,7 @@ const DaylightStage: React.FC<{ scrollX?: number; label: string }> = ({
         left: 32,
         padding: "8px 18px",
         borderRadius: 999,
-        backgroundColor: "rgba(15, 23, 42, 0.78)",
+        backgroundColor: "rgba(15, 23, 42, 0.8)",
         color: "#f8fafc",
         fontFamily: "system-ui, -apple-system, sans-serif",
         fontSize: 20,
@@ -85,22 +66,10 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
           "linear-gradient(180deg, #0f172a 0%, #1e293b 65%, #334155 100%)",
       }}
     >
-      <svg
-        width="1280"
-        height="720"
-        viewBox="0 0 1280 720"
-        style={{ position: "absolute", inset: 0 }}
-      >
-        {/* Stars */}
+      <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ position: "absolute", inset: 0 }}>
         {[
-          [180, 110, 2.5],
-          [340, 165, 2],
-          [520, 88, 3],
-          [730, 140, 2],
-          [880, 96, 2.6],
-          [1160, 190, 2.2],
-          [260, 240, 1.8],
-          [640, 210, 2],
+          [180, 110, 2.5], [340, 165, 2], [520, 88, 3], [730, 140, 2],
+          [880, 96, 2.6], [1160, 190, 2.2], [260, 240, 1.8], [640, 210, 2],
         ].map(([cx, cy, r], i) => (
           <circle
             key={i}
@@ -111,27 +80,20 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
             opacity={0.55 + Math.sin(localFrame * 0.12 + i) * 0.35}
           />
         ))}
-        {/* Soft moon */}
         <circle cx="1040" cy="135" r="46" fill="#fef08a" opacity="0.95" />
         <circle cx="1058" cy="122" r="38" fill="#131e33" />
-        {/* Floor */}
         <rect x="0" y="618" width="1280" height="102" fill="#1e293b" />
         <rect x="0" y="612" width="1280" height="6" fill="#475569" />
-
-        {/* Wooden cot + blue mattress + white pillow */}
         <rect x="330" y="476" width="620" height="32" rx="6" fill="#93c5fd" />
         <rect x="338" y="446" width="114" height="32" rx="14" fill="#f1f5f9" />
         <rect x="322" y="508" width="636" height="24" rx="4" fill="#784a2a" />
         <rect x="342" y="532" width="20" height="84" fill="#5c381e" />
         <rect x="918" y="532" width="20" height="84" fill="#5c381e" />
-
-        {/* Floating Z z z */}
         {[0, 1, 2].map((idx) => {
           const p = (zCycle + idx * 0.33) % 1;
           const x = 490 + idx * 38 + Math.sin(p * Math.PI * 2) * 12;
           const y = 390 - p * 115;
           const op = interpolate(p, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-          const sz = 24 + idx * 10;
           return (
             <text
               key={idx}
@@ -140,7 +102,7 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
               fill="#e2e8f0"
               opacity={op}
               fontFamily="system-ui, -apple-system, sans-serif"
-              fontSize={sz}
+              fontSize={24 + idx * 10}
               fontWeight="700"
             >
               Z
@@ -164,7 +126,7 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
           letterSpacing: "0.02em",
         }}
       >
-        12/12 · Sleep
+        14/14 · Sleep
       </div>
     </AbsoluteFill>
   );
@@ -172,11 +134,11 @@ const NightSleepStage: React.FC<{ localFrame: number }> = ({ localFrame }) => {
 
 export const KarthikActionsTest: React.FC = () => {
   const frame = useCurrentFrame();
-  const segment = Math.min(11, Math.floor(frame / 60));
+  const segment = Math.min(13, Math.floor(frame / 60));
   const local = frame % 60;
   const k = local / 60;
 
-  if (segment === 11) {
+  if (segment === 13) {
     return (
       <AbsoluteFill>
         <NightSleepStage localFrame={local} />
@@ -201,46 +163,74 @@ export const KarthikActionsTest: React.FC = () => {
   }
 
   const config: Record<number, { action: ActionType; label: string; t: number; scroll?: number }> = {
-    0: { action: "walk", label: "1/12 · Walk (Fixed v10)", t: (local / 30) % 1, scroll: local * 9.7 },
-    1: { action: "run", label: "2/12 · Run (Fixed v10)", t: (local / 24) % 1, scroll: local * 25.7 },
-    2: { action: "jump", label: "3/12 · Jump", t: k },
-    3: { action: "crouch", label: "4/12 · Crouch", t: k },
-    4: { action: "wave", label: "5/12 · Wave", t: k },
-    5: { action: "talk", label: "6/12 · Talk (Lip-Sync)", t: k },
-    6: { action: "pickup", label: "7/12 · Pick Up", t: k },
-    7: { action: "hold", label: "8/12 · Hold", t: k },
-    8: { action: "sad", label: "9/12 · Sad", t: k },
-    9: { action: "angry", label: "10/12 · Angry", t: k },
-    10: { action: "sit", label: "11/12 · Sit", t: k },
+    0: { action: "walk", label: "1/14 · Walk (Neutral + Overlap)", t: (local / 30) % 1, scroll: local * 9.7 },
+    1: { action: "walkHappy", label: "2/14 · Walk: Happy Bounce", t: (local / 28) % 1, scroll: local * 11.4 },
+    2: { action: "walkSad", label: "3/14 · Walk: Sad Shuffle", t: (local / 42) % 1, scroll: local * 4.6 },
+    3: { action: "walkAngry", label: "4/14 · Walk: Angry Stomp", t: (local / 26) % 1, scroll: local * 11.6 },
+    4: { action: "walkSneak", label: "5/14 · Walk: Sneak Tiptoe", t: (local / 40) % 1, scroll: local * 5.8 },
+    5: { action: "run", label: "6/14 · Run (Flight + Overlap)", t: (local / 24) % 1, scroll: local * 25.7 },
+    6: { action: "jump", label: "7/14 · Jump (Squash & Stretch)", t: k },
+    7: { action: "doubleTake", label: "8/14 · Double-Take (Eyes First!)", t: k },
+    8: { action: "talk", label: "9/14 · Talk (8-Shape Lip-Sync)", t: k },
+    9: { action: "holdHeavy", label: "10/14 · Heavy Box (Back Lean)", t: k },
+    10: { action: "sitDown", label: "11/14 · Sit Down (Weight Shift)", t: k },
+    11: { action: "sad", label: "12/14 · Sad", t: k },
+    12: { action: "angry", label: "13/14 · Angry", t: k },
   };
   const { action, label, t, scroll = 0 } = config[segment];
 
   const charScale = 0.62;
-  const isMediumWide = action === "run" || action === "pickup";
+  const isMediumWide =
+    action === "run" ||
+    action === "pickup" ||
+    action === "walkHappy" ||
+    action === "walkAngry" ||
+    action === "walkSneak" ||
+    action === "holdHeavy" ||
+    action === "doubleTake";
   const charW = (isMediumWide ? 600 : 420) * charScale;
   const charH = 900 * charScale;
   const floorY = 634;
   const charTop = floorY - 855 * charScale;
   const charLeft = 640 - charW / 2;
 
+  const activePhoneme = segment === 8 ? sampleLipSyncAtFrame(DEMO_TALK_CUES, local, 2) : undefined;
+
   return (
     <AbsoluteFill>
       <DaylightStage scrollX={scroll} label={label} />
 
-      {/* Simple clean wooden park bench behind seated Karthik */}
+      {/* Wooden bench behind Sit Down */}
       {segment === 10 && (
-        <svg
-          width="1280"
-          height="720"
-          viewBox="0 0 1280 720"
-          style={{ position: "absolute", inset: 0 }}
-        >
+        <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ position: "absolute", inset: 0 }}>
           <rect x="548" y="524" width="142" height="16" rx="4" fill="#925e34" />
           <rect x="558" y="540" width="12" height="94" fill="#664022" />
           <rect x="668" y="540" width="12" height="94" fill="#664022" />
           <rect x="546" y="426" width="14" height="100" rx="3" fill="#664022" />
           <rect x="542" y="434" width="18" height="36" rx="4" fill="#925e34" />
         </svg>
+      )}
+
+      {/* Scripted speech bubble showing live phoneme code for 9/14 Talk */}
+      {segment === 8 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 745,
+            top: 120,
+            padding: "14px 22px",
+            borderRadius: 18,
+            backgroundColor: "#ffffff",
+            boxShadow: "0 10px 28px rgba(15, 23, 42, 0.14)",
+            fontFamily: "system-ui, -apple-system, sans-serif",
+            color: "#0f172a",
+          }}
+        >
+          <div style={{ fontSize: 22, fontWeight: 700 }}>&ldquo;Hey! Where&rsquo;s that box?&rdquo;</div>
+          <div style={{ fontSize: 15, color: "#475569", marginTop: 4 }}>
+            Viseme: <strong style={{ color: "#d97706" }}>{activePhoneme}</strong> (2f audio lead)
+          </div>
+        </div>
       )}
 
       <div
@@ -256,6 +246,7 @@ export const KarthikActionsTest: React.FC = () => {
         <KarthikAction
           action={action}
           t={t}
+          phoneme={activePhoneme}
           style={{ width: charW, height: charH, overflow: "visible" }}
         />
       </div>
